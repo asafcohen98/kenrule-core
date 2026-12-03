@@ -12,6 +12,7 @@ export {
   AnthropicConfigError,
   DEFAULT_ANTHROPIC_MODEL,
   DEFAULT_ANTHROPIC_TIMEOUT_MS,
+  DEFAULT_ANTHROPIC_BASE_URL,
 } from "./providers/anthropic.js";
 export type { AnthropicMessagesClient, AnthropicProviderOptions } from "./providers/anthropic.js";
 export type * from "./types.js";

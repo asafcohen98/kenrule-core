@@ -51,7 +51,8 @@ export class OllamaProvider implements Provider {
     });
     if (!res.ok) throw new Error(`Ollama returned HTTP ${res.status}`);
     const body = (await res.json()) as OllamaChatResponse;
-    if (typeof body.message?.content !== "string") throw new Error("Ollama response has no content");
+    if (typeof body.message?.content !== "string")
+      throw new Error("Ollama response has no content");
     return {
       text: body.message.content,
       model: this.model,

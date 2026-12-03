@@ -3,7 +3,10 @@ import type { RedactionResult } from "../types.js";
 // Patterns for credentials that commonly leak into tickets, chats and logs.
 // Order matters: specific token formats first, generic key=value last.
 const PATTERNS: ReadonlyArray<readonly [kind: string, re: RegExp]> = [
-  ["private_key", /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)/g],
+  [
+    "private_key",
+    /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)/g,
+  ],
   ["aws_access_key", /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g],
   ["github_token", /\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{40,})\b/g],
   ["gitlab_token", /\bgl(?:pat|dt|ptt|rt|cbt|oas|soat|ffct|imt|agent)-[A-Za-z0-9_-]{20,}/g],

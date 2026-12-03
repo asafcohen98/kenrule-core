@@ -19,7 +19,10 @@ function providerFromEnv(env: NodeJS.ProcessEnv): Provider {
   const kind = required(env, "MODEL_PROVIDER");
   switch (kind) {
     case "anthropic":
-      return new AnthropicProvider(env["ANTHROPIC_MODEL"]);
+      return new AnthropicProvider(env["ANTHROPIC_MODEL"] || undefined, {
+        ...(env["ANTHROPIC_API_KEY"] ? { apiKey: env["ANTHROPIC_API_KEY"] } : {}),
+        ...(env["ANTHROPIC_BASE_URL"] ? { baseURL: env["ANTHROPIC_BASE_URL"] } : {}),
+      });
     case "ollama":
       return new OllamaProvider({
         baseUrl: required(env, "OLLAMA_URL"),

@@ -3,6 +3,7 @@ import type { Provider, ProviderRequest, ProviderResponse } from "../types.js";
 
 export const DEFAULT_ANTHROPIC_MODEL = "claude-opus-5-5";
 export const DEFAULT_ANTHROPIC_TIMEOUT_MS = 600_000;
+export const DEFAULT_ANTHROPIC_BASE_URL = "https://api.anthropic.com";
 
 /** The slice of the SDK client this provider uses; tests inject a fake. */
 export interface AnthropicMessagesClient {
@@ -76,18 +77,22 @@ export class AnthropicProvider implements Provider {
 
   #getClient(): AnthropicMessagesClient {
     if (this.#client) return this.#client;
-    const apiKey = this.#opts.apiKey ?? process.env["ANTHROPIC_API_KEY"];
+    const apiKey = this.#opts.apiKey || process.env["ANTHROPIC_API_KEY"];
     if (!apiKey) throw new AnthropicConfigError("ANTHROPIC_API_KEY is not set");
-    const baseURL = this.#opts.baseURL ?? process.env["ANTHROPIC_BASE_URL"];
-    if (baseURL !== undefined && baseURL !== "" && new URL(baseURL).protocol !== "https:") {
-      throw new AnthropicConfigError("ANTHROPIC_BASE_URL must be https");
+    // Resolve the endpoint here and always pass it, so the SDK never reads it from env itself.
+    const baseURL =
+      this.#opts.baseURL || process.env["ANTHROPIC_BASE_URL"] || DEFAULT_ANTHROPIC_BASE_URL;
+    if (!URL.canParse(baseURL) || new URL(baseURL).protocol !== "https:") {
+      throw new AnthropicConfigError("ANTHROPIC_BASE_URL must be an https URL");
     }
     this.#client = new Anthropic({
       apiKey,
-      ...(baseURL ? { baseURL } : {}),
+      baseURL,
       timeout: this.#opts.timeoutMs ?? DEFAULT_ANTHROPIC_TIMEOUT_MS,
       maxRetries: 2,
       logLevel: "off",
+      // No tracing: spans could carry prompt text to an exporter, and no trace headers are sent.
+      openTelemetry: false,
       fetchOptions: { redirect: "error" },
     });
     return this.#client;

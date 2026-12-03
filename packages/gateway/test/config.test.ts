@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
+  AnthropicConfigError,
   AnthropicProvider,
   GatewayError,
   createGatewayFromEnv,
@@ -59,16 +60,21 @@ describe("createGatewayFromEnv", () => {
   });
 });
 
-describe("AnthropicProvider placeholder", () => {
-  it("rejects without any network call", async () => {
+describe("AnthropicProvider without a key", () => {
+  it("rejects with AnthropicConfigError before building a client or calling the network", async () => {
     const fetchSpy = vi.fn(() => Promise.reject(new Error("network is blocked in tests")));
     vi.stubGlobal("fetch", fetchSpy);
+    // Never inherit a real key or endpoint from the runner's environment.
+    for (const k of ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"]) {
+      vi.stubEnv(k, undefined);
+    }
     try {
       await expect(
         new AnthropicProvider().complete({ system: "s", user: "u", maxTokens: 1 }),
-      ).rejects.toThrow();
+      ).rejects.toBeInstanceOf(AnthropicConfigError);
       expect(fetchSpy).not.toHaveBeenCalled();
     } finally {
+      vi.unstubAllEnvs();
       vi.unstubAllGlobals();
     }
   });
