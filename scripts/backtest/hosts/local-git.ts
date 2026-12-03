@@ -89,6 +89,20 @@ export class LocalGitRepo {
     return [...new Set(out.split("\n").filter((l) => l !== ""))].sort();
   }
 
+  /** Full commit message (subject and body). */
+  async message(sha: string): Promise<string> {
+    checkSha(sha);
+    return this.#git(["show", "-s", "--format=%B", sha]);
+  }
+
+  /** Unified diff of one commit against its first parent, limited to `paths`. */
+  async diff(sha: string, paths: readonly string[]): Promise<string> {
+    checkSha(sha);
+    const safe = paths.filter((p) => !p.startsWith("-") && !p.includes(".."));
+    if (safe.length === 0) return "";
+    return this.#git(["show", "--format=", "--no-renames", "--first-parent", sha, "--", ...safe]);
+  }
+
   async commitExists(sha: string): Promise<boolean> {
     if (!SHA_RE.test(sha)) return false;
     try {

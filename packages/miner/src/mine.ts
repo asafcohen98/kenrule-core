@@ -40,10 +40,17 @@ export async function mineCase(
     ids.add(s.id);
   }
 
+  const max = input.maxCandidates ?? MAX_CANDIDATES;
+  if (!Number.isInteger(max) || max < 1 || max > MAX_CANDIDATES)
+    throw new MinerError(`maxCandidates must be 1 to ${String(MAX_CANDIDATES)}`);
   const { sources, truncated } = fitBudget(input.sources, MAX_SOURCE_CHARS);
   const res = await gateway.complete({
     purpose: "mine",
-    system: mineSystemPrompt({ domain: input.domain, fixKind: input.fixKind }),
+    system: mineSystemPrompt({
+      domain: input.domain,
+      fixKind: input.fixKind,
+      maxCandidates: max,
+    }),
     untrustedInput: mineUntrustedInput(sources),
     maxTokens: MINE_MAX_TOKENS,
   });
@@ -64,7 +71,7 @@ export async function mineCase(
   const dropped: MineResult["dropped"] = [];
   const createdAt = now().toISOString();
   list.forEach((item, index) => {
-    if (index >= MAX_CANDIDATES) {
+    if (index >= max) {
       dropped.push({ index, reason: "over the candidate limit" });
       return;
     }

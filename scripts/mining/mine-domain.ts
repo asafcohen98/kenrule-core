@@ -1,8 +1,15 @@
-// Mines the domain's train cases twice, with and without linked text, for owner review.
+// Mines train cases for owner review.
 //
-//   node scripts/mining/mine-domain.ts --dry-run            # sizes and cost estimate, no model call
+//   node scripts/mining/mine-domain.ts [--config backtest/saleor/config.yaml] --dry-run
 //   op run --env-file=.env.example -- env PRESIDIO_URL=http://127.0.0.1:5002 \
-//     node scripts/mining/mine-domain.ts [--limit 3] [--cases id,id] [--all-train]
+//     node scripts/mining/mine-domain.ts [--config ...] [--limit 3] [--cases id,id] [--all-train]
+//     [--max-per-case 3]
+//
+// GitLab (backtest/config.yaml, the default) is described below. Saleor
+// (backtest/saleor/config.yaml, ADR 0006): countable train cases in every domain, because the exam
+// covers the whole repo. Sources are the fix's code diff, its test and its commit message, from a
+// local clone. There is no linked text without the GitHub API, so each Saleor case runs one arm,
+// "change_only", and doesn't count for hypothesis 5.
 //
 // Cases: train cases (date before the cutoff) in the domain or its neighbors whose revert reason
 // is in `countable_reasons` (backtest/config.yaml); --all-train drops the reason filter. Test cases
@@ -18,7 +25,7 @@
 // and run.json (counts, token use from the gateway audit log, estimated cost).
 import { randomBytes } from "node:crypto";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import YAML from "yaml";
 import { createGatewayFromEnv } from "../../packages/gateway/dist/index.js";
@@ -29,6 +36,8 @@ import {
   type MineResult,
   type MineSource,
 } from "../../packages/miner/dist/index.js";
+import { LocalGitRepo } from "../backtest/hosts/local-git.ts";
+import { fixSources, type FixCase } from "./saleor-sources.ts";
 import { diffOnly, publicClient, sourcesFor, type MiningCase } from "./sources.ts";
 
 const ROOT = resolve(fileURLToPath(import.meta.url), "../../..");
@@ -38,13 +47,15 @@ const PRICE_OUT = 20;
 const EST_OUTPUT_TOKENS = 8_000;
 
 interface Config {
+  code_host?: string;
+  exam_scope?: string;
   repo: string;
   domain: string;
   neighbors: string[];
   cutoff: string;
   countable_reasons: string[];
 }
-type Arm = "with_text" | "diff_only";
+type Arm = "with_text" | "diff_only" | "change_only";
 
 const args = process.argv.slice(2);
 const flag = (name: string): string | undefined => {
@@ -54,6 +65,8 @@ const flag = (name: string): string | undefined => {
 const DRY_RUN = args.includes("--dry-run");
 const ALL_TRAIN = args.includes("--all-train");
 const LIMIT = flag("--limit") ? Number(flag("--limit")) : Infinity;
+const CONFIG = resolve(flag("--config") ?? join(ROOT, "backtest/config.yaml"));
+const MAX_PER_CASE = Number(flag("--max-per-case") ?? "3");
 const ONLY = flag("--cases")
   ?.split(",")
   .map((s) => s.trim());
@@ -61,15 +74,20 @@ const log = stderrLogger;
 
 async function main(): Promise<void> {
   if (!(LIMIT > 0)) throw new Error("--limit must be a positive number");
-  const config = YAML.parse(await readFile(join(ROOT, "backtest/config.yaml"), "utf8")) as Config;
+  if (!(Number.isInteger(MAX_PER_CASE) && MAX_PER_CASE >= 1 && MAX_PER_CASE <= 5))
+    throw new Error("--max-per-case must be 1 to 5");
+  const config = YAML.parse(await readFile(CONFIG, "utf8")) as Config;
+  const saleor = config.code_host === "github";
   const scope = new Set([config.domain, ...config.neighbors]);
-  const cases: MiningCase[] = [];
-  for (const f of (await readdir(join(ROOT, "backtest/cases"))).sort()) {
+  const casesDir = join(dirname(CONFIG), "cases");
+  const cases: Array<MiningCase & FixCase> = [];
+  for (const f of (await readdir(casesDir)).sort()) {
     if (!f.endsWith(".yaml")) continue;
-    const c = YAML.parse(await readFile(join(ROOT, "backtest/cases", f), "utf8")) as MiningCase;
+    const c = YAML.parse(await readFile(join(casesDir, f), "utf8")) as MiningCase & FixCase;
     // Test cases are sealed: filter on split and date before anything else is read.
     if (c.split !== "train" || c.date >= config.cutoff) continue;
-    if (ONLY ? !ONLY.includes(c.id) : !c.domains.some((d) => scope.has(d))) continue;
+    const inScope = config.exam_scope === "repo" || c.domains.some((d) => scope.has(d));
+    if (ONLY ? !ONLY.includes(c.id) : !inScope) continue;
     if (!ALL_TRAIN && !ONLY && !config.countable_reasons.includes(c.revert_reason.class)) continue;
     cases.push(c);
   }
@@ -81,21 +99,29 @@ async function main(): Promise<void> {
   log("mine.selected", { cases: selected.length, of: cases.length });
 
   const client = publicClient(ROOT);
+  const git = saleor
+    ? new LocalGitRepo({ repo: config.repo, cacheDir: join(ROOT, ".backtest-cache/repos") })
+    : null;
+  if (git) await git.sync(new Date(`${selected[0]?.date ?? config.cutoff}T00:00:00Z`));
   const gateway = DRY_RUN ? null : createGatewayFromEnv(process.env);
   const startedAt = new Date().toISOString();
   const results: MineResult[] = [];
   const arms: Record<string, { case: string; arm: Arm }> = {};
   let estIn = 0;
+  let calls = 0;
 
   for (const c of selected) {
-    const all = await sourcesFor(client, c, config.repo);
-    const armSources: Array<[Arm, MineSource[]]> = [
-      ["with_text", all],
-      ["diff_only", diffOnly(all)],
-    ];
+    const all = git ? await fixSources(git, c) : await sourcesFor(client, c, config.repo);
+    const armSources: Array<[Arm, MineSource[]]> = git
+      ? [["change_only", all]]
+      : [
+          ["with_text", all],
+          ["diff_only", diffOnly(all)],
+        ];
     for (const [arm, sources] of armSources) {
       const chars = sources.reduce((n, s) => n + s.text.length, 0);
       estIn += Math.min(chars, 120_000) / 3.5 + 3_000; // rough: ~3.5 chars per token, plus prompt
+      calls += 1;
       if (DRY_RUN) {
         process.stdout.write(
           `${c.id} ${arm}: ${String(sources.length)} sources, ${String(chars)} chars\n`,
@@ -108,8 +134,10 @@ async function main(): Promise<void> {
           caseId: c.id,
           date: c.date,
           cutoff: config.cutoff,
-          domain: config.domain,
-          fixKind: c.fix_kind,
+          // Saleor cases are mined in their own domain; GitLab cases in the configured one.
+          domain: saleor ? (c.domains[0] ?? "saleor") : config.domain,
+          fixKind: saleor ? "fix_with_test" : c.fix_kind,
+          maxCandidates: MAX_PER_CASE,
           sources,
         },
         gateway,
@@ -130,11 +158,10 @@ async function main(): Promise<void> {
     }
   }
 
-  const estCost =
-    (estIn * PRICE_IN + selected.length * 2 * EST_OUTPUT_TOKENS * PRICE_OUT) / 1_000_000;
+  const estCost = (estIn * PRICE_IN + calls * EST_OUTPUT_TOKENS * PRICE_OUT) / 1_000_000;
   if (DRY_RUN) {
     process.stdout.write(
-      `${String(selected.length)} cases × 2 arms. Estimated cost: about $${estCost.toFixed(0)} ` +
+      `${String(selected.length)} cases, ${String(calls)} calls, at most ${String(calls * MAX_PER_CASE)} candidates. Estimated cost: about $${estCost.toFixed(0)} ` +
         `(${String(Math.round(estIn / 1000))}k input tokens, ${String(EST_OUTPUT_TOKENS / 1000)}k output per call).\n`,
     );
     return;
@@ -158,6 +185,7 @@ async function main(): Promise<void> {
     candidates: {
       with_text: Object.values(arms).filter((a) => a.arm === "with_text").length,
       diff_only: Object.values(arms).filter((a) => a.arm === "diff_only").length,
+      change_only: Object.values(arms).filter((a) => a.arm === "change_only").length,
     },
     dropped: results.reduce((n, r) => n + r.dropped.length, 0),
     truncated_calls: results.filter((r) => r.truncated).length,

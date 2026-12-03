@@ -4,7 +4,12 @@ import type { CheckKind, Invariant } from "@kenrule/shared";
 export interface MineSource {
   /** Stable id the model cites, e.g. "diff:buggy" or "gitlab:gitlab-org/gitlab!123". */
   id: string;
-  kind: "diff" | "document";
+  /**
+   * diff: code or test changes. message: the change's own commit message or title, part of the
+   * change itself. document: linked text (issues, incidents, discussions). Only citing a
+   * document makes `fromLinkedText` true (hypothesis 5).
+   */
+  kind: "diff" | "message" | "document";
   /** Short label: "buggy change diff", "fix MR description", "incident". */
   label: string;
   /** Untrusted. Code, descriptions, incident text. */
@@ -18,8 +23,13 @@ export interface MineInput {
   /** YYYY-MM-DD from backtest/config.yaml. */
   cutoff: string;
   domain: string;
-  /** "revert" or "forward_fix", from the case. */
+  /**
+   * "revert" or "forward_fix", from the case. "fix_with_test": the evidence is a fix and the test
+   * it added, with no separate breaking change (Saleor).
+   */
   fixKind: string;
+  /** At most this many candidates (1 to MAX_CANDIDATES); default MAX_CANDIDATES. */
+  maxCandidates?: number;
   sources: MineSource[];
 }
 

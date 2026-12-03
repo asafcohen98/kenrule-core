@@ -71,6 +71,8 @@ pnpm review --reviewer <your-id>
 pnpm week2-report --arms mining/<run>/arms.json      # → reports/week2.md
 ```
 
+**Saleor (ADR 0006):** `pnpm mine --config backtest/saleor/config.yaml` mines the 59 countable train cases in every domain, at most 3 candidates each (`--max-per-case`), from the fix's code, its test and its message. One call per case, about $11. Without the GitHub API there's no linked text, so Saleor runs don't measure hypothesis 5.
+
 The two arms' candidates are mixed in the review with opaque ids, so you judge them blind; `arms.json` says which is which and only the report reads it.
 
 **Cost estimate:** 43 cases × 2 runs (with and without text) × about 30k input and 8k output tokens (thinking included) on `claude-opus-5-5` at $4 / $20 per million tokens comes to roughly **$25–35**, plus a small dedupe pass. The run prints the real token counts from the audit log. `--limit 3` gives a first run that costs under $3.
