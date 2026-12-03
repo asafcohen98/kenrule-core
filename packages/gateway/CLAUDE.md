@@ -15,4 +15,4 @@ Rules:
 
 Changes here → `security-reviewer` before finishing.
 
-Status (week 1): `ollama` provider over HTTP; `anthropic` provider is a placeholder until the SDK dependency is approved. Tests inject fake providers, PII redactors and fetch; nothing calls a model.
+Status: `ollama` provider over HTTP; `anthropic` provider over the official SDK (`@anthropic-ai/sdk`, approved), streaming, key passed explicitly from `ANTHROPIC_API_KEY` (no credential-file fallback), optional https-only `ANTHROPIC_BASE_URL`, SDK logging off, redirects refused, a refusal stop reason throws. Tests inject fake providers, PII redactors and fetch; nothing calls a model.

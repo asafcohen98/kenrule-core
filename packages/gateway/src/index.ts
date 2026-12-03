@@ -6,5 +6,12 @@ export { delimitUntrusted } from "./delimit.js";
 export { redactSecrets } from "./redact/secrets.js";
 export { PresidioRedactor, applyFindings } from "./redact/presidio.js";
 export { OllamaProvider } from "./providers/ollama.js";
-export { AnthropicProvider, DEFAULT_ANTHROPIC_MODEL } from "./providers/anthropic.js";
+export {
+  AnthropicProvider,
+  AnthropicRefusalError,
+  AnthropicConfigError,
+  DEFAULT_ANTHROPIC_MODEL,
+  DEFAULT_ANTHROPIC_TIMEOUT_MS,
+} from "./providers/anthropic.js";
+export type { AnthropicMessagesClient, AnthropicProviderOptions } from "./providers/anthropic.js";
 export type * from "./types.js";

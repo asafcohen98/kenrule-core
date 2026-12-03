@@ -18,6 +18,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "@kenrule/shared": "workspace:*"
   }
 }
