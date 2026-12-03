@@ -9,3 +9,5 @@ Rules:
 - Every link carries a short `evidence` string the owner can judge.
 
 Tests: precision per method on the labeled sample in `test/fixtures/labeled-links.json`. Target 80%.
+
+Status (POC): `time_window` only runs when a document names no change. On the trio sample, the proposed labels give it 15 of 24 (62%), below target: it can't tell which of several changes merged in the window caused an incident. `explicit_ref` is 26 of 26. `text_anchor` ignores URLs and URL paths.

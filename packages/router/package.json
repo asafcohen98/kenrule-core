@@ -1,0 +1,20 @@
+{
+  "name": "@kenrule/router",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Maps a diff to domains and selects checks (deterministic, no LLM)",
+  "exports": {
+    ".": {
+      "kenrule-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint --no-error-on-unmatched-pattern src test",
+    "test": "vitest run --passWithNoTests"
+  }
+}

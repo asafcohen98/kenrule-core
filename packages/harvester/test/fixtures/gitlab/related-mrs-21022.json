@@ -1,0 +1,35 @@
+[
+  {
+    "iid": 211092,
+    "project_id": 278964,
+    "title": "Supply Chain Attestation generation error message",
+    "web_url": "https://gitlab.com/gitlab-org/gitlab/-/merge_requests/211092",
+    "references": {
+      "short": "!211092",
+      "relative": "gitlab-org/gitlab!211092",
+      "full": "gitlab-org/gitlab!211092"
+    }
+  },
+  {
+    "iid": 217058,
+    "project_id": 278964,
+    "title": "Revert \"Merge branch 'provenance-generation-error-ui' into 'master'\"",
+    "web_url": "https://gitlab.com/gitlab-org/gitlab/-/merge_requests/217058",
+    "references": {
+      "short": "!217058",
+      "relative": "gitlab-org/gitlab!217058",
+      "full": "gitlab-org/gitlab!217058"
+    }
+  },
+  {
+    "iid": 224571,
+    "project_id": 278964,
+    "title": "Resolve \"Add SLSA Attestation Generation Error to CI build UI\"",
+    "web_url": "https://gitlab.com/gitlab-org/gitlab/-/merge_requests/224571",
+    "references": {
+      "short": "!224571",
+      "relative": "gitlab-org/gitlab!224571",
+      "full": "gitlab-org/gitlab!224571"
+    }
+  }
+]

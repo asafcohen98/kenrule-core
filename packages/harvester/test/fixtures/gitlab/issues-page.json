@@ -1,0 +1,84 @@
+[
+  {
+    "id": 178975137,
+    "iid": 21022,
+    "project_id": 7444821,
+    "title": "2025-12-18: Loadbalancer error rate through HAProxy violating SLO in cny stage",
+    "description": "# Loadbalancer error rate through HAProxy violating SLO in cny stage (Severity 3)\n\n**Problem**: The load balancer for the web service in the cny stage was returning 5xx errors at a rate of 0.157% over the past hour.\n\n**Impact**: 5xx errors affected 3 users across 3 IPs, resulting in a 0.157% error rate for web traffic in the cny stage, which is above the service SLO.\n\n**Causes**: A missing 'supply_chain_attestation' association on Ci::Bridge, introduced by merge request !211092, caused the 5xx errors.\n\n**Response strategy**: We reverted merge request !211092 to resolve the missing association. The revert has been merged and deployed to production.\n\n\n\n\n\n----\n_This ticket was created to track_ [_INC-6385_](https://app.incident.io/gitlab/incidents/6385)_, by_ [_incident.io_](https://app.incident.io) \ud83d\udd25",
+    "state": "closed",
+    "created_at": "2025-12-18T18:46:21.563Z",
+    "updated_at": "2026-01-03T00:01:45.222Z",
+    "closed_at": "2026-01-03T00:01:45.214Z",
+    "labels": [
+      "Deploys-blocked-gprd::7hr",
+      "Deploys-blocked-gstg::7hr",
+      "Incident::Resolved",
+      "RootCause::Software-Change",
+      "Source::IMA::IncidentIO",
+      "automation:ml",
+      "incident",
+      "severity::3"
+    ],
+    "confidential": false,
+    "web_url": "https://gitlab.com/gitlab-com/gl-infra/production/-/work_items/21022",
+    "author": {
+      "username": "gl-service-infra-incident-io"
+    },
+    "issue_type": "issue"
+  },
+  {
+    "id": 182322021,
+    "iid": 21183,
+    "project_id": 7444821,
+    "title": "2026-02-02: Links on MRs and User dashboard issues not working on cnry",
+    "description": "# Links on MRs and User dashboard issues not working on cnry (Severity 3)\n\n**Problem**: Merge request links on the merge request list page in projects and groups were not working in the canary environment.\n\n**Impact**: The issue was limited to the canary environment and did not impact general production. No customer impact has been reported.\n\n**Causes**: A recent change introduced a bug that broke merge request links on the merge request list page.\n\n**Response strategy**: We deployed a revert to staging and production, which resolved the issue in the canary environment.\n\n\n\n\n_This ticket was created to track_ [_INC-7001_](https://app.incident.io/gitlab/incidents/7001)_, by_ [_incident.io_](https://app.incident.io) \ud83d\udd25",
+    "state": "closed",
+    "created_at": "2026-02-02T10:51:28.511Z",
+    "updated_at": "2026-02-20T00:02:36.260Z",
+    "closed_at": "2026-02-20T00:02:36.250Z",
+    "labels": [
+      "Deploys-blocked-gprd::9hr",
+      "Deploys-blocked-gstg::9hr",
+      "Incident::Resolved",
+      "RootCause::Software-Change",
+      "Source::IMA::IncidentIO",
+      "automation:ml",
+      "blocks deployments",
+      "incident",
+      "severity::3"
+    ],
+    "confidential": false,
+    "web_url": "https://gitlab.com/gitlab-com/gl-infra/production/-/work_items/21183",
+    "author": {
+      "username": "gl-service-infra-incident-io"
+    },
+    "issue_type": "issue"
+  },
+  {
+    "id": 199307239,
+    "iid": 22800,
+    "project_id": 7444821,
+    "title": "2026-08-26: `milestone/assign_milestone_spec.rb` smoke QA spec is failing on gstg-cny",
+    "description": "`milestone/assign_milestone_spec.rb` smoke QA spec is failing on gstg-cny (Severity 3)\n\nProblem: The qa/specs/features/browser_ui/2_plan/milestone/assign_milestone_spec.rb smoke spec is failing on staging-canary because the Work Item form does not render correctly.\n\nImpact: The staging-canary QA jobs were failing, which blocked the deploy pipeline. The same form also needed to work in production, where the issue was affecting team members.\n\nCauses: We identified a regression tied to the work_item_features_field feature flag. The issue was introduced by a recent change, and disabling the flag restored the Work Item form rendering.\n\nResponse strategy: We disabled the work_item_features_field feature flag in staging and production, which restored the Work Item form. We also merged a fix in MR !252115 and retried the blocked staging-canary QA jobs, which then succeeded.\n\n\n\n\n_This ticket was created to track_ [_INC-13549_](https://app.incident.io/gitlab/incidents/13549)_, by_ [_incident.io_](https://app.incident.io) \ud83d\udd25",
+    "state": "closed",
+    "created_at": "2026-08-26T23:18:43.653Z",
+    "updated_at": "2026-09-07T00:03:16.681Z",
+    "closed_at": "2026-09-07T00:03:16.674Z",
+    "labels": [
+      "Deploys-blocked-gprd::2hr",
+      "Deploys-blocked-gstg::2hr",
+      "Incident::Resolved",
+      "RootCause::Software-Change",
+      "Source::IMA::IncidentIO",
+      "automation:ml",
+      "incident",
+      "severity::3"
+    ],
+    "confidential": false,
+    "web_url": "https://gitlab.com/gitlab-com/gl-infra/production/-/work_items/22800",
+    "author": {
+      "username": "gl-service-infra-incident-io"
+    },
+    "issue_type": "issue"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "caseId": "synthetic-case-0001",
+  "date": "2025-09-14",
+  "cutoff": "2026-04-01",
+  "domain": "merge-requests",
+  "fixKind": "revert",
+  "sources": [
+    {
+      "id": "diff:buggy",
+      "kind": "diff",
+      "label": "buggy change diff",
+      "text": "diff --git a/app/services/merge_requests/merge_service.rb b/app/services/merge_requests/merge_service.rb\n--- a/app/services/merge_requests/merge_service.rb\n+++ b/app/services/merge_requests/merge_service.rb\n@@ -40,9 +40,6 @@ def validate!\n       raise_error('Merge request is not mergeable') unless merge_request.mergeable?\n-      if project.only_allow_merge_if_all_discussions_are_resolved? && !merge_request.all_discussions_resolved?\n-        raise_error('Unresolved threads block the merge')\n-      end\n       check_source_branch!\n"
+    },
+    {
+      "id": "diff:fix",
+      "kind": "diff",
+      "label": "revert diff",
+      "text": "diff --git a/app/services/merge_requests/merge_service.rb b/app/services/merge_requests/merge_service.rb\n@@ -40,6 +40,9 @@ def validate!\n+      if project.only_allow_merge_if_all_discussions_are_resolved? && !merge_request.all_discussions_resolved?\n+        raise_error('Unresolved threads block the merge')\n+      end\n"
+    },
+    {
+      "id": "gitlab:synthetic/project!101",
+      "kind": "document",
+      "label": "revert MR description",
+      "text": "SYNTHETIC. Reverts the previous change.\n\nAfter the refactor, merge requests   with unresolved threads\ncould be merged through the API even when the project requires\nall threads to be resolved. Restoring the check in MergeService."
+    }
+  ]
+}

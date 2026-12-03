@@ -4,13 +4,13 @@ Condensed from the Hebrew plan (https://claude.ai/artifact/WzQrPY8YHnS6n5MpGxVBL
 
 ## Hypotheses
 
-| # | Hypothesis | Target | Stop if |
-| --- | --- | --- | --- |
-| 1 | Mining: incidents, reverts and review comments of one domain yield 15 to 25 invariants an owner would approve | 60%+ of candidates approved | Under 30% |
-| 2 | Value: checks from those invariants fail on the changes that caused incidents | 40%+ caught | Under 30% |
-| 3 | Noise: checks rarely fire on good changes | 10% or less of 200 good MRs | Over 25% |
-| 4 | Cross-domain: incidents often touch more than one domain | 25%+ of incidents | Under 10% (drop routing, keep per-domain registry) |
-| 5 | Linking: text linked to code adds invariants the diff alone wouldn't | A third or more of approved invariants | Under 10% |
+| #   | Hypothesis                                                                                                    | Target                                 | Stop if                                            |
+| --- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------- | -------------------------------------------------- |
+| 1   | Mining: incidents, reverts and review comments of one domain yield 15 to 25 invariants an owner would approve | 60%+ of candidates approved            | Under 30%                                          |
+| 2   | Value: checks from those invariants fail on the changes that caused incidents                                 | 40%+ caught                            | Under 30%                                          |
+| 3   | Noise: checks rarely fire on good changes                                                                     | 10% or less of 200 good MRs            | Over 25%                                           |
+| 4   | Cross-domain: incidents often touch more than one domain                                                      | 25%+ of incidents                      | Under 10% (drop routing, keep per-domain registry) |
+| 5   | Linking: text linked to code adds invariants the diff alone wouldn't                                          | A third or more of approved invariants | Under 10%                                          |
 
 Also measured: link precision (80%+ on a 50-link sample), owner approval time (5 minutes or less), clean install from an empty machine with no outbound network in local mode (30 minutes or less).
 
@@ -38,6 +38,7 @@ Output: 30+ backtest cases. Gate: under 20 cases, or tests won't run → switch 
 
 **Week 2: linking and mining.** Linker with four methods (explicit reference, time window, text anchors, semantic) and a confidence per link; measure precision on 50 links. Miner proposes invariants from event, diff, review comments and linked text; record whether linked text contributed (hypothesis 5). Deduplicate and rank. Registry format in YAML. Write the approval criteria first, then act as owner. Measure approval rate and time.
 Output: registry with 15 to 25 approved invariants.
+Carry-over from week 1, first: put the backtest harvest behind a small code-host interface (list reverts and fixes, get commits, diffs and files at a commit, read CODEOWNERS), with GitLab as the first implementation. The harvest output must stay identical. Then GitHub (or Saleor) is one new adapter plus a config file. About half a day.
 
 **Week 3: compile to checks.** Compiler writes a unit, property or static check per invariant. Proof gate: fails on the buggy commit, passes on the fix, or it's discarded. Checks run in a container with no network and no secrets, stored apart from the code the agent writes.
 Output: 10+ proven checks.

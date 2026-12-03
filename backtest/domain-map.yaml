@@ -1,0 +1,124 @@
+# How CODEOWNERS sections (at the buggy commit) become backtest domains.
+# Reviewed by a human; the harvest script never edits this file.
+
+# Sections that own code across all domains: they never count as a domain.
+exclude:
+  - maintainers
+  - database
+  - database sharding
+  - pipeline configuration
+  - tooling
+  - backend static code analysis
+  - unused code linting scripts
+  - frontend dependency patches
+  - vue 3 compat patches
+  - data seeder
+  - distribution
+  - upgrade path
+  - legal
+  - technical writing
+  - technical writing - documentation guidelines
+  - documentation pages
+  - jh
+  - jh rails
+  - jh technical writer
+  - delivery
+  - diffmatchpatch gem
+  - gitlab housekeeper gem
+  - eventstore
+  - rate limit contract
+  - rate limit contract auth
+  - rate limit contract ai
+  - dast generated
+  - geo docs
+  - analytics instrumentation
+  - clickhouse
+  # catch-all sections in older CODEOWNERS (seen at commits from Dec 2025 to Apr 2026)
+  - backend
+  - frontend
+  - backend and/or frontend
+  - backend and/or   # "Backend and/or Frontend" after suffix stripping
+  - end-to-end
+  - localization team
+  - unused method linting script
+
+# Normalized section name -> domain. Normalization lowercases, strips a leading
+# "category:" and trailing "backend", "frontend", "graphql", "optional", "definitions".
+aliases:
+  merge requests: merge-requests
+  code owners: merge-requests          # code owner approval rules belong to code review
+  issuable: merge-requests
+  source code: source-code
+  source code editing: source-code
+  project alias: source-code
+  gitaly: source-code
+  authorization: authorization
+  identity verification: authentication
+  ldap: authentication
+  authentication: authentication
+  verify: verify
+  runner fleet: verify
+  security insights: security-insights
+  security reports: security-insights
+  security policies: security-policies
+  compliance: compliance
+  application security: application-security-testing
+  composition analysis: application-security-testing
+  secure: application-security-testing
+  ast: application-security-testing
+  ast:secret detection: application-security-testing
+  ast:composition analysis: application-security-testing
+  ast:dynamic analysis: application-security-testing
+  ast:static analysis: application-security-testing
+  secure::secret detection: application-security-testing
+  analytics dashboards: analytics
+  explore analytics dashboards: analytics
+  product analytics: analytics
+  observability: observability
+  legacy observability: observability
+  global search: global-search
+  advanced search framework: global-search
+  advanced search framework - entity implementations: global-search
+  advanced search migration: global-search
+  semantic search: ai
+  duo chat: ai
+  mcp server: ai
+  code suggestions: ai
+  code creation: ai
+  usage quotas: fulfillment
+  storage statistics: fulfillment
+  free user cap: fulfillment
+  seat management: fulfillment
+  growth: growth
+  growth experiments: growth
+  workspaces: workspaces
+  geo: geo
+  artifact registry: package-registry
+  container registry: package-registry
+  webhooks: integrations
+  import: import
+  organizations: organizations
+  api team: api
+  foundations::personal productivity: foundations
+  foundations::design system: foundations
+
+# Used only for production files that no non-excluded section owns at the buggy commit.
+# Each case records which files got their domain this way (domain_source: fallback).
+fallback:
+  - { pattern: '^(ee/)?app/.*approval', domain: merge-requests }
+  - { pattern: '^ee/app/models/merge_requests/', domain: merge-requests }
+  - { pattern: '^(ee/)?(app|lib)/.*merge_request', domain: merge-requests }
+  - { pattern: '^(ee/)?app/assets/javascripts/(merge_requests|diffs|notes|batch_comments|vue_merge_request_widget|merge_request_dashboard)/', domain: merge-requests }
+  - { pattern: '^(ee/)?(app|lib)/.*protected_(branch|tag)', domain: source-code }
+  - { pattern: '^(ee/)?(app|lib)/.*push_rule', domain: source-code }
+  - { pattern: '^(ee/)?app/policies/', domain: authorization }
+  - { pattern: '^(ee/)?app/(workers|services)/authorized_project_update', domain: authorization }
+  - { pattern: '^ee/app/(assets/javascripts/security_inventory|workers/sbom|workers/security)/', domain: security-insights }
+  - { pattern: '^ee/app/.*(gitlab_subscriptions|billed_members|add_on)', domain: fulfillment }
+  - { pattern: '^(ee/)?(app|lib)/.*member_?role', domain: authorization }
+  - { pattern: '^(ee/)?(app|lib)/.*work_items?/', domain: work-items }
+  - { pattern: '^(ee/)?app/assets/javascripts/work_items/', domain: work-items }
+  - { pattern: '^(ee/)?(app|lib)/(.*/)?ci/', domain: verify }
+  - { pattern: '^(ee/)?(app|lib)/.*(elastic|search)', domain: global-search }
+  - { pattern: '^(ee/)?(app|lib)/.*(duo|ai|llm)/', domain: ai }
+  - { pattern: '^ee/lib/gitlab/llm/', domain: ai }

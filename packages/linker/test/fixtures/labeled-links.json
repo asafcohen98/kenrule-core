@@ -1,0 +1,752 @@
+[
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#21088",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "ee/app/graphql/ee/resolvers/autocomplete_users_resolver.rb"
+      },
+      "method": "time_window",
+      "confidence": 0.56,
+      "evidence": "opened 24h after gitlab-org/gitlab!217856 merged, which changed ee/app/graphql/ee/resolvers/autocomplete_users_resolver.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "Incident 21088 (reviewer dropdown missing users) was caused by !217856, which changed this user-autocomplete code; the revert names the incident.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#20434",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/assets/javascripts/sidebar/components/reviewers/sidebar_reviewers.vue"
+      },
+      "method": "time_window",
+      "confidence": 0.68,
+      "evidence": "opened 4h after gitlab-org/gitlab!201943 merged, which changed app/assets/javascripts/sidebar/components/reviewers/sidebar_reviewers.vue"
+    },
+    "proposed": "wrong",
+    "proposedReason": "Incident 20434 is about pushes failing in secret push protection; this change merged in the same window but touches unrelated code (reviewers UI or namespace deletion).",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#21666",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/models/merge_request_assignee.rb"
+      },
+      "method": "time_window",
+      "confidence": 0.67,
+      "evidence": "opened 5h after gitlab-org/gitlab!227790 merged, which changed app/models/merge_request_assignee.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "Incident 21666 was fixed by reverting !227790 (in !229536), so the files !227790 changed are the code involved. Weaker for association models it only touched in passing; please check.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#21088",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "ee/app/assets/javascripts/graphql_shared/queries/project_autocomplete_users_with_mr_permissions.query.graphql"
+      },
+      "method": "time_window",
+      "confidence": 0.56,
+      "evidence": "opened 24h after gitlab-org/gitlab!217856 merged, which changed ee/app/assets/javascripts/graphql_shared/queries/project_autocomplete_users_with_mr_permissions.query.graphql"
+    },
+    "proposed": "correct",
+    "proposedReason": "Incident 21088 (reviewer dropdown missing users) was caused by !217856, which changed this user-autocomplete code; the revert names the incident.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#20434",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/models/concerns/namespaces/adjourned_deletable.rb"
+      },
+      "method": "time_window",
+      "confidence": 0.64,
+      "evidence": "opened 11h after gitlab-org/gitlab!202830 merged, which changed app/models/concerns/namespaces/adjourned_deletable.rb"
+    },
+    "proposed": "wrong",
+    "proposedReason": "Incident 20434 is about pushes failing in secret push protection; this change merged in the same window but touches unrelated code (reviewers UI or namespace deletion).",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#21666",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/models/merge_request_user_mention.rb"
+      },
+      "method": "time_window",
+      "confidence": 0.67,
+      "evidence": "opened 5h after gitlab-org/gitlab!227790 merged, which changed app/models/merge_request_user_mention.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "Incident 21666 was fixed by reverting !227790 (in !229536), so the files !227790 changed are the code involved. Weaker for association models it only touched in passing; please check.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#21088",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/assets/javascripts/vue_shared/components/user_select/user_select.vue"
+      },
+      "method": "time_window",
+      "confidence": 0.56,
+      "evidence": "opened 24h after gitlab-org/gitlab!217856 merged, which changed app/assets/javascripts/vue_shared/components/user_select/user_select.vue"
+    },
+    "proposed": "correct",
+    "proposedReason": "Incident 21088 (reviewer dropdown missing users) was caused by !217856, which changed this user-autocomplete code; the revert names the incident.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#20434",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/assets/javascripts/merge_requests/components/reviewers/reviewer_dropdown.vue"
+      },
+      "method": "time_window",
+      "confidence": 0.68,
+      "evidence": "opened 4h after gitlab-org/gitlab!201943 merged, which changed app/assets/javascripts/merge_requests/components/reviewers/reviewer_dropdown.vue"
+    },
+    "proposed": "wrong",
+    "proposedReason": "Incident 20434 is about pushes failing in secret push protection; this change merged in the same window but touches unrelated code (reviewers UI or namespace deletion).",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#21666",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/models/draft_note.rb"
+      },
+      "method": "time_window",
+      "confidence": 0.67,
+      "evidence": "opened 5h after gitlab-org/gitlab!227790 merged, which changed app/models/draft_note.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "Incident 21666 was fixed by reverting !227790 (in !229536), so the files !227790 changed are the code involved. Weaker for association models it only touched in passing; please check.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#21088",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "ee/app/finders/ee/autocomplete/users_finder.rb"
+      },
+      "method": "time_window",
+      "confidence": 0.56,
+      "evidence": "opened 24h after gitlab-org/gitlab!217856 merged, which changed ee/app/finders/ee/autocomplete/users_finder.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "Incident 21088 (reviewer dropdown missing users) was caused by !217856, which changed this user-autocomplete code; the revert names the incident.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#20434",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/assets/javascripts/merge_requests/components/reviewers/update_reviewers.vue"
+      },
+      "method": "time_window",
+      "confidence": 0.68,
+      "evidence": "opened 4h after gitlab-org/gitlab!201943 merged, which changed app/assets/javascripts/merge_requests/components/reviewers/update_reviewers.vue"
+    },
+    "proposed": "wrong",
+    "proposedReason": "Incident 20434 is about pushes failing in secret push protection; this change merged in the same window but touches unrelated code (reviewers UI or namespace deletion).",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#21666",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/models/resource_events/merge_request_assignment_event.rb"
+      },
+      "method": "time_window",
+      "confidence": 0.67,
+      "evidence": "opened 5h after gitlab-org/gitlab!227790 merged, which changed app/models/resource_events/merge_request_assignment_event.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "Incident 21666 was fixed by reverting !227790 (in !229536), so the files !227790 changed are the code involved. Weaker for association models it only touched in passing; please check.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#21088",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/graphql/resolvers/autocomplete_users_resolver.rb"
+      },
+      "method": "time_window",
+      "confidence": 0.56,
+      "evidence": "opened 24h after gitlab-org/gitlab!217856 merged, which changed app/graphql/resolvers/autocomplete_users_resolver.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "Incident 21088 (reviewer dropdown missing users) was caused by !217856, which changed this user-autocomplete code; the revert names the incident.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#20434",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/models/group.rb"
+      },
+      "method": "time_window",
+      "confidence": 0.64,
+      "evidence": "opened 11h after gitlab-org/gitlab!202830 merged, which changed app/models/group.rb"
+    },
+    "proposed": "wrong",
+    "proposedReason": "Incident 20434 is about pushes failing in secret push protection; this change merged in the same window but touches unrelated code (reviewers UI or namespace deletion).",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#21666",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/models/merge_requests_closing_issues.rb"
+      },
+      "method": "time_window",
+      "confidence": 0.67,
+      "evidence": "opened 5h after gitlab-org/gitlab!227790 merged, which changed app/models/merge_requests_closing_issues.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "Incident 21666 was fixed by reverting !227790 (in !229536), so the files !227790 changed are the code involved. Weaker for association models it only touched in passing; please check.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#21088",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/assets/javascripts/merge_requests/components/reviewers/reviewer_dropdown.vue"
+      },
+      "method": "time_window",
+      "confidence": 0.56,
+      "evidence": "opened 24h after gitlab-org/gitlab!217856 merged, which changed app/assets/javascripts/merge_requests/components/reviewers/reviewer_dropdown.vue"
+    },
+    "proposed": "correct",
+    "proposedReason": "Incident 21088 (reviewer dropdown missing users) was caused by !217856, which changed this user-autocomplete code; the revert names the incident.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#20434",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/assets/javascripts/sidebar/components/reviewers/reviewer_title.vue"
+      },
+      "method": "time_window",
+      "confidence": 0.68,
+      "evidence": "opened 4h after gitlab-org/gitlab!201943 merged, which changed app/assets/javascripts/sidebar/components/reviewers/reviewer_title.vue"
+    },
+    "proposed": "wrong",
+    "proposedReason": "Incident 20434 is about pushes failing in secret push protection; this change merged in the same window but touches unrelated code (reviewers UI or namespace deletion).",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#21666",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/models/merge_request_reviewer.rb"
+      },
+      "method": "time_window",
+      "confidence": 0.67,
+      "evidence": "opened 5h after gitlab-org/gitlab!227790 merged, which changed app/models/merge_request_reviewer.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "Incident 21666 was fixed by reverting !227790 (in !229536), so the files !227790 changed are the code involved. Weaker for association models it only touched in passing; please check.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#21088",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/finders/autocomplete/users_finder.rb"
+      },
+      "method": "time_window",
+      "confidence": 0.56,
+      "evidence": "opened 24h after gitlab-org/gitlab!217856 merged, which changed app/finders/autocomplete/users_finder.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "Incident 21088 (reviewer dropdown missing users) was caused by !217856, which changed this user-autocomplete code; the revert names the incident.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#20434",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/policies/project_policy.rb"
+      },
+      "method": "time_window",
+      "confidence": 0.64,
+      "evidence": "opened 11h after gitlab-org/gitlab!202830 merged, which changed app/policies/project_policy.rb"
+    },
+    "proposed": "wrong",
+    "proposedReason": "Incident 20434 is about pushes failing in secret push protection; this change merged in the same window but touches unrelated code (reviewers UI or namespace deletion).",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#21666",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "ee/app/models/merge_request_block.rb"
+      },
+      "method": "time_window",
+      "confidence": 0.67,
+      "evidence": "opened 5h after gitlab-org/gitlab!227790 merged, which changed ee/app/models/merge_request_block.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "Incident 21666 was fixed by reverting !227790 (in !229536), so the files !227790 changed are the code involved. Weaker for association models it only touched in passing; please check.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#20434",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "ee/lib/gitlab/checks/secret_push_protection/payload_processor.rb"
+      },
+      "method": "time_window",
+      "confidence": 0.59,
+      "evidence": "opened 20h after gitlab-org/gitlab!201876 merged, which changed ee/lib/gitlab/checks/secret_push_protection/payload_processor.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "Incident 20434 (pushes rejected with 500s) is in secret push protection; !201876 changed its payload processor shortly before.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#20434",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/policies/group_policy.rb"
+      },
+      "method": "time_window",
+      "confidence": 0.64,
+      "evidence": "opened 11h after gitlab-org/gitlab!202830 merged, which changed app/policies/group_policy.rb"
+    },
+    "proposed": "wrong",
+    "proposedReason": "Incident 20434 is about pushes failing in secret push protection; this change merged in the same window but touches unrelated code (reviewers UI or namespace deletion).",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#20434",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "ee/app/assets/javascripts/sidebar/components/reviewers/reviewer_title.vue"
+      },
+      "method": "time_window",
+      "confidence": 0.68,
+      "evidence": "opened 4h after gitlab-org/gitlab!201943 merged, which changed ee/app/assets/javascripts/sidebar/components/reviewers/reviewer_title.vue"
+    },
+    "proposed": "wrong",
+    "proposedReason": "Incident 20434 is about pushes failing in secret push protection; this change merged in the same window but touches unrelated code (reviewers UI or namespace deletion).",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!175475",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "ee/lib/gitlab/checks/secrets_check.rb"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!175475, which changed ee/lib/gitlab/checks/secrets_check.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!213623",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/models/concerns/participable.rb"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!213623, which changed app/models/concerns/participable.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!227039",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/assets/javascripts/sidebar/queries/get_mr_participants.query.graphql"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!227039, which changed app/assets/javascripts/sidebar/queries/get_mr_participants.query.graphql"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!182861",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/policies/ci/pipeline_policy.rb"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!182861, which changed app/policies/ci/pipeline_policy.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!178865",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/policies/ci/pipeline_policy.rb"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!178865, which changed app/policies/ci/pipeline_policy.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!208492",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/views/protected_branches/shared/_index.html.haml"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!208492, which changed app/views/protected_branches/shared/_index.html.haml"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!215092",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/graphql/types/work_items/widgets/participants_type.rb"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!215092, which changed app/graphql/types/work_items/widgets/participants_type.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!218787",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/assets/javascripts/vue_shared/components/user_select/user_select.vue"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!218787, which changed app/assets/javascripts/vue_shared/components/user_select/user_select.vue"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!227040",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/assets/javascripts/merge_requests/components/reviewers/reviewer_dropdown.vue"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!227040, which changed app/assets/javascripts/merge_requests/components/reviewers/reviewer_dropdown.vue"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#19377",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "lib/api/ci/pipelines.rb"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.9,
+      "evidence": "references gitlab-org/gitlab!178865, which changed lib/api/ci/pipelines.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "The incident names the change, and that change changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!195998",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "lib/api/merge_requests.rb"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!195998, which changed lib/api/merge_requests.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!217856",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "ee/app/assets/javascripts/graphql_shared/queries/project_autocomplete_users_with_mr_permissions.query.graphql"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!217856, which changed ee/app/assets/javascripts/graphql_shared/queries/project_autocomplete_users_with_mr_permissions.query.graphql"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!202830",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/policies/project_policy.rb"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!202830, which changed app/policies/project_policy.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#21526",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/assets/javascripts/work_items/components/work_item_assignees.vue"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.9,
+      "evidence": "references gitlab-org/gitlab!227039, which changed app/assets/javascripts/work_items/components/work_item_assignees.vue"
+    },
+    "proposed": "correct",
+    "proposedReason": "The incident names the change, and that change changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!203751",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/assets/javascripts/merge_request_dashboard/queries/merge_request.fragment.graphql"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!203751, which changed app/assets/javascripts/merge_request_dashboard/queries/merge_request.fragment.graphql"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!201716",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/policies/project_policy.rb"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!201716, which changed app/policies/project_policy.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!227790",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/models/merge_request_assignee.rb"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!227790, which changed app/models/merge_request_assignee.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!210742",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "lib/gitlab/quick_actions/merge_request_actions.rb"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!210742, which changed lib/gitlab/quick_actions/merge_request_actions.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!226647",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/assets/javascripts/merge_requests/components/reviewers/queries/constants.js"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!226647, which changed app/assets/javascripts/merge_requests/components/reviewers/queries/constants.js"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!202920",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "ee/lib/gitlab/checks/secret_push_protection/payload_processor.rb"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!202920, which changed ee/lib/gitlab/checks/secret_push_protection/payload_processor.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!206554",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/assets/javascripts/merge_request_dashboard/queries/merge_request.fragment.graphql"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!206554, which changed app/assets/javascripts/merge_request_dashboard/queries/merge_request.fragment.graphql"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!225687",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "ee/app/assets/javascripts/graphql_shared/fragments/user_disabled_for_duo_usage.fragment.graphql"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!225687, which changed ee/app/assets/javascripts/graphql_shared/fragments/user_disabled_for_duo_usage.fragment.graphql"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!192706",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "lib/api/merge_requests.rb"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!192706, which changed lib/api/merge_requests.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!229536",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "app/models/merge_request_reviewer.rb"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!229536, which changed app/models/merge_request_reviewer.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-org/gitlab!199324",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "ee/app/views/projects/settings/repository/_protected_branches.html.haml"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.95,
+      "evidence": "is the change gitlab-org/gitlab!199324, which changed ee/app/views/projects/settings/repository/_protected_branches.html.haml"
+    },
+    "proposed": "correct",
+    "proposedReason": "The document is the change itself and it changed this file.",
+    "confirmed": null
+  },
+  {
+    "link": {
+      "documentId": "gitlab:gitlab-com/gl-infra/production#19090",
+      "target": {
+        "repo": "gitlab-org/gitlab",
+        "path": "ee/lib/gitlab/checks/secrets_check.rb"
+      },
+      "method": "explicit_ref",
+      "confidence": 0.9,
+      "evidence": "references gitlab-org/gitlab!177216, which changed ee/lib/gitlab/checks/secrets_check.rb"
+    },
+    "proposed": "correct",
+    "proposedReason": "The incident names the change, and that change changed this file.",
+    "confirmed": null
+  }
+]

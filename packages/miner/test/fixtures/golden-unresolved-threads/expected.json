@@ -1,0 +1,41 @@
+{
+  "caseId": "synthetic-case-0001",
+  "callId": "call-golden-1",
+  "truncated": false,
+  "dropped": [],
+  "candidates": [
+    {
+      "checkKind": "integration",
+      "rationale": "The refactor removed the check, so API merges skipped the resolution requirement.",
+      "evidence": [
+        {"source": "diff:buggy", "quote": "raise_error('Unresolved threads block the merge')"},
+        {"source": "gitlab:synthetic/project!101", "quote": "merge requests with unresolved threads could be merged through the API"}
+      ],
+      "invariant": {
+        "domain": "merge-requests",
+        "statement": "A merge request with unresolved threads can never be merged when its project requires all threads to be resolved, through any entry point.",
+        "scope": {"paths": ["app/services/merge_requests/merge_service.rb", "app/models/merge_request.rb"]},
+        "sources": ["synthetic-case-0001", "diff:buggy", "gitlab:synthetic/project!101"],
+        "fromLinkedText": true,
+        "status": "candidate",
+        "createdAt": "2026-12-03T00:00:00.000Z"
+      }
+    },
+    {
+      "checkKind": "unit",
+      "rationale": "The guard sits next to the removed check.",
+      "evidence": [
+        {"source": "diff:buggy", "quote": "raise_error('Merge request is not mergeable') unless merge_request.mergeable?"}
+      ],
+      "invariant": {
+        "domain": "merge-requests",
+        "statement": "MergeService refuses a merge request that is not mergeable.",
+        "scope": {"paths": ["app/services/merge_requests/merge_service.rb"]},
+        "sources": ["synthetic-case-0001", "diff:buggy"],
+        "fromLinkedText": false,
+        "status": "candidate",
+        "createdAt": "2026-12-03T00:00:00.000Z"
+      }
+    }
+  ]
+}
