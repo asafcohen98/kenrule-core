@@ -1,7 +1,7 @@
 # Temporal split: cases dated after `cutoff` are for testing only and are never fed to the miner.
 repo: gitlab-org/gitlab
 domain: merge-requests # chosen in week 1; see docs/week1-report.md
-neighbors: []       # two neighboring domains, from CODEOWNERS
+neighbors: [source-code, authorization] # from CODEOWNERS; see docs/week1-report.md
 window_months: 24
 window_end: 2026-12-01   # exclusive; window is [window_end - window_months, window_end)
 cutoff: 2026-04-01       # ~16 months into the window; last 8 months are test
