@@ -45,6 +45,12 @@ importers:
         specifier: workspace:*
         version: link:../shared
 
+  packages/miner:
+    dependencies:
+      '@kenrule/shared':
+        specifier: workspace:*
+        version: link:../shared
+
   packages/router: {}
 
   packages/shared: {}
