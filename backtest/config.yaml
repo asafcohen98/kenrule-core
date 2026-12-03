@@ -4,7 +4,7 @@ domain: ""          # chosen in week 1, from backtest/summary.md
 neighbors: []       # two neighboring domains, from CODEOWNERS
 window_months: 24
 window_end: 2026-12-01   # exclusive; window is [window_end - window_months, window_end)
-cutoff: 2026-08-01       # ~20 months into the window; last 4 months are test
+cutoff: 2026-04-01       # ~16 months into the window; last 8 months are test
 incident_project: gitlab-com/gl-infra/production
 incident_labels:         # each is ANDed with "incident"
   - RootCause::Software-Change
