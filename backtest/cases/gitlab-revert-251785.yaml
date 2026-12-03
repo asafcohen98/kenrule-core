@@ -28,8 +28,9 @@ production_files:
   - app/workers/authorized_project_update/user_refresh_from_replica_worker.rb
   - app/workers/authorized_project_update/user_refresh_over_user_range_worker.rb
   - app/workers/authorized_projects_worker.rb
-domains: []
-domain_source: none
+domains:
+  - authorization
+domain_source: fallback
 cross_domain: false
 group_labels: []
 linked_documents:

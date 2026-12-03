@@ -28,8 +28,9 @@ production_files:
   - ee/app/workers/security/scans/ingest_reports_worker.rb
   - ee/app/workers/security/store_scans_worker.rb
   - ee/app/workers/security/vulnerability_scanning/process_sbom_scan_worker.rb
-domains: []
-domain_source: none
+domains:
+  - security-insights
+domain_source: fallback
 cross_domain: false
 group_labels:
   - group::vulnerability management

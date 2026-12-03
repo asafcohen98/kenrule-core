@@ -19,8 +19,9 @@ files:
 production_files:
   - ee/app/finders/members/billed_members_finder.rb
   - ee/lib/ee/api/members.rb
-domains: []
-domain_source: none
+domains:
+  - fulfillment
+domain_source: fallback
 cross_domain: false
 group_labels:
   - group::seat management

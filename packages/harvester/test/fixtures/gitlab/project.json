@@ -2,5 +2,6 @@
   "id": 7444821,
   "path_with_namespace": "gitlab-com/gl-infra/production",
   "visibility": "public",
+  "issues_access_level": null,
   "web_url": "https://gitlab.com/gitlab-com/gl-infra/production"
 }

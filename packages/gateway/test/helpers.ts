@@ -77,7 +77,7 @@ export function fakeSecrets(): FakeSecret[] {
 
 /**
  * Environment-variable style assignments seen in pasted .env files and CI logs.
- * KNOWN BUG: src/redact/secrets.ts does not redact these (`\b` does not match after `_`).
+ * Regression cases: `\b` does not match after `_`, so these once slipped through.
  */
 export function envStyleSecrets(): FakeSecret[] {
   const v = "Val" + "ue" + "9x8y7z6w5";

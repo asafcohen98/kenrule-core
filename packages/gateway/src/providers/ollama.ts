@@ -1,3 +1,4 @@
+import { withTrailingSlash } from "../redact/presidio.js";
 import type { Provider, ProviderRequest, ProviderResponse } from "../types.js";
 
 export interface OllamaOptions {
@@ -24,7 +25,10 @@ export class OllamaProvider implements Provider {
 
   constructor(opts: OllamaOptions) {
     this.model = opts.model;
-    this.#url = new URL("/api/chat", opts.baseUrl);
+    this.#url = new URL("api/chat", withTrailingSlash(opts.baseUrl));
+    if (this.#url.protocol !== "http:" && this.#url.protocol !== "https:") {
+      throw new Error("OLLAMA_URL must be http or https");
+    }
     this.#timeoutMs = opts.timeoutMs ?? 300_000;
     this.#fetch = opts.fetch ?? fetch;
   }
@@ -42,6 +46,7 @@ export class OllamaProvider implements Provider {
         ],
         options: { num_predict: req.maxTokens },
       }),
+      redirect: "error",
       signal: AbortSignal.timeout(this.#timeoutMs),
     });
     if (!res.ok) throw new Error(`Ollama returned HTTP ${res.status}`);

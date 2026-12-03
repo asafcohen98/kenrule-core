@@ -25,8 +25,9 @@ production_files:
   - ee/app/assets/javascripts/security_inventory/constants.js
   - ee/app/assets/javascripts/security_inventory/graphql/helper.js
   - ee/app/assets/javascripts/security_inventory/graphql/subgroups_and_projects.query.graphql
-domains: []
-domain_source: none
+domains:
+  - security-insights
+domain_source: fallback
 cross_domain: false
 group_labels: []
 linked_documents:

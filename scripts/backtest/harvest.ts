@@ -86,8 +86,11 @@ const LIMIT = Number(args[args.indexOf("--limit") + 1]) || Infinity;
 const DRY_RUN = args.includes("--dry-run");
 
 const log = stderrLogger;
+// Authenticated runs can see non-public data: they use a separate cache so a later
+// unauthenticated run never serves those responses, and non-public documents are skipped.
+const AUTHENTICATED = Boolean(process.env["GITLAB_TOKEN"]);
 const client = new GitLabClient({
-  fetch: cachingFetch(join(ROOT, ".backtest-cache/http")),
+  fetch: cachingFetch(join(ROOT, AUTHENTICATED ? ".backtest-cache/http-auth" : ".backtest-cache/http")),
   logger: log,
 });
 
@@ -198,7 +201,7 @@ async function listMergedMrs(
         page,
         ...extra,
       });
-    out.push(...res.items.filter((m) => m.merged_at && inWindow(m.merged_at, start, end)));
+    out.push(...res.items.filter((m) => isWellFormedMr(m) && m.merged_at && inWindow(m.merged_at, start, end)));
     page = res.nextPage;
   }
   return out;
@@ -246,6 +249,11 @@ async function collectIncidents(
         ...(cursor ? { cursor } : {}),
       });
       for (const doc of page.docs) {
+        // Rule 7: public data only. Never write a non-public incident into committed files.
+        if (doc.acl.visibility !== "public") {
+          skips.push({ source: "(non-public incident omitted)", reason: "incident: not public" });
+          continue;
+        }
         const repoMrs = doc.refs.prs
           .filter((r) => r.startsWith(`${REPO}!`))
           .map((r) => Number(r.slice(REPO.length + 1)));
@@ -482,10 +490,13 @@ async function buildCase(p: {
 
 const mrCache = new Map<number, Promise<GitLabMergeRequest | null>>();
 function getMr(iid: number): Promise<GitLabMergeRequest | null> {
+  // Results are checked by isWellFormedMr before use.
   if (!Number.isInteger(iid) || iid <= 0) return Promise.resolve(null);
   let p = mrCache.get(iid);
   if (!p) {
-    p = client.tryGet<GitLabMergeRequest>(`${REPO_API}/merge_requests/${iid}`);
+    p = client
+      .tryGet<GitLabMergeRequest>(`${REPO_API}/merge_requests/${iid}`)
+      .then((mr) => (mr && isWellFormedMr(mr) ? mr : null));
     mrCache.set(iid, p);
   }
   return p;
@@ -503,13 +514,43 @@ async function revertedMr(revert: GitLabMergeRequest): Promise<GitLabMergeReques
     const mr = await getMr(iid);
     if (mr) return mr;
   }
-  const commit = REVERT_COMMIT_RE.exec(desc)?.[1];
-  if (commit) {
+  // "This reverts commit <sha>" in the description or in the revert MR's commit messages.
+  const commits =
+    (await client.tryGet<GitLabCommit[]>(`${REPO_API}/merge_requests/${revert.iid}/commits`, {
+      per_page: 100,
+    })) ?? [];
+  for (const text of [desc, ...commits.map((c) => c.message)]) {
+    const commit = REVERT_COMMIT_RE.exec(text)?.[1];
+    if (!commit) continue;
     const mrs = await client.tryGet<GitLabMergeRequest[]>(
       `${REPO_API}/repository/commits/${commit}/merge_requests`,
     );
     const merged = mrs?.find((x) => x.state === "merged" && x.iid !== revert.iid);
     if (merged) return merged;
+  }
+  // Revert "Merge branch 'X' into 'master'": the merged MR whose source branch is X.
+  const branch = /^revert\s+["“]merge branch '([^']+)' into '(?:master|main)'["”]/i.exec(
+    revert.title.trim(),
+  )?.[1];
+  if (branch) {
+    const byBranch = await client.get<GitLabMergeRequest[]>(`${REPO_API}/merge_requests`, {
+      state: "merged",
+      source_branch: branch,
+      per_page: 20,
+    });
+    const hit = byBranch
+      .filter((x) => x.iid !== revert.iid && (x.merged_at ?? "") < (revert.merged_at ?? ""))
+      .sort((a, b) => (b.merged_at ?? "").localeCompare(a.merged_at ?? ""))[0];
+    if (hit) return hit;
+  }
+  // Exactly one other gitlab-org/gitlab MR linked in the description ("Original MR: <url>").
+  const linked = extractRefs(desc, REPO)
+    .prs.filter((r) => r.startsWith(`${REPO}!`))
+    .map((r) => Number(r.slice(REPO.length + 1)))
+    .filter((n) => n !== revert.iid);
+  if (linked.length === 1) {
+    const mr = await getMr(linked[0] ?? 0);
+    if (mr?.merged_at && mr.merged_at < (revert.merged_at ?? "")) return mr;
   }
   // Fall back to an exact title match: Revert "Original title".
   const title = /^revert\s+["“](.+)["”]\s*$/i.exec(revert.title.trim())?.[1];
@@ -565,6 +606,7 @@ function mrFiles(iid: number): Promise<string[]> {
 }
 
 async function commitExists(sha: string): Promise<boolean> {
+  if (!/^[0-9a-f]{40}$/.test(sha)) return false;
   return (await client.tryGet<GitLabCommit>(`${REPO_API}/repository/commits/${sha}`)) !== null;
 }
 
@@ -636,6 +678,7 @@ async function writeOutputs(cases: BacktestCase[], skips: Skip[], config: Config
   for (const f of await readdir(dir))
     if (/^gitlab-(revert|regression|inc)-\d+\.yaml$/.test(f)) await rm(join(dir, f));
   for (const c of cases) {
+    if (!/^gitlab-(revert|regression|inc)-\d+$/.test(c.id)) throw new Error("Refusing to write a case with an unexpected id");
     await writeFile(
       join(dir, `${c.id}.yaml`),
       `# Generated by scripts/backtest/harvest.ts from public GitLab data.\n${YAML.stringify(c, { lineWidth: 0 })}`,
@@ -662,6 +705,19 @@ async function writeOutputs(cases: BacktestCase[], skips: Skip[], config: Config
 
 // ---------------------------------------------------------------------------------------------
 // Helpers
+
+/** API values go into request paths and file names: check their shape first. */
+function isWellFormedMr(m: GitLabMergeRequest): boolean {
+  const sha = (x: string | null): boolean => x === null || /^[0-9a-f]{40}$/.test(x);
+  return (
+    Number.isInteger(m.iid) &&
+    m.iid > 0 &&
+    sha(m.merge_commit_sha) &&
+    sha(m.squash_commit_sha) &&
+    typeof m.web_url === "string" &&
+    m.web_url.startsWith(`https://gitlab.com/${REPO}/-/merge_requests/`)
+  );
+}
 
 function inWindow(iso: string, start: Date, end: Date): boolean {
   const t = new Date(iso).getTime();

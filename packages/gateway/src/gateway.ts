@@ -6,6 +6,8 @@ import type { AuditEntry, AuditSink, PiiRedactor, Provider } from "./types.js";
 
 const PURPOSES: ReadonlySet<ModelPurpose> = new Set(["link", "mine", "compile"]);
 export const MAX_TOKENS_CAP = 64_000;
+/** Upper bound on untrusted input, in UTF-16 units (~250k tokens). Bigger inputs are chunked upstream. */
+export const MAX_INPUT_CHARS = 1_000_000;
 
 export class GatewayError extends Error {
   constructor(
@@ -73,7 +75,9 @@ export function createGateway(deps: GatewayDeps): ModelGateway {
         const p = await deps.pii.redact(s.text);
         redactions.pii = total(p.counts);
         // PII redaction may not reintroduce a secret; re-run the cheap pass on its output.
-        redacted = redactSecrets(p.text).text;
+        const again = redactSecrets(p.text);
+        redactions.secrets += total(again.counts);
+        redacted = again.text;
       } catch (err) {
         await audit("redaction_failed", { errorType: errorType(err) });
         throw new GatewayError("redaction_failed", callId);
@@ -105,6 +109,7 @@ function isValid(req: ModelRequest): boolean {
     typeof req.system === "string" &&
     req.system.trim().length > 0 &&
     typeof req.untrustedInput === "string" &&
+    req.untrustedInput.length <= MAX_INPUT_CHARS &&
     Number.isInteger(req.maxTokens) &&
     req.maxTokens > 0 &&
     req.maxTokens <= MAX_TOKENS_CAP

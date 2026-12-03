@@ -33,7 +33,7 @@ export class GitLabIncidentConnector implements Connector {
   readonly #client: GitLabClient;
   readonly #log: Logger;
   readonly #perPage: number;
-  #visibility: GitLabProject["visibility"] | undefined;
+  #project_: GitLabProject | undefined;
 
   constructor(opts: GitLabIncidentOptions = {}) {
     this.#project = opts.project ?? DEFAULT_PROJECT;
@@ -76,9 +76,9 @@ export class GitLabIncidentConnector implements Connector {
     return res.nextPage ? { docs, nextCursor: String(res.nextPage) } : { docs };
   }
 
-  async #projectVisibility(): Promise<GitLabProject["visibility"]> {
-    this.#visibility ??= (await this.#client.get<GitLabProject>(projectPath(this.#project))).visibility;
-    return this.#visibility;
+  async #projectVisibility(): Promise<ProjectAccess> {
+    this.#project_ ??= await this.#client.get<GitLabProject>(projectPath(this.#project));
+    return effectiveVisibility(this.#project_, this.#client.authenticated);
   }
 
   async #relatedMergeRequests(iid: number): Promise<string[]> {
@@ -134,7 +134,7 @@ export function toSourceDocument(
   issue: GitLabIssue,
   notes: GitLabNote[],
   project: string,
-  projectVisibility: GitLabProject["visibility"],
+  projectVisibility: ProjectAccess,
   relatedMergeRequests: string[] = [],
 ): SourceDocument {
   const url = assertGitLabUrl(issue.web_url).toString();
@@ -165,7 +165,7 @@ export function toSourceDocument(
 export function aclFor(
   issue: Pick<GitLabIssue, "confidential" | "author">,
   project: string,
-  visibility: GitLabProject["visibility"],
+  visibility: ProjectAccess,
 ): SourceAcl {
   if (visibility === "public" && !issue.confidential) return { visibility: "public", principals: [] };
   if (issue.confidential) {
@@ -177,4 +177,18 @@ export function aclFor(
     visibility: "restricted",
     principals: [visibility === "internal" ? "gitlab:instance:authenticated" : `gitlab:project:${project}:member`],
   };
+}
+
+/** Who can see issues: project visibility, narrowed when the issues feature is members-only. */
+export type ProjectAccess = GitLabProject["visibility"];
+
+export function effectiveVisibility(p: GitLabProject, authenticated: boolean): ProjectAccess {
+  if (!(["public", "internal", "private"] as const).some((v) => v === (p.visibility as string))) return "private";
+  // Without a token we only ever see what anonymous users see: if the project is public and
+  // we can read its issues anonymously, they are public. (gitlab.com omits
+  // issues_access_level from anonymous responses.)
+  if (!authenticated) return p.visibility === "public" ? "public" : "private";
+  // With a token, members-only issue trackers must not be marked public. Unknown → narrowest.
+  if (p.issues_access_level !== "enabled") return "private";
+  return p.visibility;
 }

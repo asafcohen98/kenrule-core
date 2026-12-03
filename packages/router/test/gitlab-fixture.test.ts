@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { matchPath, parseCodeowners, type SectionMatch } from "../src/index.js";
+import { shape } from "./helpers.js";
 
 const text = readFileSync(new URL("./fixtures/gitlab-CODEOWNERS", import.meta.url), "utf8");
 const co = parseCodeowners(text);
@@ -77,6 +78,9 @@ describe("gitlab-org/gitlab CODEOWNERS (recorded 2026-12-03)", () => {
   });
 
   it("is stable across repeated parses", () => {
-    expect(parseCodeowners(text)).toEqual(co);
+    const again = parseCodeowners(text);
+    expect(shape(again)).toEqual(shape(co));
+    for (const p of ["app/models/merge_request.rb", "app/policies/project_policy.rb", "doc/index.md", "nope/x"])
+      expect(matchPath(again, p)).toEqual(matchPath(co, p));
   });
 });

@@ -61,8 +61,7 @@ describe("PresidioRedactor", () => {
 
   // Presidio is Python: offsets count code points. JS strings count UTF-16 units, so
   // any astral character (emoji, common in Slack) before a finding shifts the span.
-  // Expected to fail until the implementation converts offsets; see report.
-  it.fails(
+  it(
     "redacts the right span when an emoji precedes the finding (code point offsets)",
     async () => {
       // Three astral emoji before the name: Presidio's code-point offsets are 3 less than JS's.

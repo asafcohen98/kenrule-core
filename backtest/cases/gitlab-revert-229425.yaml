@@ -38,8 +38,9 @@ production_files:
   - ee/app/services/analytics/ai_analytics/ai_user_metrics_service.rb
   - ee/db/fixtures/development/94_ai_usage_stats.rb
   - public/-/graphql/introspection_result.json
-domains: []
-domain_source: none
+domains:
+  - fulfillment
+domain_source: fallback
 cross_domain: false
 group_labels:
   - group::optimize

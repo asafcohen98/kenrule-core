@@ -41,8 +41,9 @@ production_files:
   - ee/app/presenters/onboarding/get_started_presenter.rb
   - ee/app/services/gitlab_subscriptions/trials/apply_trial_service.rb
   - ee/app/services/registrations/base_namespace_create_service.rb
-domains: []
-domain_source: none
+domains:
+  - fulfillment
+domain_source: fallback
 cross_domain: false
 group_labels: []
 linked_documents:

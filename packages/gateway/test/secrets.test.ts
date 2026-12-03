@@ -13,9 +13,8 @@ describe("redactSecrets", () => {
     });
   }
 
-  // KNOWN BUG, expected to fail until fixed: see envStyleSecrets().
   for (const secret of envStyleSecrets()) {
-    it.fails(`removes env-style ${secret.kind}=...`, () => {
+    it(`removes env-style ${secret.kind}=...`, () => {
       expect(redactSecrets(secret.text).text).not.toContain(secret.value);
     });
   }

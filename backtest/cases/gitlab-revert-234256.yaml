@@ -41,8 +41,9 @@ production_files:
   - ee/lib/gitlab/product_analytics/developments/setup.rb
 domains:
   - ai
+  - fulfillment
 domain_source: fallback
-cross_domain: false
+cross_domain: true
 group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!230811

@@ -80,10 +80,9 @@ describe("secrets never reach the provider", () => {
   });
 });
 
-describe("KNOWN BUG: env-style secret assignments", () => {
-  // Expected to fail until src/redact/secrets.ts handles `NAME_PASSWORD=` style keys.
+describe("env-style secret assignments (regression)", () => {
   for (const secret of envStyleSecrets()) {
-    it.fails(`does not send ${secret.kind}=... to the provider`, async () => {
+    it(`does not send ${secret.kind}=... to the provider`, async () => {
       const { provider, gateway } = setup();
       await gateway.complete(request({ untrustedInput: `from the CI log: ${secret.text}` }));
       expect(onlyCall(provider.calls).user).not.toContain(secret.value);

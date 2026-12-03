@@ -31,10 +31,9 @@ production_files:
   - ee/app/views/projects/push_rules/_index.html.haml
   - ee/lib/api/project_push_rule.rb
 domains:
-  - backend-and-or
   - source-code
 domain_source: codeowners+fallback
-cross_domain: true
+cross_domain: false
 group_labels:
   - group::source code
 linked_documents:

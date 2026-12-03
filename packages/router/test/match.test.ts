@@ -1,7 +1,7 @@
 // Matching rules from GitLab's CODEOWNERS reference: anchoring, directories, `*` vs `**`,
 // last match wins within a section, exclusions, one result per owning section.
 import { describe, expect, it } from "vitest";
-import { globToRegex, matchPath, parseCodeowners } from "../src/index.js";
+import { compileGlob, matchPath, parseCodeowners } from "../src/index.js";
 
 const owns = (text: string, path: string): boolean =>
   matchPath(parseCodeowners(text), path).length > 0;
@@ -88,7 +88,7 @@ describe("wildcards", () => {
   });
 });
 
-describe("regex special characters are literal", () => {
+describe("characters that are special in regex syntax are literal", () => {
   const cases: [pattern: string, hit: string, miss: string][] = [
     ["file(1).rb", "lib/file(1).rb", "lib/file1.rb"],
     ["a+b.rb", "a+b.rb", "aab.rb"],
@@ -99,9 +99,13 @@ describe("regex special characters are literal", () => {
     ["dir\\name.rb", "dir\\name.rb", "dirname.rb"],
   ];
   it.each(cases)("%s", (pattern, hit, miss) => {
-    const re = globToRegex(pattern);
-    expect(re.test(hit)).toBe(true);
-    expect(re.test(miss)).toBe(false);
+    const matches = compileGlob(pattern);
+    expect(matches(hit)).toBe(true);
+    expect(matches(miss)).toBe(false);
+    // In CODEOWNERS text a backslash escapes the next character, so write it as `\\`.
+    const line = `${pattern.replaceAll("\\", "\\\\")} @x\n`;
+    expect(owns(line, hit)).toBe(true);
+    expect(owns(line, miss)).toBe(false);
   });
 
   it("`.` in a pattern is not a wildcard", () => {
@@ -197,10 +201,8 @@ describe("exclusions", () => {
     expect(matchPath(co, "doc/img/a/b.md")).toHaveLength(1);
   });
 
-  // Probable bug (codeowners.ts:90-91): exclusions take part in "last match wins", so a broader
-  // pattern written after `!path` puts the excluded path back. GitLab documents exclusions as removing
-  // the path from the section; they are not re-included by a later pattern in the same section.
-  it.fails("an excluded path is not re-included by a later pattern in the same section", () => {
+  // Was a pinned bug (exclusions took part in "last match wins"); fixed.
+  it("an excluded path is not re-included by a later pattern in the same section", () => {
     const t = ["[Ruby] @ruby", "!/config/example.rb", "*.rb"].join("\n");
     expect(matchPath(parseCodeowners(t), "config/example.rb")).toEqual([]);
   });

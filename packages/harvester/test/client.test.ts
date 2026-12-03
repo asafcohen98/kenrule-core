@@ -134,6 +134,15 @@ describe("token", () => {
     expect(log.dump()).not.toContain(token);
     expect(log.dump()).not.toContain(token.slice(4)); // no partial token either
   });
+  it("an empty token counts as no token: not authenticated, no auth header", async () => {
+    const { fetch, calls } = fakeFetch();
+    const client = new GitLabClient({ fetch, token: "" });
+    expect(client.authenticated).toBe(false);
+    await client.get(projectPath(PROJECT));
+    expect(calls[0]!.headers.has("private-token")).toBe(false);
+    expect(calls[0]!.headers.has("authorization")).toBe(false);
+  });
+
   it("never appears in logs when a network error is retried", async () => {
     const token = fakeToken();
     const log = captureLogger();
@@ -194,6 +203,23 @@ describe("backoff", () => {
     await expect(client.get(projectPath(PROJECT))).rejects.toMatchObject({ status: 429 });
     expect(calls).toHaveLength(4);
     expect(s.waits).toHaveLength(3);
+  });
+
+  it("honors Retry-After as an HTTP-date", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-03T12:00:00Z"));
+    try {
+      let n = 0;
+      const { fetch } = fakeFetch(() =>
+        n++ === 0 ? status(429, { "retry-after": "Thu, 03 Dec 2026 12:00:10 GMT" }) : json({}),
+      );
+      const s = noSleep();
+      const client = new GitLabClient({ fetch, token: undefined, sleep: s.sleep });
+      await client.get(projectPath(PROJECT));
+      expect(s.waits).toEqual([10_000]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("caps an absurd Retry-After instead of sleeping for it", async () => {
@@ -258,7 +284,7 @@ describe("SSRF guard", () => {
     expect(() => projectPath(p)).toThrow();
   });
 
-  // BUG (src/gitlab/client.ts:247): the projectPath regex allows ".." as a segment.
+  // Regression (was a bug: the projectPath regex allowed ".." as a segment).
   // Regression tests: traversal segments are rejected.
   it.each(["../admin", "group/../../admin", "group/..", "group/project/../../users"])(
     "projectPath rejects traversal %j",

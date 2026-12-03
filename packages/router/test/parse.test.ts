@@ -3,6 +3,7 @@
 // same-name sections merged case-insensitively, `!pattern` exclusions, escaped spaces / `#`.
 import { describe, expect, it } from "vitest";
 import { matchPath, parseCodeowners } from "../src/index.js";
+import { shape } from "./helpers.js";
 
 const sectionNames = (text: string): string[] => parseCodeowners(text).sections.map((s) => s.name);
 
@@ -32,7 +33,8 @@ describe("comments and blank lines", () => {
   it("accepts CRLF line endings with the same line numbers", () => {
     const lf = parseCodeowners("[A] @a\n/x/\n/y/ @y\n");
     const crlf = parseCodeowners("[A] @a\r\n/x/\r\n/y/ @y\r\n");
-    expect(crlf).toEqual(lf);
+    expect(shape(crlf)).toEqual(shape(lf));
+    expect(matchPath(crlf, "y/a")).toEqual(matchPath(lf, "y/a"));
   });
 });
 
@@ -110,16 +112,16 @@ describe("section headers", () => {
     ]);
   });
 
-  // Probable bug (codeowners.ts:54-55, :94): default owners are stored once per merged section, so
-  // entries under a later same-name header inherit the FIRST header's defaults. GitLab resolves an
-  // owner-less entry against the header it is written under.
-  it.fails(
+  // Was a pinned bug (merged sections used the first header's defaults); fixed.
+  it(
     "in merged sections, an owner-less entry takes the default owners of the header it sits under",
     () => {
       const text = ["[Docs] @docs-a", "/a/", "[docs] @docs-b", "/b/"].join("\n");
       const co = parseCodeowners(text);
       expect(matchPath(co, "a/x.md")[0]!.owners).toEqual(["@docs-a"]);
       expect(matchPath(co, "b/x.md")[0]!.owners).toEqual(["@docs-b"]);
+      expect(co.sections).toHaveLength(1);
+      expect(co.sections[0]!.entries.map((e) => e.sectionOwners)).toEqual([["@docs-a"], ["@docs-b"]]);
     },
   );
 });

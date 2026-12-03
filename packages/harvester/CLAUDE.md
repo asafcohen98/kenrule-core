@@ -3,8 +3,9 @@
 Read-only connectors that turn sources into `SourceDocument[]` (see `packages/shared`).
 
 Rules:
+
 - Read-only scopes only. Each connector documents its scopes in `src/<source>/SCOPES.md`. If a source can't be read with read-only scopes, stop and ask.
-- Attach `acl` from the source's own permissions to every document.
+- Attach `acl` from the source's own permissions to every document. GitLab: see the ACL mapping in `src/gitlab/SCOPES.md`. With a token, `public` needs `issues_access_level: enabled`.
 - Fill `refs` (commits, PRs, tickets, files) from explicit references in the text.
 - Tokens come from `process.env.<SOURCE>_TOKEN`. Never log document text or tokens: log ids and counts only.
 - No model calls here.

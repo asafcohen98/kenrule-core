@@ -30,6 +30,8 @@ export interface GitLabProject {
   id: number;
   path_with_namespace: string;
   visibility: "public" | "internal" | "private";
+  /** "enabled" means everyone who can see the project can see its issues. */
+  issues_access_level?: "enabled" | "private" | "disabled";
 }
 
 export interface GitLabMergeRequest {

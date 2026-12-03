@@ -13,10 +13,17 @@ const PATTERNS: ReadonlyArray<readonly [kind: string, re: RegExp]> = [
   ["slack_webhook", /https:\/\/hooks\.slack\.com\/services\/[A-Za-z0-9/]+/g],
   ["jwt", /\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/g],
   ["url_credentials", /(?<=[a-z][a-z0-9+.-]*:\/\/)[^\s/:@]+:[^\s/@]+(?=@)/gi],
-  ["bearer", /(?<=\bBearer\s+)[A-Za-z0-9._~+/=-]{16,}/g],
+  ["bearer", /(?<=\bBearer\s{1,8})[A-Za-z0-9._~+/=-]{16,}/g],
+  // AWS secret access keys are 40 base64 chars; only redacted next to their usual names.
+  [
+    "aws_secret_key",
+    /(?<=aws[_-]?secret[_-]?(?:access[_-]?)?key["']?\s{0,8}[:=]\s{0,8}["']?)[A-Za-z0-9/+=]{40}/gi,
+  ],
+  // NAME=value and "name": "value" forms, including env-style prefixes (DB_PASSWORD=,
+  // X_API_KEY=, GITLAB_PRIVATE_TOKEN=). `_` is a word character, so no \b before the name.
   [
     "assignment",
-    /(?<=\b(?:password|passwd|pwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token|client[_-]?secret|private[_-]?token)["']?\s*[:=]\s*["']?)[^\s"',;]{6,}/gi,
+    /(?<=(?<![A-Za-z0-9])(?:[A-Za-z0-9]+[_.-])*(?:password|passwd|pwd|secret|secret[_-]?access[_-]?key|api[_-]?key|access[_-]?key|access[_-]?token|auth[_-]?token|bot[_-]?token|token|client[_-]?secret|private[_-]?token)["']?\s{0,8}[:=]\s{0,8}["']?)[^\s"',;]{6,}/gi,
   ],
 ];
 

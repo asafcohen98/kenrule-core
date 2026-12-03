@@ -68,13 +68,12 @@ describe("extractRefs: explicit references only", () => {
     expect(r).toEqual({ commits: [], prs: [], tickets: [], files: [] });
   });
 
-  // BUG (src/gitlab/refs.ts:216): decodeURIComponent throws URIError on malformed input,
-  // and toSourceDocument doesn't catch it, so one issue's text fails the whole list() page.
+  // Regression (was a bug: decodeURIComponent threw URIError and failed the whole list() page).
   it("never throws on malformed percent-encoding in a blob URL (untrusted text)", () => {
     expect(() => extractRefs("https://gitlab.com/a/b/-/blob/main/%E0%A4%A.rb", P)).not.toThrow();
   });
 
-  // BUG (src/gitlab/refs.ts:216): %2F-encoded ".." segments decode into a traversal path in refs.files.
+  // Regression (was a bug: %2F-encoded ".." segments decoded into a traversal path in refs.files).
   it("does not emit traversal paths from blob URLs", () => {
     const r = extractRefs("https://gitlab.com/a/b/-/blob/main/..%2F..%2Fetc%2Fpasswd.rb", P);
     for (const f of r.files) expect(f).not.toContain("..");

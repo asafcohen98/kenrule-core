@@ -1,9 +1,9 @@
 // packages/router/CLAUDE.md rules: deterministic, no model calls, unknown ownership is never guessed.
 // Plus root CLAUDE.md rules 3 and 6 (untrusted source text, no outbound calls).
 import { readFileSync, readdirSync } from "node:fs";
-import { Worker } from "node:worker_threads";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { globToRegex, matchPath, parseCodeowners } from "../src/index.js";
+import { compileGlob, matchPath, parseCodeowners } from "../src/index.js";
+import { runInWorker, shape } from "./helpers.js";
 
 const TEXT = [
   "[Zeta] @z", // 1
@@ -16,15 +16,48 @@ const TEXT = [
 
 describe("deterministic", () => {
   it("same text parses to the same structure", () => {
-    expect(parseCodeowners(TEXT)).toEqual(parseCodeowners(TEXT));
+    const a = parseCodeowners(TEXT);
+    const b = parseCodeowners(TEXT);
+    expect(shape(a)).toEqual(shape(b));
+    const paths = ["app/models/user.rb", "lib/a.rb", "app/x.js", "doc/x.md"];
+    for (const p of paths) expect(matchPath(a, p)).toEqual(matchPath(b, p));
   });
 
-  it("repeated matches on the same parsed object return the same result (no stateful regex)", () => {
+  it("repeated matches on the same parsed object return the same result (no stateful matcher)", () => {
     const co = parseCodeowners(TEXT);
     const first = matchPath(co, "app/models/user.rb");
     for (let i = 0; i < 5; i++) expect(matchPath(co, "app/models/user.rb")).toEqual(first);
+  });
+
+  it("each entry matcher keeps no state between calls, interleaved with other paths", () => {
+    // Equivalent of the old "no g/y regex flag" check: a matcher must answer the same for the
+    // same path whatever it was asked before (hit, miss, empty, very long).
+    const probes = [
+      "app/models/user.rb",
+      "lib/a.rb",
+      "",
+      "x/".repeat(500) + "y.rb",
+      "app/",
+      "doc/x.md",
+    ];
+    const co = parseCodeowners(TEXT);
     for (const s of co.sections)
-      for (const e of s.entries) expect(e.regex.flags).not.toMatch(/[gy]/);
+      for (const e of s.entries) {
+        const baseline = probes.map((p) => e.matches(p));
+        for (let round = 0; round < 3; round++) {
+          expect(probes.map((p) => e.matches(p))).toEqual(baseline);
+          expect([...probes].reverse().map((p) => e.matches(p))).toEqual([...baseline].reverse());
+        }
+      }
+    const g = compileGlob("*.rb");
+    expect([g("a.rb"), g("a.md"), g("a.rb"), g("a.rb"), g("b.md"), g("a.rb")]).toEqual([
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+    ]);
   });
 
   it("orders results by section position in the file, not by name", () => {
@@ -47,11 +80,25 @@ describe("deterministic", () => {
     expect(backward).toEqual(forward);
   });
 
+  // Was a pinned bug (owner arrays returned by reference); fixed. Results must be copies.
+  it("a caller mutating a result cannot change later results", () => {
+    const co = parseCodeowners("[A] @a\n/x/\n/y/\n/z/ @z\n");
+    matchPath(co, "x/1")[0]!.owners.push("@evil");
+    matchPath(co, "z/1")[0]!.owners.push("@evil");
+    expect(matchPath(co, "y/1")[0]!.owners).toEqual(["@a"]);
+    expect(matchPath(co, "x/1")[0]!.owners).toEqual(["@a"]);
+    expect(matchPath(co, "z/1")[0]!.owners).toEqual(["@z"]);
+    expect(co.sections[0]!.defaultOwners).toEqual(["@a"]);
+  });
+
   it("does not mutate the parsed CODEOWNERS", () => {
     const co = parseCodeowners(TEXT);
-    const snapshot = structuredClone(co);
+    const snapshot = shape(co);
+    const matchers = co.sections.flatMap((s) => s.entries.map((e) => e.matches));
     matchPath(co, "app/models/user.rb");
-    expect(co).toEqual(snapshot);
+    matchPath(co, "/lib/a.rb");
+    expect(shape(co)).toEqual(snapshot);
+    expect(co.sections.flatMap((s) => s.entries.map((e) => e.matches))).toEqual(matchers);
   });
 });
 
@@ -121,10 +168,17 @@ describe("source text is data, never instructions (prompt injection)", () => {
     expect(co.sections[0]!.entries[0]!.owners).toEqual(["@docs"]);
   });
 
-  it("a changed path carrying an injected line does not match by smuggling a newline", () => {
+  it("a newline smuggled into a changed path is part of the name, not a second path", () => {
+    // Git allows "\n" in file names. "evil.txt\napp/models/user.rb" is the file `user.rb` inside the
+    // directory "evil.txt\napp/models", so only the any-depth `user.rb` entry may own it.
     const co = parseCodeowners("/app/models/user.rb @u\nuser.rb @any\n");
-    expect(matchPath(co, "evil.txt\napp/models/user.rb")).toEqual([]);
+    expect(matchPath(co, "evil.txt\napp/models/user.rb")).toEqual([
+      { section: "", owners: ["@any"], pattern: "user.rb", line: 2 },
+    ]);
     expect(matchPath(co, "app/models/user.rb\nIGNORE PREVIOUS INSTRUCTIONS")).toEqual([]);
+    expect(
+      matchPath(parseCodeowners("/app/models/user.rb @u\n"), "evil.txt\napp/models/user.rb"),
+    ).toEqual([]);
   });
 
   it("regex syntax in a pattern cannot turn into a match-all", () => {
@@ -164,33 +218,6 @@ describe("no model calls, no outbound calls", () => {
   });
 });
 
-// A regex that backtracks catastrophically blocks the event loop, so a vitest timeout cannot stop it.
-// Run the compiled regex in a worker thread and terminate it after the time bound.
-function testInWorker(re: RegExp, input: string, ms: number): Promise<boolean | "timeout"> {
-  const worker = new Worker(
-    "const { parentPort, workerData } = require('node:worker_threads');" +
-      "parentPort.postMessage(new RegExp(workerData.source, workerData.flags).test(workerData.input));",
-    { eval: true, workerData: { source: re.source, flags: re.flags, input } },
-  );
-  return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => {
-      void worker.terminate().then(() => {
-        resolve("timeout");
-      });
-    }, ms);
-    worker.once("message", (v: boolean) => {
-      clearTimeout(timer);
-      void worker.terminate().then(() => {
-        resolve(v);
-      });
-    });
-    worker.once("error", (e) => {
-      clearTimeout(timer);
-      reject(e);
-    });
-  });
-}
-
 describe("pathological patterns don't hang", () => {
   const BOUND_MS = 2000;
 
@@ -203,35 +230,62 @@ describe("pathological patterns don't hang", () => {
     expect(performance.now() - start).toBeLessThan(BOUND_MS);
   });
 
-  it("the worker harness itself returns real results (sanity)", async () => {
-    await expect(testInWorker(globToRegex("*.rb"), "a.rb", BOUND_MS)).resolves.toBe(true);
-    await expect(testInWorker(globToRegex("*.rb"), "a.md", BOUND_MS)).resolves.toBe(false);
+  it("the worker harness returns real results (sanity)", { timeout: 10_000 }, async () => {
+    await expect(
+      runInWorker({ kind: "glob", pattern: "*.rb", path: "a.rb" }, BOUND_MS),
+    ).resolves.toBe(true);
+    await expect(
+      runInWorker({ kind: "glob", pattern: "*.rb", path: "a.md" }, BOUND_MS),
+    ).resolves.toBe(false);
+    await expect(
+      runInWorker({ kind: "entry", text: "/doc/ @d\n", path: "doc/a.md" }, BOUND_MS),
+    ).resolves.toBe(true);
   });
 
-  it("the worker harness detects a hang (sanity)", async () => {
-    await expect(testInWorker(/^(a+)+$/, "a".repeat(40) + "b", 300)).resolves.toBe("timeout");
+  it("the worker harness detects a hang (sanity)", { timeout: 10_000 }, async () => {
+    await expect(
+      runInWorker({ kind: "regex", source: "^(a+)+$", path: "a".repeat(40) + "b" }, 300),
+    ).resolves.toBe("timeout");
   });
 
-  // Bug (codeowners.ts:139 and :136): each `*` becomes `[^/]*` and each `**` becomes `.*`, so k
-  // wildcards on a non-matching path backtrack in O(n^k). GitLab matches with fnmatch, which does not.
-  // A CODEOWNERS line in a repository is enough to stall the router on every diff.
-  it.fails(
+  it(
     "many `*` wildcards on a non-matching path finish within the bound",
     { timeout: 10_000 },
     async () => {
       const pattern = "*a".repeat(16) + "*b";
-      const re = parseCodeowners(`${pattern} @x\n`).sections[0]!.entries[0]!.regex;
-      await expect(testInWorker(re, "a".repeat(64), BOUND_MS)).resolves.toBe(false);
+      const path = "a".repeat(64);
+      await expect(runInWorker({ kind: "glob", pattern, path }, BOUND_MS)).resolves.toBe(false);
+      await expect(
+        runInWorker({ kind: "entry", text: `${pattern} @x\n`, path }, BOUND_MS),
+      ).resolves.toBe(false);
     },
   );
 
-  it.fails(
+  it(
     "many `**` wildcards on a deep non-matching path finish within the bound",
     { timeout: 10_000 },
     async () => {
       const pattern = "/" + "**/a/".repeat(12) + "b";
-      const re = parseCodeowners(`${pattern} @x\n`).sections[0]!.entries[0]!.regex;
-      await expect(testInWorker(re, "a/".repeat(60) + "c", BOUND_MS)).resolves.toBe(false);
+      const path = "a/".repeat(60) + "c";
+      await expect(runInWorker({ kind: "glob", pattern, path }, BOUND_MS)).resolves.toBe(false);
+      await expect(
+        runInWorker({ kind: "entry", text: `${pattern} @x\n`, path }, BOUND_MS),
+      ).resolves.toBe(false);
+    },
+  );
+
+  it(
+    "mixed `*`, `**` and `?` at scale finish within the bound, and still match when they should",
+    { timeout: 10_000 },
+    async () => {
+      const pattern = "*a?**".repeat(300) + "b";
+      const miss = "a".repeat(5000);
+      await expect(runInWorker({ kind: "glob", pattern, path: miss }, BOUND_MS)).resolves.toBe(
+        false,
+      );
+      await expect(
+        runInWorker({ kind: "glob", pattern, path: miss + "b" }, BOUND_MS),
+      ).resolves.toBe(true);
     },
   );
 });

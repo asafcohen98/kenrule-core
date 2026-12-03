@@ -1,4 +1,4 @@
-export { createGateway, GatewayError, MAX_TOKENS_CAP } from "./gateway.js";
+export { createGateway, GatewayError, MAX_TOKENS_CAP, MAX_INPUT_CHARS } from "./gateway.js";
 export type { GatewayDeps } from "./gateway.js";
 export { createGatewayFromEnv } from "./config.js";
 export { FileAuditSink } from "./audit.js";

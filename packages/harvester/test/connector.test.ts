@@ -261,8 +261,7 @@ describe("pagination", () => {
 
   it.each(["abc", "0", "-1", "", "../2"])("rejects invalid cursor %j before fetching issues", rejectsCursor);
 
-  // BUG (src/gitlab/incidents.ts:54): Number.parseInt accepts trailing junk, so these
-  // are silently read as page 1 or 2.
+  // Regression (was a bug: Number.parseInt accepted trailing junk, read as page 1 or 2).
   it.each(["2abc", "1.5", "1e3", " 2"])("rejects non-canonical cursor %j", rejectsCursor);
 });
 

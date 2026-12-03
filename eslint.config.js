@@ -16,11 +16,23 @@ export default tseslint.config(
         "error",
         {
           patterns: [
-            { group: ["@anthropic-ai/*", "openai", "ollama", "@google/generative-ai", "cohere-ai"], message: "Model calls go through packages/gateway only." },
+            {
+              group: [
+                "@anthropic-ai/*", "openai", "ollama", "@google/generative-ai", "@google/genai",
+                "cohere-ai", "@mistralai/*", "groq-sdk", "@aws-sdk/client-bedrock*",
+                "@azure/openai", "ai", "@ai-sdk/*", "langchain", "@langchain/*", "llamaindex",
+              ],
+              message: "Model calls go through packages/gateway only.",
+            },
           ],
         },
       ],
     },
+  },
+  {
+    // The gateway is the one package allowed to talk to model providers.
+    files: ["packages/gateway/**"],
+    rules: { "no-restricted-imports": "off" },
   },
   {
     files: ["**/test/**"],

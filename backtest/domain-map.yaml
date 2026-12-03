@@ -37,6 +37,7 @@ exclude:
   - backend
   - frontend
   - backend and/or frontend
+  - backend and/or   # "Backend and/or Frontend" after suffix stripping
   - end-to-end
   - localization team
   - unused method linting script
@@ -111,6 +112,9 @@ fallback:
   - { pattern: '^(ee/)?(app|lib)/.*protected_(branch|tag)', domain: source-code }
   - { pattern: '^(ee/)?(app|lib)/.*push_rule', domain: source-code }
   - { pattern: '^(ee/)?app/policies/', domain: authorization }
+  - { pattern: '^(ee/)?app/(workers|services)/authorized_project_update', domain: authorization }
+  - { pattern: '^ee/app/(assets/javascripts/security_inventory|workers/sbom|workers/security)/', domain: security-insights }
+  - { pattern: '^ee/app/.*(gitlab_subscriptions|billed_members|add_on)', domain: fulfillment }
   - { pattern: '^(ee/)?(app|lib)/.*member_?role', domain: authorization }
   - { pattern: '^(ee/)?(app|lib)/.*work_items?/', domain: work-items }
   - { pattern: '^(ee/)?app/assets/javascripts/work_items/', domain: work-items }
