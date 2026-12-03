@@ -25,6 +25,7 @@ linked_documents:
   - github:saleor/saleor#17193
 revert_reason:
   class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  source: manual
+  basis: title read by hand; fix with a test that names behavior
+revert_reason_rule: user_rule
 notes: Fix checkout `line.undiscountedTotalPrice` and `line.undiscountedUnitPrice` calculations (#17193)

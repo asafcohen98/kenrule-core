@@ -30,6 +30,7 @@ linked_documents:
   - github:saleor/saleor#17105
 revert_reason:
   class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  source: manual
+  basis: title read by hand; fix with a test that names behavior
+revert_reason_rule: user_rule
 notes: Fix fetching all translations when using bulk mutation (#17105)

@@ -21,6 +21,7 @@ linked_documents:
   - github:saleor/saleor#19495
 revert_reason:
   class: other
-  source: rule
-  basis: crash or error handling, not a business rule
+  source: manual
+  basis: title read by hand; crash or error handling, not a business rule
+revert_reason_rule: other
 notes: "fix(clearorders): crash when checkout delivery is assigned (#19495)"

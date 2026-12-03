@@ -23,6 +23,7 @@ cross_domain: false
 linked_documents: []
 revert_reason:
   class: other
-  source: rule
-  basis: security advisory (title doesn't say what broke)
+  source: manual
+  basis: title read by hand; security advisory (title doesn't say what broke)
+revert_reason_rule: other
 notes: Fix CVE-2026-48744

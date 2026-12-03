@@ -21,7 +21,8 @@ cross_domain: false
 linked_documents:
   - github:saleor/saleor#17598
 revert_reason:
-  class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  class: unstated
+  source: manual
+  basis: internal call fix, behavior not stated
+revert_reason_rule: user_rule
 notes: Fix incorrect call of pluginsManager (#17598)

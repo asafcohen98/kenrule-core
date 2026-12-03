@@ -26,6 +26,7 @@ linked_documents:
   - github:saleor/saleor#19891
 revert_reason:
   class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  source: manual
+  basis: title read by hand; fix with a test that names behavior
+revert_reason_rule: user_rule
 notes: Fix duplicate checkout line created by concurrent adds of the same variant (#19889) (#19891)

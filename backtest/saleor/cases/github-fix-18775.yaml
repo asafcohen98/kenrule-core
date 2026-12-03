@@ -26,6 +26,7 @@ linked_documents:
   - github:saleor/saleor#18775
 revert_reason:
   class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  source: manual
+  basis: title read by hand; fix with a test that names behavior
+revert_reason_rule: user_rule
 notes: Fix products export with filters (#18768) (#18775)

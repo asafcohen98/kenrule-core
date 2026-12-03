@@ -12,6 +12,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import YAML from "yaml";
 import { classifyFix } from "./fix-reasons.ts";
+import { REASON_CLASSES, type RevertReason } from "./reasons.ts";
 import { GitHubCodeHost, prNumber } from "./hosts/github.ts";
 import { LocalGitRepo } from "./hosts/local-git.ts";
 import { domainOf, isProductionPath, isTestFile } from "./python-paths.ts";
@@ -35,6 +36,28 @@ interface Config {
 const configPath = resolve(process.argv[2] ?? join(ROOT, "backtest/saleor/config.yaml"));
 const outDir = dirname(configPath);
 
+/** Hand labels that override the rules; every title has been read when the file exists. */
+async function loadManual(
+  path: string,
+): Promise<Map<string, { class: RevertReason["class"]; note: string }>> {
+  let raw: unknown;
+  try {
+    raw = YAML.parse(await readFile(path, "utf8"));
+  } catch {
+    return new Map();
+  }
+  const out = new Map<string, { class: RevertReason["class"]; note: string }>();
+  for (const [id, v] of Object.entries(
+    (raw ?? {}) as Record<string, { class?: string; note?: string }>,
+  )) {
+    const cls = v.class as RevertReason["class"];
+    if (!/^github-fix-\w+$/.test(id) || !REASON_CLASSES.includes(cls) || typeof v.note !== "string")
+      throw new Error(`bad manual label for ${id}`);
+    out.set(id, { class: cls, note: v.note });
+  }
+  return out;
+}
+
 async function main(): Promise<void> {
   const config = YAML.parse(await readFile(configPath, "utf8")) as Config;
   if (config.code_host !== "github") throw new Error("harvest-fixes supports code_host: github");
@@ -47,6 +70,7 @@ async function main(): Promise<void> {
   await git.sync(start);
   const host = new GitHubCodeHost({ repo: config.repo, git });
   const commits = await host.load(start, end);
+  const manual = await loadManual(join(outDir, "fix-reasons.yaml"));
 
   const cases: Array<Record<string, unknown>> = [];
   const skips: Array<{ sha: string; title: string; reason: string }> = [];
@@ -78,9 +102,16 @@ async function main(): Promise<void> {
     ].sort();
     const n = prNumber(c.subject);
     const date = c.date.slice(0, 10);
-    const reason = classifyFix(c.subject);
+    const ruleReason = classifyFix(c.subject);
+    const caseId = `github-fix-${n !== null ? String(n) : c.sha.slice(0, 12)}`;
+    const m = manual.get(caseId);
+    const reason: RevertReason = m
+      ? { class: m.class, source: "manual", basis: m.note }
+      : manual.size > 0
+        ? { ...ruleReason, source: "manual", basis: `title read by hand; ${ruleReason.basis}` }
+        : ruleReason;
     cases.push({
-      id: `github-fix-${n !== null ? String(n) : c.sha.slice(0, 12)}`,
+      id: caseId,
       date,
       split: date < config.cutoff ? "train" : "test",
       source:
@@ -102,6 +133,7 @@ async function main(): Promise<void> {
         ...(n !== null ? (await host.closedIssues(n)).map((i) => host.issueId(i)) : []),
       ],
       revert_reason: reason,
+      revert_reason_rule: ruleReason.class,
       notes: c.subject.slice(0, 200),
     });
   }
@@ -172,6 +204,7 @@ async function main(): Promise<void> {
     countable_in_scope: split(
       countable.filter((c) => (c["domains"] as string[]).some((d) => scope.has(d))),
     ),
+    manual_overrides: manual.size,
     skipped_by_reason: count(skips.map((s) => s.reason)),
   };
   await writeFile(

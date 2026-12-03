@@ -26,6 +26,7 @@ linked_documents:
   - github:saleor/saleor#17899
 revert_reason:
   class: other
-  source: rule
-  basis: crash or error handling, not a business rule
+  source: manual
+  basis: title read by hand; crash or error handling, not a business rule
+revert_reason_rule: other
 notes: Fix productVariantBulkUpdate 500 error on duplicate channel listing create (#19355)

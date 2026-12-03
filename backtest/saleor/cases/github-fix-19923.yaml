@@ -41,7 +41,7 @@ test_files:
   - saleor/core/tests/checks/check_celery_starts.py
   - saleor/core/tests/test_core.py
 domains:
-  - webhooks
+  - integrations
 domain_source: app_folder
 cross_domain: false
 linked_documents:
@@ -49,6 +49,7 @@ linked_documents:
   - github:saleor/saleor#19890
 revert_reason:
   class: build_ci
-  source: rule
-  basis: build, CI, release, tooling or tests only
+  source: manual
+  basis: title read by hand; build, CI, release, tooling or tests only
+revert_reason_rule: build_ci
 notes: "fix: dev dependencies required to run HTTP server (#19923)"

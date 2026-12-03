@@ -15,13 +15,14 @@ production_files:
 test_files:
   - saleor/webhook/tests/test_webhook_payloads.py
 domains:
-  - webhooks
+  - integrations
 domain_source: app_folder
 cross_domain: false
 linked_documents:
   - github:saleor/saleor#19820
 revert_reason:
   class: other
-  source: rule
-  basis: crash or error handling, not a business rule
+  source: manual
+  basis: title read by hand; crash or error handling, not a business rule
+revert_reason_rule: other
 notes: Fix checkout payload crash when assigned delivery is deleted concurrently (#19820)

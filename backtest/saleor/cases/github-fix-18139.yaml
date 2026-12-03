@@ -25,7 +25,8 @@ cross_domain: false
 linked_documents:
   - github:saleor/saleor#18139
 revert_reason:
-  class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  class: unstated
+  source: manual
+  basis: title doesn't say what broke
+revert_reason_rule: user_rule
 notes: Fix fulfillment cancel (#18137) (#18139)

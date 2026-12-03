@@ -32,13 +32,14 @@ test_files:
   - saleor/webhook/transport/asynchronous/tests/test_deferred_payload.py
 domains:
   - checkout-pricing
-  - webhooks
+  - integrations
 domain_source: app_folder
 cross_domain: true
 linked_documents:
   - github:saleor/saleor#17159
 revert_reason:
-  class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  class: build_ci
+  source: manual
+  basis: circular imports
+revert_reason_rule: user_rule
 notes: Fix circular imports (#17159)

@@ -23,7 +23,8 @@ cross_domain: false
 linked_documents:
   - github:saleor/saleor#17248
 revert_reason:
-  class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  class: other
+  source: manual
+  basis: health-check middleware, infrastructure
+revert_reason_rule: user_rule
 notes: "fix: health check middleware not forwarding non-HTTP requests (#17248)"

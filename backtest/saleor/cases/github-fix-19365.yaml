@@ -21,7 +21,8 @@ cross_domain: false
 linked_documents:
   - github:saleor/saleor#19365
 revert_reason:
-  class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  class: build_ci
+  source: manual
+  basis: test setup
+revert_reason_rule: user_rule
 notes: "fix(announcements): set default resolver in tests (#19365)"

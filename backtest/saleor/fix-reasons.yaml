@@ -1,0 +1,23 @@
+# Hand labels for Saleor fix cases, from the commit title (2026-12-03, Claude; not yet confirmed
+# by the owner). Every case title was read; only cases where the rule label is wrong are listed.
+# The harvest applies these over scripts/backtest/fix-reasons.ts and records source: manual.
+github-fix-17139: { class: other, note: "crash when a checkout line is deleted meanwhile" }
+github-fix-17159: { class: build_ci, note: "circular imports" }
+github-fix-17248: { class: other, note: "health-check middleware, infrastructure" }
+github-fix-17321: { class: unstated, note: "title doesn't say what was wrong with the export" }
+github-fix-17577: { class: unstated, note: "title doesn't say what the resolver did wrong" }
+github-fix-17598: { class: unstated, note: "internal call fix, behavior not stated" }
+github-fix-17732: { class: other, note: "error on null input, a crash" }
+github-fix-18053: { class: not_a_bug, note: "cosmetic and spelling" }
+github-fix-18139: { class: unstated, note: "title doesn't say what broke" }
+github-fix-18162: { class: other, note: "telemetry" }
+github-fix-18164: { class: other, note: "resolver failing, a crash" }
+github-fix-18404: { class: performance, note: "too many database queries" }
+github-fix-18864: { class: other, note: "null alt field, input crash" }
+github-fix-18890: { class: other, note: "security hardening, no broken behavior stated" }
+github-fix-18919: { class: other, note: "third-party OAuth compatibility" }
+github-fix-18959: { class: unstated, note: "title doesn't say what broke" }
+github-fix-19123: { class: other, note: "error handling in a tax plugin" }
+github-fix-19321: { class: unstated, note: "title is only 'Fix issues'" }
+github-fix-19365: { class: build_ci, note: "test setup" }
+github-fix-19871: { class: other, note: "subscriptions failing on a deleted variant, a crash" }

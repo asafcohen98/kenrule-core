@@ -21,6 +21,7 @@ linked_documents:
   - github:saleor/saleor#19016
 revert_reason:
   class: other
-  source: rule
-  basis: crash or error handling, not a business rule
+  source: manual
+  basis: title read by hand; crash or error handling, not a business rule
+revert_reason_rule: other
 notes: Fix error handling and parse errors when dealing with unexpected and/or incorrect JSON payloads (#19016)

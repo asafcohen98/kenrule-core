@@ -40,6 +40,7 @@ linked_documents:
   - github:saleor/saleor#19615
 revert_reason:
   class: performance
-  source: rule
-  basis: performance, locking or memory
+  source: manual
+  basis: title read by hand; performance, locking or memory
+revert_reason_rule: performance
 notes: Fix DB locks - never-evaluated `select_for_update` querysets (#19615)

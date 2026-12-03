@@ -40,6 +40,7 @@ linked_documents:
   - github:saleor/saleor#20030
 revert_reason:
   class: performance
-  source: rule
-  basis: performance, locking or memory
+  source: manual
+  basis: title read by hand; performance, locking or memory
+revert_reason_rule: performance
 notes: Fix deadlock between order line mutations and order price recalculation (#20017) (#20030)

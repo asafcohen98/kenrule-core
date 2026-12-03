@@ -16,7 +16,7 @@ Also measured: link precision (80%+ on a 50-link sample), owner approval time (5
 
 Temporal split: mine only from incidents before the cutoff date, test only on incidents after it.
 
-Since week 2 (ADR 0006), hypothesis 2 is measured on Saleor: every countable fix after the cutoff, in any domain (21 cases by rule labels). Hypothesis 1 is measured on Saleor's `checkout-pricing`.
+Since week 2 (ADR 0006), hypothesis 2 is measured on Saleor: every countable fix after the cutoff, in any domain (17 cases after the hand check). Hypothesis 1 is measured on Saleor's `checkout-pricing`.
 
 ## Scope
 

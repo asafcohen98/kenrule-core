@@ -21,7 +21,8 @@ cross_domain: false
 linked_documents:
   - github:saleor/saleor#17139
 revert_reason:
-  class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  class: other
+  source: manual
+  basis: crash when a checkout line is deleted meanwhile
+revert_reason_rule: user_rule
 notes: Fix failing fetching checkout when checkout line is deleted in meantime (#17139)

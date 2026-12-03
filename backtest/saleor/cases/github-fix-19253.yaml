@@ -17,13 +17,14 @@ test_files:
   - saleor/webhook/tests/subscription_webhooks/subscription_queries.py
   - saleor/webhook/tests/subscription_webhooks/test_create_deliveries_for_subscription.py
 domains:
-  - webhooks
+  - integrations
 domain_source: app_folder
 cross_domain: false
 linked_documents:
   - github:saleor/saleor#19253
 revert_reason:
   class: other
-  source: rule
-  basis: crash or error handling, not a business rule
+  source: manual
+  basis: title read by hand; crash or error handling, not a business rule
+revert_reason_rule: other
 notes: Fix KeyError when resolving channel for channel-agnostic account events (#19253)

@@ -54,7 +54,8 @@ cross_domain: false
 linked_documents:
   - github:saleor/saleor#18890
 revert_reason:
-  class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  class: other
+  source: manual
+  basis: security hardening, no broken behavior stated
+revert_reason_rule: user_rule
 notes: "fix: move all risky usages of set_password() (#18890)"

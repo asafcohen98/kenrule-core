@@ -37,14 +37,15 @@ test_files:
   - saleor/plugins/tests/sample_plugins.py
   - saleor/plugins/tests/test_manager.py
 domains:
+  - integrations
   - orders
-  - webhooks
 domain_source: app_folder
 cross_domain: true
 linked_documents:
   - github:saleor/saleor#18465
 revert_reason:
   class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  source: manual
+  basis: title read by hand; fix with a test that names behavior
+revert_reason_rule: user_rule
 notes: "Fix: AvataxPlugin: Correct tax calculation for duplicate variant lines (#18465)"

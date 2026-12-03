@@ -21,7 +21,8 @@ cross_domain: false
 linked_documents:
   - github:saleor/saleor#18164
 revert_reason:
-  class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  class: other
+  source: manual
+  basis: resolver failing, a crash
+revert_reason_rule: user_rule
 notes: Fix failing checkout resolver on User (#18164)

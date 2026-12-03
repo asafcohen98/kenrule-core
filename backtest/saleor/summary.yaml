@@ -8,51 +8,49 @@ by_split:
   train: 81
   test: 37
 by_revert_reason:
-  user_rule: 96
-  other: 13
-  performance: 7
-  build_ci: 2
+  user_rule: 76
+  other: 23
+  performance: 8
+  unstated: 6
+  build_ci: 4
+  not_a_bug: 1
 countable_reasons:
   - user_rule
 countable_cases:
-  train: 75
-  test: 21
+  train: 59
+  test: 17
 countable_per_domain:
   checkout-pricing:
-    train: 28
+    train: 25
     test: 3
   orders:
-    train: 22
-    test: 2
+    train: 18
+    test: 1
   accounts:
-    train: 6
+    train: 3
     test: 3
   catalogue:
-    train: 25
+    train: 19
     test: 4
-  webhooks:
-    train: 9
-    test: 5
-  (none):
+  integrations:
     train: 5
-    test: 4
+    test: 3
+  (none):
+    train: 4
+    test: 3
 exam_scope: repo
 exam_cases:
   - github-fix-19070
-  - github-fix-19123
   - github-fix-19228
   - github-fix-19254
   - github-fix-19289
   - github-fix-19258
-  - github-fix-19321
-  - github-fix-19365
   - github-fix-19459
   - github-fix-19510
   - github-fix-19527
   - github-fix-19595
   - github-fix-19661
   - github-fix-19804
-  - github-fix-19871
   - github-fix-19876
   - github-fix-19891
   - github-fix-19960
@@ -60,8 +58,9 @@ exam_cases:
   - github-fix-19964
   - github-fix-20018
 countable_in_scope:
-  train: 41
-  test: 5
+  train: 35
+  test: 4
+manual_overrides: 20
 skipped_by_reason:
   no production code changed: 52
   "no test changed: no reference behavior": 25

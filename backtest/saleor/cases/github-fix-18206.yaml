@@ -36,6 +36,7 @@ linked_documents:
   - github:saleor/saleor#18206
 revert_reason:
   class: performance
-  source: rule
-  basis: performance, locking or memory
+  source: manual
+  basis: title read by hand; performance, locking or memory
+revert_reason_rule: performance
 notes: Fix deadlocks caused by adding variants to the checkout process.  (#18206)

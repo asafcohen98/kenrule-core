@@ -29,7 +29,8 @@ cross_domain: false
 linked_documents:
   - github:saleor/saleor#17321
 revert_reason:
-  class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  class: unstated
+  source: manual
+  basis: title doesn't say what was wrong with the export
+revert_reason_rule: user_rule
 notes: Fix csv exporter for products (#17321)

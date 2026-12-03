@@ -24,6 +24,7 @@ linked_documents:
   - github:saleor/saleor#19251
 revert_reason:
   class: other
-  source: rule
-  basis: crash or error handling, not a business rule
+  source: manual
+  basis: title read by hand; crash or error handling, not a business rule
+revert_reason_rule: other
 notes: Fix TypeError when resolving default channel slug on product types (#19251)

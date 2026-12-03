@@ -71,13 +71,14 @@ test_files:
 domains:
   - catalogue
   - checkout-pricing
-  - webhooks
+  - integrations
 domain_source: app_folder
 cross_domain: true
 linked_documents:
   - github:saleor/saleor#18539
 revert_reason:
   class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  source: manual
+  basis: title read by hand; fix with a test that names behavior
+revert_reason_rule: user_rule
 notes: Fix automatic checkout completion (#18539)

@@ -23,7 +23,8 @@ cross_domain: false
 linked_documents:
   - github:saleor/saleor#17577
 revert_reason:
-  class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  class: unstated
+  source: manual
+  basis: title doesn't say what the resolver did wrong
+revert_reason_rule: user_rule
 notes: Fix product.productVaraints resolver (#17577)

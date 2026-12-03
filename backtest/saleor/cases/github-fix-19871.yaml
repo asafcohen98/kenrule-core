@@ -15,13 +15,14 @@ production_files:
 test_files:
   - saleor/webhook/tests/subscription_webhooks/test_create_deliveries_for_subscription.py
 domains:
-  - webhooks
+  - integrations
 domain_source: app_folder
 cross_domain: false
 linked_documents:
   - github:saleor/saleor#19871
 revert_reason:
-  class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  class: other
+  source: manual
+  basis: subscriptions failing on a deleted variant, a crash
+revert_reason_rule: user_rule
 notes: Fix stock webhook subscriptions failing when the variant was deleted (#19871)

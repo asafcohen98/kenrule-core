@@ -25,7 +25,8 @@ cross_domain: false
 linked_documents:
   - github:saleor/saleor#18864
 revert_reason:
-  class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  class: other
+  source: manual
+  basis: null alt field, input crash
+revert_reason_rule: user_rule
 notes: Fix media creation mutations when `alt` field is `null` (#18864)

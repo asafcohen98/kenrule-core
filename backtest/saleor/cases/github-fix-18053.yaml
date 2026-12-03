@@ -99,14 +99,15 @@ domains:
   - accounts
   - catalogue
   - checkout-pricing
+  - integrations
   - orders
-  - webhooks
 domain_source: app_folder
 cross_domain: true
 linked_documents:
   - github:saleor/saleor#18053
 revert_reason:
-  class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  class: not_a_bug
+  source: manual
+  basis: cosmetic and spelling
+revert_reason_rule: user_rule
 notes: Fix cosmetic issues and spelling (#18053)

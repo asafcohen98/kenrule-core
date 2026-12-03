@@ -23,7 +23,8 @@ cross_domain: false
 linked_documents:
   - github:saleor/saleor#18404
 revert_reason:
-  class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  class: performance
+  source: manual
+  basis: too many database queries
+revert_reason_rule: user_rule
 notes: Fix high amount of db queries while fetching variant listing (#18404)

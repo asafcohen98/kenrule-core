@@ -15,13 +15,14 @@ production_files:
 test_files:
   - saleor/plugins/openid_connect/tests/test_utils.py
 domains:
-  - webhooks
+  - integrations
 domain_source: app_folder
 cross_domain: false
 linked_documents:
   - github:saleor/saleor#19963
 revert_reason:
   class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  source: manual
+  basis: title read by hand; fix with a test that names behavior
+revert_reason_rule: user_rule
 notes: Fix OIDC last_login duplicate writes and refresh check ignoring days (#19963)

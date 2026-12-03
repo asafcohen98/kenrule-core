@@ -26,6 +26,7 @@ linked_documents:
   - github:saleor/saleor#17222
 revert_reason:
   class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  source: manual
+  basis: title read by hand; fix with a test that names behavior
+revert_reason_rule: user_rule
 notes: Fix incorrect cursor returned when making a query with search input (#17222)

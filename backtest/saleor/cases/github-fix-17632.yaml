@@ -22,6 +22,7 @@ linked_documents:
   - github:saleor/saleor#17632
 revert_reason:
   class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  source: manual
+  basis: title read by hand; fix with a test that names behavior
+revert_reason_rule: user_rule
 notes: Fix order.totalRefunded for fully-refunded payments (#17632)

@@ -22,6 +22,7 @@ linked_documents:
   - github:saleor/saleor#19015
 revert_reason:
   class: other
-  source: rule
-  basis: crash or error handling, not a business rule
+  source: manual
+  basis: title read by hand; crash or error handling, not a business rule
+revert_reason_rule: other
 notes: Fix a possible crash that could happen when channel would be deleted (#19015)

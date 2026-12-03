@@ -24,6 +24,7 @@ linked_documents:
   - github:saleor/saleor#19008
 revert_reason:
   class: user_rule
-  source: rule
-  basis: fix with a test that names behavior
+  source: manual
+  basis: title read by hand; fix with a test that names behavior
+revert_reason_rule: user_rule
 notes: Fix duplicated attributes for inCollection and inCategory attribute filters (#19002) (#19008)

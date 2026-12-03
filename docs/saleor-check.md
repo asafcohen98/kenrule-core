@@ -57,3 +57,7 @@ About 70% of all fixes are before the 2026-04-01 cutoff, so **checkout & pricing
 3. **Both repos:** GitLab's 5 plus Saleor's 21 gives 26 exam cases across two codebases.
 
 All counts use rule labels; a hand check (like GitLab's) comes next and will lower them.
+
+## Hand check (same day)
+
+All 118 titles were read by hand (`backtest/saleor/fix-reasons.yaml`, 20 overrides; not yet confirmed by you). Crashes, refactors, telemetry and vague titles ("Fix issues") no longer count. **Countable: 59 train and 17 test cases.** The exam (ADR 0006) is those 17. Learning has 25 cases in checkout-pricing, 19 in catalogue and 18 in orders.
