@@ -87,5 +87,5 @@ revert_reason:
   class: build_ci
   source: manual
   basis: "incident 22243: QA smoke jobs failing on canary"
-revert_reason_rule: incident
+revert_reason_rule: build_ci
 notes: "Reverted: Create pipeline creation requests at the start of PostReceive (FF)"

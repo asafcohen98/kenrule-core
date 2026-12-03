@@ -35,5 +35,5 @@ revert_reason:
   class: user_rule
   source: manual
   basis: "incident 19090: pushes with special characters rejected with a 500"
-revert_reason_rule: incident
+revert_reason_rule: user_rule
 notes: "Reverted: Integrate and use the secret detection service gem for secret detection"

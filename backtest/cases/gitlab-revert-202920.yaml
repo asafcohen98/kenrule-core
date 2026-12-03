@@ -30,5 +30,5 @@ revert_reason:
   class: user_rule
   source: manual
   basis: "incident 20434: pushes of file renames failed with 500s"
-revert_reason_rule: incident
+revert_reason_rule: user_rule
 notes: "Reverted: Remove FF secret_detection_transition_to_raw_info_gitaly_endpoint"

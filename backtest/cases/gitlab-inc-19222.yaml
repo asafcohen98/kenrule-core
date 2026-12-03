@@ -31,8 +31,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!179634
   - gitlab:gitlab-org/gitlab!179990
 revert_reason:
-  class: incident
+  class: build_ci
   source: rule
-  basis: case came from an incident
-revert_reason_rule: incident
+  basis: incident issue describes a deployment or test failure
+revert_reason_rule: build_ci
 notes: "Reverted: Remove code that ensures runner exists in partitioned table"

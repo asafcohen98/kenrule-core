@@ -31,8 +31,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!181631
   - gitlab:gitlab-org/gitlab!184508
 revert_reason:
-  class: incident
+  class: user_rule
   source: rule
-  basis: links a production incident
-revert_reason_rule: incident
+  basis: incident issue describes a user-facing failure
+revert_reason_rule: user_rule
 notes: "Reverted: Remove Gitlab::Redis::ClusterSessions post migration"

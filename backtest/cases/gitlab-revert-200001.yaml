@@ -38,6 +38,6 @@ linked_documents:
 revert_reason:
   class: incident
   source: rule
-  basis: links a production incident
+  basis: incident issue does not say
 revert_reason_rule: incident
 notes: "Reverted: Migrate OAuth token hashing from PBKDF2-SHA512 to SHA512 for FIPS compliance"

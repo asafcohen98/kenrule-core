@@ -50,8 +50,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!171628
   - gitlab:gitlab-org/gitlab!174366
 revert_reason:
-  class: incident
+  class: user_rule
   source: rule
-  basis: case came from an incident
-revert_reason_rule: incident
+  basis: incident issue describes a user-facing failure
+revert_reason_rule: user_rule
 notes: "Reverted: Write organization_id to oauth tables"

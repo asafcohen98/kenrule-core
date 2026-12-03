@@ -76,7 +76,10 @@ function substantiveWords(purpose: string): number {
   return purpose
     .replace(/https?:\/\/\S+/g, " ")
     .replace(/[!#]\d+|\b[0-9a-f]{7,40}\b/gi, " ")
-    .replace(/\b(?:this|mr|merge request|reverts?|reverting|commit|cf|reason|due to|the|to|of|only|merged as)\b/gi, " ")
+    .replace(
+      /\b(?:this|mr|merge request|reverts?|reverting|commit|cf|reason|due to|the|to|of|only|merged as)\b/gi,
+      " ",
+    )
     .split(/[^A-Za-z]+/)
     .filter((w) => w.length > 1).length;
 }
@@ -101,4 +104,30 @@ export function classifyReason(p: {
   if (purpose === "" || BOILERPLATE.test(purpose) || /^\S+$/.test(purpose))
     return { class: "unstated", source: "rule", basis: "no reason beyond a link or reference" };
   return { class: "other", source: "rule", basis: "no rule matched" };
+}
+
+/**
+ * Refines an `incident` reason from the public incident issue (title and description):
+ * a user-facing failure is `user_rule`, a deployment, migration or smoke-test failure is
+ * `build_ci`. Anything else stays `incident`.
+ */
+export function classifyIncident(title: string, description: string): RevertReason {
+  const text = `${title}\n${description.replace(/<!--[\s\S]*?-->/g, "")}`;
+  if (
+    /\b(?:users?|customers?)\b[^.\n]{0,80}\b(?:could not|cannot|can't|unable|not able|errors?|fail(?:ed|ing|s)?|rejected)\b|rejected with|\b500 errors?\b|internal server error|\berrors? when\b/i.test(
+      text,
+    )
+  )
+    return {
+      class: "user_rule",
+      source: "rule",
+      basis: "incident issue describes a user-facing failure",
+    };
+  if (/migrations? fail|\bsmoke\b|\bqa\b|canary|deploy(?:ment)? pipeline/i.test(text))
+    return {
+      class: "build_ci",
+      source: "rule",
+      basis: "incident issue describes a deployment or test failure",
+    };
+  return { class: "incident", source: "rule", basis: "incident issue does not say" };
 }

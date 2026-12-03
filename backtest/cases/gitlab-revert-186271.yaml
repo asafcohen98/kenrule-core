@@ -72,8 +72,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!186271
   - gitlab:gitlab-com/gl-infra/production#19565
 revert_reason:
-  class: incident
+  class: user_rule
   source: rule
-  basis: links a production incident
-revert_reason_rule: incident
+  basis: incident issue describes a user-facing failure
+revert_reason_rule: user_rule
 notes: "Reverted: Upgrade grape gem to 2.2.0"

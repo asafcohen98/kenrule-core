@@ -25,8 +25,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!175844
   - gitlab:gitlab-org/gitlab!176187
 revert_reason:
-  class: incident
+  class: build_ci
   source: rule
-  basis: case came from an incident
-revert_reason_rule: incident
+  basis: incident issue describes a deployment or test failure
+revert_reason_rule: build_ci
 notes: "Reverted: Use project_id_from and project_id_to in the InitialIndexingEventWorker"

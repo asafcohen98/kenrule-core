@@ -36,7 +36,10 @@ export function isDependencyFile(path: string): boolean {
 }
 
 export function normalizeSection(name: string): string {
-  let n = name.toLowerCase().trim().replace(/^category:/, "");
+  let n = name
+    .toLowerCase()
+    .trim()
+    .replace(/^category:/, "");
   for (;;) {
     const next = n.replace(/\s+(backend|frontend|graphql|optional|definitions|be|fe)$/, "");
     if (next === n) break;

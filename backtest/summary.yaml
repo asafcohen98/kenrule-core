@@ -21,23 +21,23 @@ by_domain_source:
   fallback: 116
   codeowners+fallback: 23
 by_revert_reason:
-  incident: 74
+  user_rule: 98
   other: 96
-  build_ci: 35
-  user_rule: 84
+  build_ci: 55
   performance: 5
   unstated: 81
+  incident: 40
   not_a_bug: 17
   ui: 8
 countable_reasons:
   - user_rule
   - incident
 countable_cases:
-  train: 125
-  test: 33
+  train: 107
+  test: 31
 revert_reason_rules_vs_manual:
   labeled: 63
-  agree: 39
+  agree: 50
 cross_domain:
   cases_with_domain: 257
   cross_domain: 38
@@ -183,32 +183,32 @@ per_domain:
     high: 1
 per_domain_countable:
   (none):
-    cases: 50
-    train: 41
+    cases: 45
+    train: 36
     test: 9
   ai:
-    cases: 31
-    train: 20
+    cases: 28
+    train: 17
     test: 11
   verify:
-    cases: 19
-    train: 18
-    test: 1
-  work-items:
-    cases: 13
-    train: 11
-    test: 2
-  global-search:
-    cases: 10
-    train: 9
+    cases: 16
+    train: 15
     test: 1
   merge-requests:
     cases: 10
     train: 8
     test: 2
+  work-items:
+    cases: 9
+    train: 8
+    test: 1
+  global-search:
+    cases: 8
+    train: 7
+    test: 1
   authentication:
-    cases: 6
-    train: 6
+    cases: 5
+    train: 5
     test: 0
   authorization:
     cases: 5
@@ -230,11 +230,11 @@ per_domain_countable:
     cases: 3
     train: 3
     test: 0
-  threat-insights:
-    cases: 3
-    train: 3
-    test: 0
   security-policies:
+    cases: 2
+    train: 2
+    test: 0
+  threat-insights:
     cases: 2
     train: 2
     test: 0
@@ -246,10 +246,6 @@ per_domain_countable:
     cases: 1
     train: 1
     test: 0
-  geo:
-    cases: 1
-    train: 0
-    test: 1
   compliance:
     cases: 1
     train: 0

@@ -45,8 +45,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!178857
   - gitlab:gitlab-org/gitlab!179332
 revert_reason:
-  class: incident
+  class: build_ci
   source: rule
-  basis: links a production incident
-revert_reason_rule: incident
+  basis: incident issue describes a deployment or test failure
+revert_reason_rule: build_ci
 notes: "Reverted: Add cloud_connector_keys ApplicationSetting"

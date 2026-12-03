@@ -37,6 +37,6 @@ linked_documents:
 revert_reason:
   class: incident
   source: rule
-  basis: links a production incident
+  basis: incident issue does not say
 revert_reason_rule: incident
 notes: "Reverted: Add user tier dimension and per-user activity filters to DuoWorkflows"

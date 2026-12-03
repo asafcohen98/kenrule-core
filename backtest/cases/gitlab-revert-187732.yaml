@@ -24,8 +24,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!187732
   - gitlab:gitlab-com/gl-infra/production#19649
 revert_reason:
-  class: incident
+  class: user_rule
   source: rule
-  basis: links a production incident
-revert_reason_rule: incident
+  basis: incident issue describes a user-facing failure
+revert_reason_rule: user_rule
 notes: "Reverted: Handle AddOnEligibleUserList component Apollo fetch errors in-component"

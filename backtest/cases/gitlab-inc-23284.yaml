@@ -60,5 +60,5 @@ revert_reason:
   class: build_ci
   source: manual
   basis: "incident 23284: database migration failed on production canary"
-revert_reason_rule: incident
+revert_reason_rule: build_ci
 notes: "Reverted: Reinstate Duo code review findings"

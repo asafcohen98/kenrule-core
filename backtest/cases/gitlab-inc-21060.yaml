@@ -26,6 +26,6 @@ linked_documents:
 revert_reason:
   class: incident
   source: rule
-  basis: case came from an incident
+  basis: incident issue does not say
 revert_reason_rule: incident
 notes: "Reverted: Reintroduce the types for the RequestId to MCP"

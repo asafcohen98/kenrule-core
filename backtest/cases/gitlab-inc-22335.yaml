@@ -42,6 +42,6 @@ linked_documents:
 revert_reason:
   class: incident
   source: rule
-  basis: links a production incident
+  basis: incident issue does not say
 revert_reason_rule: incident
 notes: "Reverted: Replace SecureRandom IDs with deterministic TraceContext calls ( updated destination to master)"

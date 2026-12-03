@@ -24,8 +24,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!218795
   - gitlab:gitlab-com/gl-infra/production#21086
 revert_reason:
-  class: incident
+  class: user_rule
   source: rule
-  basis: links a production incident
-revert_reason_rule: incident
+  basis: incident issue describes a user-facing failure
+revert_reason_rule: user_rule
 notes: "Reverted: Add apdex metrics recording to count and autocomplete actions"

@@ -27,8 +27,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!178065
   - gitlab:gitlab-org/gitlab!181540
 revert_reason:
-  class: incident
+  class: build_ci
   source: rule
-  basis: links a production incident
-revert_reason_rule: incident
+  basis: incident issue describes a deployment or test failure
+revert_reason_rule: build_ci
 notes: "Reverted: Update the stable and latest CI templates for Dependency Scanning to use the new DS analyzer instead of Gemnasium"

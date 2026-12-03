@@ -40,5 +40,5 @@ revert_reason:
   class: user_rule
   source: manual
   basis: permission change stopped runners pulling images
-revert_reason_rule: incident
+revert_reason_rule: user_rule
 notes: "Reverted: Replace *_access permissions with direct permission evaluation"

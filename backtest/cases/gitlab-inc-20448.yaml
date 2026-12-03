@@ -27,6 +27,6 @@ linked_documents:
 revert_reason:
   class: incident
   source: rule
-  basis: links a production incident
+  basis: incident issue does not say
 revert_reason_rule: incident
 notes: "Reverted: Add Rails 7.1 as default configuration"

@@ -47,5 +47,5 @@ revert_reason:
   class: user_rule
   source: manual
   basis: "incident 21666: MR comments not shown until page refresh"
-revert_reason_rule: incident
+revert_reason_rule: build_ci
 notes: "Reverted: Add missing belongs_to associations for Merge Requests models"

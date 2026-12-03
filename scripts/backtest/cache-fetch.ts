@@ -13,7 +13,10 @@ export function cachingFetch(dir: string, inner: typeof fetch = fetch): typeof f
     const key = createHash("sha256").update(url).digest("hex");
     const path = join(dir, key.slice(0, 2), `${key}.json`);
     try {
-      const hit = JSON.parse(await readFile(path, "utf8")) as { body: string; nextPage: string | null };
+      const hit = JSON.parse(await readFile(path, "utf8")) as {
+        body: string;
+        nextPage: string | null;
+      };
       const headers = new Headers();
       if (hit.nextPage) headers.set("x-next-page", hit.nextPage);
       return new Response(hit.body, { status: 200, headers });

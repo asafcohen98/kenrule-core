@@ -15,11 +15,18 @@ import YAML from "yaml";
 import {
   GitLabClient,
   GitLabIncidentConnector,
+  projectPath,
   stderrLogger,
 } from "../../packages/harvester/dist/index.js";
 import { parseCodeowners, type Codeowners } from "../../packages/router/dist/index.js";
 import type { ChangeRequest, CodeHost } from "./code-host.ts";
-import { classifyReason, REASON_CLASSES, type ReasonClass, type RevertReason } from "./reasons.ts";
+import {
+  classifyIncident,
+  classifyReason,
+  REASON_CLASSES,
+  type ReasonClass,
+  type RevertReason,
+} from "./reasons.ts";
 import { GitLabCodeHost } from "./hosts/gitlab.ts";
 import { cachingFetch } from "./cache-fetch.ts";
 import {
@@ -448,7 +455,7 @@ async function buildCase(p: {
           ? "fallback"
           : "codeowners";
 
-  const ruleReason = classifyReason({
+  let ruleReason = classifyReason({
     description: fix.description,
     fromIncident: p.id.startsWith(`${host.idPrefix}-inc-`),
   });
@@ -461,6 +468,15 @@ async function buildCase(p: {
     // Incidents referenced by the fix MR (e.g. "Reverts !N for incident <url>").
     ...host.ticketIds(fix.description).filter((t) => t.startsWith(incidentPrefix)),
   ];
+
+  // An "incident" reason says little; the public incident issue usually says what broke.
+  const incidentDoc = [...new Set(linked)].find((d) => d.startsWith(incidentPrefix));
+  if (ruleReason.class === "incident" && incidentDoc) {
+    const n = Number(incidentDoc.slice(incidentPrefix.length));
+    const issue =
+      Number.isInteger(n) && n > 0 ? await incidentIssue(p.config.incident_project, n) : null;
+    if (issue) ruleReason = classifyIncident(issue.title, issue.description ?? "");
+  }
 
   return {
     id: p.id,
@@ -654,6 +670,20 @@ async function loadManualReasons(): Promise<Map<string, { class: ReasonClass; no
     out.set(id, { class: cls, note: v.note ?? "" });
   }
   return out;
+}
+
+/** A public, non-confidential incident issue, or null. Unauthenticated runs only see public ones. */
+async function incidentIssue(
+  project: string,
+  n: number,
+): Promise<{ title: string; description: string | null } | null> {
+  const issue = await gitlabClient.tryGet<{
+    title: string;
+    description: string | null;
+    confidential?: boolean;
+  }>(`${projectPath(project)}/issues/${String(n)}`);
+  if (!issue || issue.confidential === true || typeof issue.title !== "string") return null;
+  return issue;
 }
 
 await main();
