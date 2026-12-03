@@ -13,6 +13,9 @@ domain_by_app:
   accounts: [account, auth, permission, app]
   catalogue: [product, attribute, page, menu, channel, csv, thumbnail, translations, seo]
   webhooks: [webhook, plugins]
+# ADR 0006: the exam (hypothesis 2) is every countable test case in the repo; mining covers every
+# domain. `domain` is where hypothesis 1 and the linked-text ablation are measured.
+exam_scope: repo
 domain: checkout-pricing
 neighbors: [orders]
 countable_reasons: [user_rule]

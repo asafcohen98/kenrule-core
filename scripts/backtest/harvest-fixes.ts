@@ -28,6 +28,8 @@ interface Config {
   domain: string;
   neighbors: string[];
   countable_reasons: string[];
+  /** "repo": the exam is every countable test case (ADR 0006). */
+  exam_scope?: "repo" | "domain";
 }
 
 const configPath = resolve(process.argv[2] ?? join(ROOT, "backtest/saleor/config.yaml"));
@@ -162,6 +164,11 @@ async function main(): Promise<void> {
     countable_reasons: config.countable_reasons,
     countable_cases: split(countable),
     countable_per_domain: perDomain,
+    exam_scope: config.exam_scope ?? "domain",
+    exam_cases:
+      config.exam_scope === "repo"
+        ? countable.filter((c) => c["split"] === "test").map((c) => String(c["id"]))
+        : [],
     countable_in_scope: split(
       countable.filter((c) => (c["domains"] as string[]).some((d) => scope.has(d))),
     ),
