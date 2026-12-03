@@ -41,4 +41,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!200159
   - gitlab:gitlab-org/gitlab!201153
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Add the ability to resolve wiki comments (2/2)"

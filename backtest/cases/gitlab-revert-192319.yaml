@@ -52,4 +52,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!191475
   - gitlab:gitlab-org/gitlab!192319
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Add top_namespace_model_ref logic to the AIGW request"

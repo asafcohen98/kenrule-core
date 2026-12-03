@@ -67,4 +67,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!177277
   - gitlab:gitlab-org/gitlab!179738
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: AutoFlow: emit issue-related events"

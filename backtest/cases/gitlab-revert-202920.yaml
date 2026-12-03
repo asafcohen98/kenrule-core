@@ -26,4 +26,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!201876
   - gitlab:gitlab-org/gitlab!202920
   - gitlab:gitlab-com/gl-infra/production#20434
+revert_reason:
+  class: incident
+  source: manual
+  basis: production incident
+revert_reason_rule: incident
 notes: "Reverted: Remove FF secret_detection_transition_to_raw_info_gitaly_endpoint"

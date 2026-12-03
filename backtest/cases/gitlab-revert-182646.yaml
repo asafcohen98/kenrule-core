@@ -43,4 +43,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!179899
   - gitlab:gitlab-org/gitlab!182646
+revert_reason:
+  class: not_a_bug
+  source: manual
+  basis: product chose another approach
+revert_reason_rule: not_a_bug
 notes: "Reverted: Introduce CreateService for PipelineBots"

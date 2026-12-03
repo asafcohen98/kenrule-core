@@ -39,4 +39,9 @@ linked_documents:
   - gitlab:gitlab-com/gl-infra/production#22335
   - gitlab:gitlab-org/gitlab!240239
   - gitlab:gitlab-org/gitlab!241239
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Replace SecureRandom IDs with deterministic TraceContext calls ( updated destination to master)"

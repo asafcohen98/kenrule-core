@@ -22,4 +22,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!197964
   - gitlab:gitlab-org/gitlab!198732
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Fix Web IDE usage counter"

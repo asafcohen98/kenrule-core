@@ -27,4 +27,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!205580
   - gitlab:gitlab-org/gitlab!208425
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Parallelize 09_issues seeder"

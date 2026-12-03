@@ -33,4 +33,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!218223
   - gitlab:gitlab-org/gitlab!224908
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Frontend: Use next/prev pagination in inventory"

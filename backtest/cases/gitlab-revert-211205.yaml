@@ -40,4 +40,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!210351
   - gitlab:gitlab-org/gitlab!211205
+revert_reason:
+  class: unstated
+  source: manual
+  basis: no reason
+revert_reason_rule: unstated
 notes: "Reverted: Create warn mode approval audit events"

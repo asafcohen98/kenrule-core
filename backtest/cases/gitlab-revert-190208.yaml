@@ -24,4 +24,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!189286
   - gitlab:gitlab-org/gitlab!190208
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Truncate taggings during weekened reindexing"

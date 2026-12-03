@@ -48,4 +48,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!242443
   - gitlab:gitlab-org/gitlab!267864
+revert_reason:
+  class: unstated
+  source: manual
+  basis: reason not in the description
+revert_reason_rule: other
 notes: "Reverted: Add line change metrics to contributor graphs"

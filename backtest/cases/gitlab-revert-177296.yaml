@@ -26,4 +26,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!174925
   - gitlab:gitlab-org/gitlab!177296
+revert_reason:
+  class: not_a_bug
+  source: rule
+  basis: product decision or cleanup
+revert_reason_rule: not_a_bug
 notes: "Reverted: Stop creating keep-arounds on merge-request notes"

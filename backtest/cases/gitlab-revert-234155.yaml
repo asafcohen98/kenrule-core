@@ -55,4 +55,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!227918
   - gitlab:gitlab-org/gitlab!234155
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Achievements: Change show_on_profile default to false"

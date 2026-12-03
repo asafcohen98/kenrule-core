@@ -28,4 +28,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!203751
   - gitlab:gitlab-org/gitlab!206554
+revert_reason:
+  class: user_rule
+  source: manual
+  basis: SAML re-auth broke the merge request API
+revert_reason_rule: user_rule
 notes: "Reverted: Show target branch on MR dashboard when MR targets the non-default branch"

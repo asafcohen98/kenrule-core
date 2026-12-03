@@ -30,4 +30,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!229229
   - gitlab:gitlab-org/gitlab!229590
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Improve pipeline auto cancelation setup"

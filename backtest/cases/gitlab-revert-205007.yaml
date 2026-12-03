@@ -30,4 +30,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!203179
   - gitlab:gitlab-org/gitlab!205007
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Fully rollout (remove) feature flag for cloudflare for Duo Workflow"

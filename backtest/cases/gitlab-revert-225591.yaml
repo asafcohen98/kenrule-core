@@ -25,4 +25,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!225264
   - gitlab:gitlab-org/gitlab!225591
+revert_reason:
+  class: build_ci
+  source: rule
+  basis: broken master, FOSS, flaky or QA
+revert_reason_rule: build_ci
 notes: "Reverted: feat: Prioritize foundational chat agents over external agents"

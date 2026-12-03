@@ -28,4 +28,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!206731
   - gitlab:gitlab-org/gitlab!207235
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Put MCP Server access behind beta features setting"

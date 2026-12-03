@@ -27,4 +27,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!206770
   - gitlab:gitlab-org/gitlab!207316
   - gitlab:gitlab-com/gl-infra/production#20651
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Enable SHA256 encryption for ActiveRecord"

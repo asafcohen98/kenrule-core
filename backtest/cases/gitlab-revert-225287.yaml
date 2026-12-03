@@ -35,4 +35,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!223793
   - gitlab:gitlab-org/gitlab!225287
+revert_reason:
+  class: ui
+  source: manual
+  basis: dropdown copy blocked space
+revert_reason_rule: ui
 notes: "Reverted: Enhance invite members footer in assignee/reviewer dropdowns"

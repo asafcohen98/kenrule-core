@@ -25,4 +25,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!198772
   - gitlab:gitlab-org/gitlab!199754
+revert_reason:
+  class: not_a_bug
+  source: manual
+  basis: another bug must be fixed first
+revert_reason_rule: not_a_bug
 notes: "Reverted: Remove alert about introduction of branch rules editing"

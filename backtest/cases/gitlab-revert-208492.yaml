@@ -40,4 +40,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!199324
   - gitlab:gitlab-org/gitlab!208492
+revert_reason:
+  class: user_rule
+  source: manual
+  basis: custom roles depend on protected branches
+revert_reason_rule: other
 notes: "Reverted: Remove protected branches in project settings"

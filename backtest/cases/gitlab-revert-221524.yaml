@@ -40,4 +40,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!200561
   - gitlab:gitlab-org/gitlab!221524
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Part 1 - Remove references to gitlab codebase from load balancing code"

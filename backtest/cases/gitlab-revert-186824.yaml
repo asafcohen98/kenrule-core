@@ -42,4 +42,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!182726
   - gitlab:gitlab-org/gitlab!186824
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Vulnerabilities index and schema for ES"

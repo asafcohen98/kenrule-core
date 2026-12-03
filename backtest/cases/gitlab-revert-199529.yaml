@@ -23,4 +23,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!199425
   - gitlab:gitlab-org/gitlab!199529
   - gitlab:gitlab-com/gl-infra/production#20271
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Improve clear cache script for vite and webpack"

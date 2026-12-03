@@ -27,4 +27,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!208819
   - gitlab:gitlab-org/gitlab!209648
+revert_reason:
+  class: ui
+  source: rule
+  basis: visual or layout
+revert_reason_rule: ui
 notes: "Reverted: Fix misalignment in pipeline table tags"

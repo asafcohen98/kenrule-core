@@ -23,4 +23,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!205715
   - gitlab:gitlab-org/gitlab!208480
   - gitlab:gitlab-com/gl-infra/production#20708
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Add broadcast messages"

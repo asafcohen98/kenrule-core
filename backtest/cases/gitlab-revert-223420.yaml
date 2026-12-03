@@ -80,4 +80,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!219133
   - gitlab:gitlab-org/gitlab!223420
+revert_reason:
+  class: build_ci
+  source: rule
+  basis: broken master, FOSS, flaky or QA
+revert_reason_rule: build_ci
 notes: "Reverted: Integrate system-defined work item types into the types provider"

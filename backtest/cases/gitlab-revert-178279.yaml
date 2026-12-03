@@ -24,4 +24,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!177903
   - gitlab:gitlab-org/gitlab!178279
   - gitlab:gitlab-com/gl-infra/production#19132
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: 173275 explain when there is no selected code"

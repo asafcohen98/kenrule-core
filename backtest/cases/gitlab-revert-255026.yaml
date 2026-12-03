@@ -23,4 +23,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!252389
   - gitlab:gitlab-org/gitlab!255026
+revert_reason:
+  class: user_rule
+  source: manual
+  basis: replying to diff discussions broke
+revert_reason_rule: user_rule
 notes: "Reverted: Migrate MR rapid diffs page to Vue 3"

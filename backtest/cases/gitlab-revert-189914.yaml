@@ -30,4 +30,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!189044
   - gitlab:gitlab-org/gitlab!189914
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Reindex Elasticsearch work items to update integer with long type"

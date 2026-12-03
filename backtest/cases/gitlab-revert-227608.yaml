@@ -49,4 +49,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!226967
   - gitlab:gitlab-org/gitlab!227608
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Enable Duo Code Review by default for new customers"

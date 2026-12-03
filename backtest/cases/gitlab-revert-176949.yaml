@@ -25,4 +25,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!175332
   - gitlab:gitlab-org/gitlab!176949
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Fix bypass of IP restriction allowing access to restricted group snippets"

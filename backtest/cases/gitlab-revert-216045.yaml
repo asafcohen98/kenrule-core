@@ -23,4 +23,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!213027
   - gitlab:gitlab-org/gitlab!216045
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Add beta indicator to warn mode feature"

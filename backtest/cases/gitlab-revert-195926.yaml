@@ -37,4 +37,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!195336
   - gitlab:gitlab-org/gitlab!195926
+revert_reason:
+  class: ui
+  source: manual
+  basis: popover accessibility regression
+revert_reason_rule: ui
 notes: "Reverted: Work item (issue): Make user popovers keyboard accessible"

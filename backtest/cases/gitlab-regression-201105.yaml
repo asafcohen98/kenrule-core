@@ -22,4 +22,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!194225
   - gitlab:gitlab-org/gitlab!201105
+revert_reason:
+  class: ui
+  source: manual
+  basis: empty diff lines collapsed
+revert_reason_rule: user_rule
 notes: "Regression from: Ensure line numbers meet minimum WCAG AA touch target size"

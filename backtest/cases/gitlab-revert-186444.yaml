@@ -26,4 +26,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!182860
   - gitlab:gitlab-org/gitlab!186444
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Move static reachability to DS template and apply Beta changes"

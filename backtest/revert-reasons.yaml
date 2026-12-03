@@ -1,0 +1,80 @@
+# Manual revert-reason labels. They override the rules in scripts/backtest/reasons.ts.
+# Labeled by Claude from each fix MR's stated reason (docs/revert-reasons.md), 2026-12-03,
+# for 62 of the 63 cases in merge-requests, source-code and authorization (gitlab-revert-180090
+# keeps its rule label: it shares incident 19229 with 180148). Not yet confirmed by
+# the owner: change any label you disagree with and re-run the harvest.
+# Classes: user_rule, incident, build_ci, performance, ui, not_a_bug, unstated, other.
+labels:
+  # A user-facing rule broke
+  gitlab-revert-195998:
+    { class: user_rule, note: merging through the API failed while a pipeline ran }
+  gitlab-revert-202830:
+    { class: user_rule, note: deletion rule change caused a bug (resources accumulating) }
+  gitlab-revert-206554: { class: user_rule, note: SAML re-auth broke the merge request API }
+  gitlab-revert-208492: { class: user_rule, note: custom roles depend on protected branches }
+  gitlab-revert-210742: { class: user_rule, note: approve quick action posted many comments }
+  gitlab-revert-215092:
+    { class: user_rule, note: removed permission checks, customer security concerns }
+  gitlab-regression-266468: { class: user_rule, note: AI governance setting gating }
+  gitlab-revert-231253: { class: user_rule, note: permission change stopped runners pulling images }
+  gitlab-revert-245754: { class: user_rule, note: breaking change to API status codes }
+  gitlab-revert-255026: { class: user_rule, note: replying to diff discussions broke }
+  # Production incident, nature in the incident issue
+  gitlab-inc-19090: { class: incident, note: production incident }
+  gitlab-inc-19377: { class: incident, note: production incident }
+  gitlab-revert-200456: { class: incident, note: caused regressions (internal link only) }
+  gitlab-revert-202920: { class: incident, note: production incident }
+  gitlab-revert-203554: { class: incident, note: production incident }
+  gitlab-revert-218787: { class: incident, note: production incident }
+  gitlab-revert-227039: { class: incident, note: production incident }
+  gitlab-revert-227040: { class: incident, note: production incident }
+  gitlab-revert-229536: { class: incident, note: production incident }
+  gitlab-revert-229650: { class: incident, note: incident channel (internal link only) }
+  gitlab-revert-239194: { class: incident, note: production incident }
+  gitlab-revert-239297: { class: incident, note: production incident }
+  # Build, CI, tests or QA only
+  gitlab-revert-180148: { class: build_ci, note: smoke test failure on canary (incident 19229) }
+  gitlab-revert-175038: { class: build_ci, note: flaky tests }
+  gitlab-revert-178201: { class: build_ci, note: QA failures on staging canary }
+  gitlab-revert-212452: { class: build_ci, note: master broken in FOSS }
+  gitlab-revert-216806: { class: build_ci, note: broke the FOSS build (EE constant in CE) }
+  gitlab-revert-226808: { class: build_ci, note: master-broken incident }
+  gitlab-revert-239874: { class: build_ci, note: unblock security master }
+  # Performance
+  gitlab-revert-178624: { class: performance, note: MR API degradation }
+  gitlab-revert-215382: { class: performance, note: search API timeouts }
+  # UI only
+  gitlab-regression-201105: { class: ui, note: empty diff lines collapsed }
+  gitlab-revert-195926: { class: ui, note: popover accessibility regression }
+  gitlab-revert-205450: { class: ui, note: visual regression }
+  gitlab-revert-225287: { class: ui, note: dropdown copy blocked space }
+  # Not a bug
+  gitlab-revert-182646: { class: not_a_bug, note: product chose another approach }
+  gitlab-revert-195925: { class: not_a_bug, note: backport to the wrong version }
+  gitlab-revert-199754: { class: not_a_bug, note: another bug must be fixed first }
+  gitlab-revert-201003: { class: not_a_bug, note: prompt template rollback }
+  gitlab-revert-226595: { class: not_a_bug, note: feature scope change }
+  gitlab-revert-226750: { class: not_a_bug, note: temporary logging removed }
+  gitlab-revert-228513: { class: not_a_bug, note: temporary logging removed }
+  gitlab-revert-235354: { class: not_a_bug, note: Cells project restructuring }
+  gitlab-revert-243135: { class: not_a_bug, note: product kept the experiment longer }
+  gitlab-revert-263000: { class: not_a_bug, note: dependent MR was reverted }
+  # No reason stated in the fix
+  gitlab-revert-179077: { class: unstated, note: no reason }
+  gitlab-revert-197005: { class: unstated, note: link to a comment only }
+  gitlab-revert-200616: { class: unstated, note: no reason }
+  gitlab-revert-200906: { class: unstated, note: no reason }
+  gitlab-revert-201830: { class: unstated, note: link to a comment only }
+  gitlab-revert-201943: { class: unstated, note: link to a comment only }
+  gitlab-revert-203858: { class: unstated, note: no reason }
+  gitlab-revert-211205: { class: unstated, note: no reason }
+  gitlab-revert-220974: { class: unstated, note: no reason }
+  gitlab-revert-229703: { class: unstated, note: no reason }
+  gitlab-inc-23284: { class: incident, note: came from a production incident; the revert gives no reason }
+  gitlab-revert-240594: { class: unstated, note: no reason }
+  gitlab-revert-251785: { class: unstated, note: no reason }
+  gitlab-revert-267864: { class: unstated, note: reason not in the description }
+  gitlab-revert-268933: { class: unstated, note: no reason }
+  gitlab-revert-271310: { class: unstated, note: no reason }
+  # Other
+  gitlab-revert-230215: { class: other, note: breaking change for self-managed log format }

@@ -54,4 +54,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!187163
   - gitlab:gitlab-org/gitlab!190762
   - gitlab:gitlab-com/gl-infra/production#19793
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Workhorse: set metrics labels for external URLs"

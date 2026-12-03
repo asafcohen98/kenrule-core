@@ -28,4 +28,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!190508
   - gitlab:gitlab-org/gitlab!191483
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Reindex Elasticsearch work items to update integer with long type"

@@ -26,4 +26,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!257420
   - gitlab:gitlab-org/gitlab!262666
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Accept the organization scope in namespace paths"

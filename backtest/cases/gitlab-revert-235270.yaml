@@ -22,4 +22,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!235186
   - gitlab:gitlab-org/gitlab!235270
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Update DUO_CLI_VERSION to 8.93.0"

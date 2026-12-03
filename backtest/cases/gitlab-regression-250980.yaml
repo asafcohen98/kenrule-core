@@ -21,4 +21,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!250740
   - gitlab:gitlab-org/gitlab!250980
+revert_reason:
+  class: ui
+  source: rule
+  basis: visual or layout
+revert_reason_rule: ui
 notes: "Regression from: Add vue3_migrate_repo_read_pages flag and migrate blame page"

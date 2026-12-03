@@ -25,4 +25,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!174463
   - gitlab:gitlab-org/gitlab!175620
+revert_reason:
+  class: performance
+  source: rule
+  basis: performance or timeouts
+revert_reason_rule: performance
 notes: "Reverted: Add migration to reindex all work items to capture Notes data"

@@ -37,4 +37,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!217856
   - gitlab:gitlab-org/gitlab!218787
   - gitlab:gitlab-com/gl-infra/production#21088
+revert_reason:
+  class: incident
+  source: manual
+  basis: production incident
+revert_reason_rule: incident
 notes: "Reverted: Hide composite identity service accounts without associated triggers from MR reviewers dropdown"

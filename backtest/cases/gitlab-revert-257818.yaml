@@ -24,4 +24,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!256561
   - gitlab:gitlab-org/gitlab!257818
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Use Group#has_active_hooks? before building group webhook payloads"

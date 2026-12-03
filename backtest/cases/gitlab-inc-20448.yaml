@@ -24,4 +24,9 @@ linked_documents:
   - gitlab:gitlab-com/gl-infra/production#20448
   - gitlab:gitlab-org/gitlab!197647
   - gitlab:gitlab-org/gitlab!203194
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Add Rails 7.1 as default configuration"

@@ -29,4 +29,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!190832
   - gitlab:gitlab-org/gitlab!191360
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Revert commit b2bd640415f95fc0c11966c72047936817f4fd94"

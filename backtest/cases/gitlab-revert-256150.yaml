@@ -60,4 +60,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!253596
   - gitlab:gitlab-org/gitlab!256150
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Remove the six labkit rack cohort feature flags"

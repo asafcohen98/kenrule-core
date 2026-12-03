@@ -25,4 +25,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!256927
   - gitlab:gitlab-org/gitlab!258494
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Add CI job project and commit to token-exchange payload"

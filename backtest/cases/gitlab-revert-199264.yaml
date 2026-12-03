@@ -23,4 +23,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!192238
   - gitlab:gitlab-org/gitlab!199264
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Remove FF for SSRF protection for dependency proxy"

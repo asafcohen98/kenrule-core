@@ -24,4 +24,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!238406
   - gitlab:gitlab-org/gitlab!240594
+revert_reason:
+  class: unstated
+  source: manual
+  basis: no reason
+revert_reason_rule: unstated
 notes: "Reverted: Attribute service account to MRs when created with Fix Pipeline Flow"

@@ -36,4 +36,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!251235
   - gitlab:gitlab-org/gitlab!251785
+revert_reason:
+  class: unstated
+  source: manual
+  basis: no reason
+revert_reason_rule: unstated
 notes: "Reverted: Remove defer_on_heath_signal from project_authorizations workers"

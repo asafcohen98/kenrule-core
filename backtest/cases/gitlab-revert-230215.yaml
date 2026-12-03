@@ -35,4 +35,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!229520
   - gitlab:gitlab-org/gitlab!230215
+revert_reason:
+  class: other
+  source: manual
+  basis: breaking change for self-managed log format
+revert_reason_rule: user_rule
 notes: "Reverted: Move Git HTTP authenticated rate limiter from Rack to controller"

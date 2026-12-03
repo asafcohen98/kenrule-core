@@ -40,4 +40,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!226811
   - gitlab:gitlab-org/gitlab!227097
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Add redirects from /dashboard/issues to /dashboard/work_items"

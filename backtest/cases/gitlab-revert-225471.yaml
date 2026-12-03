@@ -24,4 +24,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!221079
   - gitlab:gitlab-org/gitlab!225471
   - gitlab:gitlab-com/gl-infra/production#21421
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Fix Gitlab/JsonSafeParse violation in zoekt/client"

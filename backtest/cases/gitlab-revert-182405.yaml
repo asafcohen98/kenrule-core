@@ -22,4 +22,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!180946
   - gitlab:gitlab-org/gitlab!182405
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: 'Reverted: Resolve "Update Import::UsernameMentionRewriter regex to catch newline and spaces."'

@@ -21,4 +21,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!233354
   - gitlab:gitlab-org/gitlab!234840
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Fix vue/v-on-event-hyphenation violations in file alerts_settings_wrapper.vue and removed file from .eslint_todo/vue-v-on-event-hyphenation."

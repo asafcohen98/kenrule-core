@@ -33,4 +33,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!206386
   - gitlab:gitlab-org/gitlab!220952
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Add disable and enable list item option to task context menu"

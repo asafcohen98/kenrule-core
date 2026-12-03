@@ -56,4 +56,9 @@ linked_documents:
   - gitlab:gitlab-com/gl-infra/production#23284
   - gitlab:gitlab-org/gitlab!263075
   - gitlab:gitlab-org/gitlab!263382
+revert_reason:
+  class: incident
+  source: manual
+  basis: came from a production incident; the revert gives no reason
+revert_reason_rule: incident
 notes: "Reverted: Reinstate Duo code review findings"

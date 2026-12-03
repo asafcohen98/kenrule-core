@@ -28,4 +28,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!205053
   - gitlab:gitlab-org/gitlab!205422
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Add name column to ci_runner_taggings table"

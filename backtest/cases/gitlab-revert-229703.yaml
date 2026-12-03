@@ -46,4 +46,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!228441
   - gitlab:gitlab-org/gitlab!229703
+revert_reason:
+  class: unstated
+  source: manual
+  basis: no reason
+revert_reason_rule: unstated
 notes: "Reverted: Enable custom role abilities for security manager base role"

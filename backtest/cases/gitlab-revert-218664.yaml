@@ -53,4 +53,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!217350
   - gitlab:gitlab-org/gitlab!218664
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Remove ?rapid_diffs=true query param from commit Rapid Diffs"

@@ -73,4 +73,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!197682
   - gitlab:gitlab-org/gitlab!198810
   - gitlab:gitlab-com/gl-infra/production#20245
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Ignore sharding_key_id column on runner models"

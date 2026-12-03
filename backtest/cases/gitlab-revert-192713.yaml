@@ -30,4 +30,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!190598
   - gitlab:gitlab-org/gitlab!192713
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: No default selection of destination namespace when importing with GH, BB ad Gitea"

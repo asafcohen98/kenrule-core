@@ -21,4 +21,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!198045
   - gitlab:gitlab-org/gitlab!199069
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Add random delay on Redis reconnect attempts"

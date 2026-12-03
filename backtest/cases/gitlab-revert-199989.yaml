@@ -25,4 +25,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!199256
   - gitlab:gitlab-org/gitlab!199989
   - gitlab:gitlab-com/gl-infra/production#20289
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: User setting fallback mechanism for no-context request for chat Model Selection"

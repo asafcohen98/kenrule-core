@@ -39,4 +39,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!211973
   - gitlab:gitlab-org/gitlab!215382
+revert_reason:
+  class: performance
+  source: manual
+  basis: search API timeouts
+revert_reason_rule: performance
 notes: "Reverted: Add fork and archive filters to search API"

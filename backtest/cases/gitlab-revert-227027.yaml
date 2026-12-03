@@ -37,4 +37,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!224006
   - gitlab:gitlab-org/gitlab!227027
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Show granular tokens as inactive if feature flag is disabled"

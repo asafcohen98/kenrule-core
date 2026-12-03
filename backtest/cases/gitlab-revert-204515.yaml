@@ -33,4 +33,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!203677
   - gitlab:gitlab-org/gitlab!204515
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Set integrations sharding key"

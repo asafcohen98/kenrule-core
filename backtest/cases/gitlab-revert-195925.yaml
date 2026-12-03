@@ -24,4 +24,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!195652
   - gitlab:gitlab-org/gitlab!195925
+revert_reason:
+  class: not_a_bug
+  source: manual
+  basis: backport to the wrong version
+revert_reason_rule: not_a_bug
 notes: "Reverted: Fix code owner validation for roles"

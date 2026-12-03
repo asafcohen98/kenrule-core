@@ -27,4 +27,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!212575
   - gitlab:gitlab-org/gitlab!214683
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Make code review related project archival features compatible with group archival"

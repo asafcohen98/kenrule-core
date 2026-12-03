@@ -24,4 +24,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!179599
   - gitlab:gitlab-org/gitlab!181123
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Move the troubleshoot button to a sticky footer"

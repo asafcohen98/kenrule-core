@@ -95,10 +95,16 @@ export async function mineCase(
 }
 
 export function assertTrainCase(input: Pick<MineInput, "date" | "cutoff">): void {
-  if (!DATE_RE.test(input.date) || !DATE_RE.test(input.cutoff))
-    throw new MinerError("date and cutoff must be YYYY-MM-DD");
+  if (!isCalendarDate(input.date) || !isCalendarDate(input.cutoff))
+    throw new MinerError("date and cutoff must be real YYYY-MM-DD dates");
   if (input.date >= input.cutoff)
     throw new MinerError("case is on or after the cutoff: test cases are never mined");
+}
+
+function isCalendarDate(d: string): boolean {
+  if (!DATE_RE.test(d)) return false;
+  const t = new Date(`${d}T00:00:00Z`);
+  return !Number.isNaN(t.getTime()) && t.toISOString().slice(0, 10) === d;
 }
 
 interface Valid {

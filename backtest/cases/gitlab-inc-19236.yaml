@@ -30,4 +30,9 @@ linked_documents:
   - gitlab:gitlab-com/gl-infra/production#19236
   - gitlab:gitlab-org/gitlab!179644
   - gitlab:gitlab-org/gitlab!180282
+revert_reason:
+  class: build_ci
+  source: rule
+  basis: broken master, FOSS, flaky or QA
+revert_reason_rule: build_ci
 notes: "Reverted: Enforce NOT NULL constraint on vulnerabilities.detected_at"

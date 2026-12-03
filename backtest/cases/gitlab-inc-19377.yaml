@@ -48,4 +48,9 @@ linked_documents:
   - gitlab:gitlab-com/gl-infra/production#19377
   - gitlab:gitlab-org/gitlab!178865
   - gitlab:gitlab-org/gitlab!182861
+revert_reason:
+  class: incident
+  source: manual
+  basis: production incident
+revert_reason_rule: incident
 notes: "Reverted: Extend job archival mechanism to the whole pipeline"

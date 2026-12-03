@@ -40,4 +40,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!210472
   - gitlab:gitlab-org/gitlab!211332
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Add claim records core logic"

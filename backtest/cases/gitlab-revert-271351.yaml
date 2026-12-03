@@ -24,4 +24,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!265923
   - gitlab:gitlab-org/gitlab!271351
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Enforce the 64 KiB limit on Duo context exclusion rules"

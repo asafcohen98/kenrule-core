@@ -27,4 +27,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!253428
   - gitlab:gitlab-org/gitlab!256294
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Add query_log_usage table and materialized view"

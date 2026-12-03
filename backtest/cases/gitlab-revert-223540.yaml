@@ -24,4 +24,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!222813
   - gitlab:gitlab-org/gitlab!223540
   - gitlab:gitlab-com/gl-infra/production#21292
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Remove orphaned zoektCrossNamespaceSearch feature flag reference"

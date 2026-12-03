@@ -34,4 +34,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!224576
   - gitlab:gitlab-org/gitlab!226675
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Add PackageBaseAddress support for NuGet group endpoints"

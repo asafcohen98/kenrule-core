@@ -26,4 +26,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!209633
   - gitlab:gitlab-org/gitlab!211084
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Add wildcard support to cache"

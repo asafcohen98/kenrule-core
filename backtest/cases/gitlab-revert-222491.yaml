@@ -37,4 +37,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!220709
   - gitlab:gitlab-org/gitlab!222491
+revert_reason:
+  class: build_ci
+  source: rule
+  basis: broken master, FOSS, flaky or QA
+revert_reason_rule: build_ci
 notes: "Reverted: Add Leave project action to project lists"

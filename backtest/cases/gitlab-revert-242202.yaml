@@ -27,4 +27,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!241466
   - gitlab:gitlab-org/gitlab!242202
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Remove isEmbedded and showStudioHeader from agentic chat"

@@ -37,4 +37,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!202323
   - gitlab:gitlab-org/gitlab!203554
   - gitlab:gitlab-com/gl-infra/production#20468
+revert_reason:
+  class: incident
+  source: manual
+  basis: production incident
+revert_reason_rule: incident
 notes: "Reverted: Add MergeRequests::MergeData and create table"

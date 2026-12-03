@@ -27,4 +27,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!178050
   - gitlab:gitlab-org/gitlab!178197
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Rename Tool to Report Type"

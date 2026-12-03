@@ -30,4 +30,9 @@ linked_documents:
   - gitlab:gitlab-com/gl-infra/production#19481
   - gitlab:gitlab-org/gitlab!181631
   - gitlab:gitlab-org/gitlab!184508
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Remove Gitlab::Redis::ClusterSessions post migration"

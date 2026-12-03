@@ -24,4 +24,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!244481
   - gitlab:gitlab-org/gitlab!245754
+revert_reason:
+  class: user_rule
+  source: manual
+  basis: breaking change to API status codes
+revert_reason_rule: user_rule
 notes: "Reverted: Return 304 for repeat merge request approval actions"

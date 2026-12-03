@@ -22,4 +22,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!219772
   - gitlab:gitlab-org/gitlab!220267
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Invalidates cache when namespace rules are set"

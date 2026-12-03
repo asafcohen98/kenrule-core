@@ -23,4 +23,9 @@ linked_documents:
   - gitlab:gitlab-com/gl-infra/production#21876
   - gitlab:gitlab-org/gitlab!231439
   - gitlab:gitlab-org/gitlab!233123
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Fix ActiveContext embeddings not processed when queue_shard_count changes"

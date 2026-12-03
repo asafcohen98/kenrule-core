@@ -28,4 +28,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!205603
   - gitlab:gitlab-org/gitlab!221971
   - gitlab:gitlab-com/gl-infra/production#21190
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Update NamespaceMonthlyUsage#increase_usage to batch updates in Redis"

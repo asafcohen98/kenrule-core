@@ -23,4 +23,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!199929
   - gitlab:gitlab-org/gitlab!201003
+revert_reason:
+  class: not_a_bug
+  source: manual
+  basis: prompt template rollback
+revert_reason_rule: other
 notes: "Reverted: DCR: Update prompt version to roll out major prompt updates"

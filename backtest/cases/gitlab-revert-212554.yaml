@@ -23,4 +23,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!210660
   - gitlab:gitlab-org/gitlab!212554
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Fixes git user attribution with composite identity"

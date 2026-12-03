@@ -28,4 +28,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!171172
   - gitlab:gitlab-org/gitlab!186396
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Use sharding_key_id to replace Ci::Runner.owner_project implementation"

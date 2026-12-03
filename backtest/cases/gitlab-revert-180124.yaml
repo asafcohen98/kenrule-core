@@ -21,4 +21,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!170543
   - gitlab:gitlab-org/gitlab!180124
+revert_reason:
+  class: ui
+  source: rule
+  basis: visual or layout
+revert_reason_rule: ui
 notes: "Reverted: Notes: Migrate to section tokens to unbox darkmode"

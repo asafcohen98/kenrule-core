@@ -55,4 +55,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!200164
   - gitlab:gitlab-org/gitlab!200906
+revert_reason:
+  class: unstated
+  source: manual
+  basis: no reason
+revert_reason_rule: unstated
 notes: "Reverted: Display unauthorized projects in admin area for users with read_admin_projects"

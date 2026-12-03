@@ -71,4 +71,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!216184
   - gitlab:gitlab-org/gitlab!221547
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Expose Rails path helpers to the frontend via js-routes gem"

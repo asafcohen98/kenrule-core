@@ -41,4 +41,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!225687
   - gitlab:gitlab-org/gitlab!227040
   - gitlab:gitlab-com/gl-infra/production#21526
+revert_reason:
+  class: incident
+  source: manual
+  basis: production incident
+revert_reason_rule: incident
 notes: "Reverted: Use duoStatus field to show composite identities as disabled"

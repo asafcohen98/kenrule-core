@@ -41,4 +41,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!225920
   - gitlab:gitlab-org/gitlab!227174
   - gitlab:gitlab-com/gl-infra/production#21535
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Decouple WebSocket streaming from Vue component lifecycle"

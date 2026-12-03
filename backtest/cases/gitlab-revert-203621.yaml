@@ -34,4 +34,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!201851
   - gitlab:gitlab-org/gitlab!203621
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Remove admin_projects_vue feature flag"

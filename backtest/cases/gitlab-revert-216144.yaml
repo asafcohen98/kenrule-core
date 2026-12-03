@@ -48,4 +48,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!210596
   - gitlab:gitlab-org/gitlab!216144
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Make minimal access and users without memberships non-billable"

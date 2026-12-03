@@ -21,4 +21,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!244463
   - gitlab:gitlab-org/gitlab!252027
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Bump next Ruby version to 3.4.10 in CI"

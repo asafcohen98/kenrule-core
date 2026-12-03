@@ -49,4 +49,9 @@ linked_documents:
   - gitlab:gitlab-com/gl-infra/production#18920
   - gitlab:gitlab-org/gitlab!171628
   - gitlab:gitlab-org/gitlab!174366
+revert_reason:
+  class: incident
+  source: rule
+  basis: case came from an incident
+revert_reason_rule: incident
 notes: "Reverted: Write organization_id to oauth tables"

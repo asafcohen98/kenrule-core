@@ -35,4 +35,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!220607
   - gitlab:gitlab-org/gitlab!222217
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Ensure we only charge up to the timeout time when a canceling job is dropped because of timeout reasons"

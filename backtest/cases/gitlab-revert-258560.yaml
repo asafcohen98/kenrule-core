@@ -29,4 +29,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!257843
   - gitlab:gitlab-org/gitlab!258560
   - gitlab:gitlab-com/gl-infra/production#23053
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Add ai_governance_session_id to ClickHouse ai_audit_events"

@@ -55,4 +55,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!185554
   - gitlab:gitlab-org/gitlab!187760
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Add Status widget to work item detail"

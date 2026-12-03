@@ -26,4 +26,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!195003
   - gitlab:gitlab-org/gitlab!195065
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Fix issues list pages using two different apollo clients"

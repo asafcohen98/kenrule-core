@@ -34,4 +34,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!200468
   - gitlab:gitlab-org/gitlab!201830
+revert_reason:
+  class: unstated
+  source: manual
+  basis: link to a comment only
+revert_reason_rule: unstated
 notes: "Reverted: Feat: single selection reviewer dropdown for CE"

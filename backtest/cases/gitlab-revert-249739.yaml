@@ -54,4 +54,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!243972
   - gitlab:gitlab-org/gitlab!249739
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Exempt auth controllers from read-only organization enforcement"

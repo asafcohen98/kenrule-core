@@ -22,4 +22,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!244956
   - gitlab:gitlab-org/gitlab!256499
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Use ai_prompts_v2 FF for v2 endpoint in Chain::Requests::AiGateway"

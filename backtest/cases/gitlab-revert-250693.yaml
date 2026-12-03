@@ -20,4 +20,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!250596
   - gitlab:gitlab-org/gitlab!250693
+revert_reason:
+  class: build_ci
+  source: rule
+  basis: broken master, FOSS, flaky or QA
+revert_reason_rule: build_ci
 notes: "Reverted: Remove fixed labkit logging offense from todo baseline"

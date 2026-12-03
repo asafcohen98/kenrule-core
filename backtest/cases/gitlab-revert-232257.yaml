@@ -28,4 +28,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!226612
   - gitlab:gitlab-org/gitlab!232257
+revert_reason:
+  class: performance
+  source: rule
+  basis: performance or timeouts
+revert_reason_rule: performance
 notes: "Reverted: Fix member-specific sort options for billable members"

@@ -38,4 +38,9 @@ linked_documents:
   - gitlab:gitlab-com/gl-infra/production#21022
   - gitlab:gitlab-org/gitlab!211092
   - gitlab:gitlab-org/gitlab!217058
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Supply Chain Attestation generation error message"

@@ -59,4 +59,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!249546
   - gitlab:gitlab-org/gitlab!250253
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Remove abuse report user mentions and drop its table"

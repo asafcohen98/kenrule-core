@@ -31,4 +31,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!228054
   - gitlab:gitlab-org/gitlab!232632
   - gitlab:gitlab-com/gl-infra/production#21562
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Move pipeline etag expiration to a bg worker"

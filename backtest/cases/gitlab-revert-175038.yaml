@@ -22,4 +22,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!174873
   - gitlab:gitlab-org/gitlab!175038
+revert_reason:
+  class: build_ci
+  source: manual
+  basis: flaky tests
+revert_reason_rule: build_ci
 notes: "Reverted: Return checking for conflict mergeability check for not in conflict"

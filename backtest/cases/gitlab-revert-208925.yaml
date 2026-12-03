@@ -37,4 +37,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!207757
   - gitlab:gitlab-org/gitlab!208925
+revert_reason:
+  class: build_ci
+  source: rule
+  basis: broken master, FOSS, flaky or QA
+revert_reason_rule: build_ci
 notes: "Reverted: Use license name only if it is a valid SPDX ID"

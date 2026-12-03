@@ -23,4 +23,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!239065
   - gitlab:gitlab-org/gitlab!239951
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Force primary DB reads in AutoMergeProcessWorker"

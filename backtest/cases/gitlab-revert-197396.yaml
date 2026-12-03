@@ -20,4 +20,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!196451
   - gitlab:gitlab-org/gitlab!197396
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: style: Highlight wiki comments when accessed via anchor link"

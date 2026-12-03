@@ -29,4 +29,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!225621
   - gitlab:gitlab-org/gitlab!226197
+revert_reason:
+  class: build_ci
+  source: rule
+  basis: broken master, FOSS, flaky or QA
+revert_reason_rule: build_ci
 notes: "Reverted: FE: Add user attribution metadata to AI Catalog list items"

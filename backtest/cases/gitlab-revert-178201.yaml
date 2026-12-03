@@ -65,4 +65,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!177267
   - gitlab:gitlab-org/gitlab!178201
+revert_reason:
+  class: build_ci
+  source: manual
+  basis: QA failures on staging canary
+revert_reason_rule: build_ci
 notes: "Reverted: Allow guest+ users to pull packages from private projects"

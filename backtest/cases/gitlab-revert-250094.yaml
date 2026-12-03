@@ -51,4 +51,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!242407
   - gitlab:gitlab-org/gitlab!250094
+revert_reason:
+  class: build_ci
+  source: rule
+  basis: broken master, FOSS, flaky or QA
+revert_reason_rule: build_ci
 notes: "Reverted: Disable Enable button for Developers at the Explore level for non-foundational items"

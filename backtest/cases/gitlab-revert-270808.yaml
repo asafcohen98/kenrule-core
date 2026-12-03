@@ -35,4 +35,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!267416
   - gitlab:gitlab-org/gitlab!270808
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Block slash commands missing a required argument"

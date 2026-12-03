@@ -26,4 +26,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!187321
   - gitlab:gitlab-org/gitlab!187307
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Add ignore rule for duo_nano_features_enabled in ApplicationSetting"

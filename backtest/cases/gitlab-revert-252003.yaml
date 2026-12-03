@@ -25,4 +25,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!251822
   - gitlab:gitlab-org/gitlab!252003
+revert_reason:
+  class: performance
+  source: rule
+  basis: performance or timeouts
+revert_reason_rule: performance
 notes: "Reverted: Keep work item widget test IDs out of tooltip attributes"

@@ -23,4 +23,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!192706
   - gitlab:gitlab-org/gitlab!195998
+revert_reason:
+  class: user_rule
+  source: manual
+  basis: merging through the API failed while a pipeline ran
+revert_reason_rule: user_rule
 notes: "Reverted: Check immeditately mergeable correctly"

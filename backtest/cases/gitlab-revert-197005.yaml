@@ -26,4 +26,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!185852
   - gitlab:gitlab-org/gitlab!197005
+revert_reason:
+  class: unstated
+  source: manual
+  basis: link to a comment only
+revert_reason_rule: unstated
 notes: "Reverted: Make entire collapsible state container widget header clickable"

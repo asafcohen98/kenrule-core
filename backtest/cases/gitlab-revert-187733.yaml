@@ -31,4 +31,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!185454
   - gitlab:gitlab-org/gitlab!187733
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Run sync_service_token_worker randomly once per hour, but only call CDot when the token is old"

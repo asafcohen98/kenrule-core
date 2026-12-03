@@ -51,4 +51,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!198921
   - gitlab:gitlab-org/gitlab!199826
+revert_reason:
+  class: build_ci
+  source: rule
+  basis: broken master, FOSS, flaky or QA
+revert_reason_rule: build_ci
 notes: 'Reverted: Change "SSH Keys" to sentence case'

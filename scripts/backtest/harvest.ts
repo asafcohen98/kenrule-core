@@ -19,6 +19,7 @@ import {
 } from "../../packages/harvester/dist/index.js";
 import { parseCodeowners, type Codeowners } from "../../packages/router/dist/index.js";
 import type { ChangeRequest, CodeHost } from "./code-host.ts";
+import { classifyReason, REASON_CLASSES, type ReasonClass, type RevertReason } from "./reasons.ts";
 import { GitLabCodeHost } from "./hosts/gitlab.ts";
 import { cachingFetch } from "./cache-fetch.ts";
 import {
@@ -39,6 +40,8 @@ interface Config {
   incident_project: string;
   incident_labels: string[];
   max_production_files: number;
+  /** Reason classes that count as evidence a business rule broke. */
+  countable_reasons: ReasonClass[];
 }
 
 type FixKind = "revert" | "forward_fix";
@@ -68,6 +71,9 @@ interface BacktestCase {
   cross_domain: boolean;
   group_labels: string[];
   linked_documents: string[];
+  revert_reason: RevertReason;
+  /** What the rules alone would say, kept to measure them against manual labels. */
+  revert_reason_rule: ReasonClass;
   notes: string;
 }
 
@@ -85,10 +91,15 @@ const log = stderrLogger;
 // unauthenticated run never serves those responses, and non-public documents are skipped.
 const AUTHENTICATED = Boolean(process.env["GITLAB_TOKEN"]);
 const gitlabClient = new GitLabClient({
-  fetch: cachingFetch(join(ROOT, AUTHENTICATED ? ".backtest-cache/http-auth" : ".backtest-cache/http")),
+  fetch: cachingFetch(
+    join(ROOT, AUTHENTICATED ? ".backtest-cache/http-auth" : ".backtest-cache/http"),
+  ),
   logger: log,
 });
 let host: CodeHost;
+let manualReasons = new Map<string, { class: ReasonClass; note: string }>();
+/** How many candidate fixes each incident points at; an incident id names a case only if one. */
+const fixesPerIncident = new Map<string, number>();
 
 function makeHost(config: Config): CodeHost {
   switch (config.code_host) {
@@ -105,7 +116,11 @@ async function main(): Promise<void> {
     await readFile(join(ROOT, "backtest/domain-map.yaml"), "utf8"),
   ) as DomainMap;
   host = makeHost(config);
-  if (!/^[a-z]+$/.test(host.idPrefix)) throw new Error("Code host idPrefix must be lowercase letters");
+  manualReasons = await loadManualReasons();
+  for (const r of config.countable_reasons)
+    if (!REASON_CLASSES.includes(r)) throw new Error(`Unknown countable reason "${r}"`);
+  if (!/^[a-z]+$/.test(host.idPrefix))
+    throw new Error("Code host idPrefix must be lowercase letters");
   const end = new Date(`${config.window_end}T00:00:00Z`);
   const start = new Date(end);
   start.setUTCMonth(start.getUTCMonth() - config.window_months);
@@ -133,6 +148,8 @@ async function main(): Promise<void> {
 
   // 3. Incidents caused by a software change or a feature flag, linked to changes in the repo.
   const incidentFixes = await collectIncidents(config, start, end, candidates, skips);
+  for (const c of candidates.values())
+    for (const i of c.incidents) fixesPerIncident.set(i.id, (fixesPerIncident.get(i.id) ?? 0) + 1);
   log("backtest.candidates", {
     total: candidates.size,
     incident_forward_fixes: incidentFixes.length,
@@ -167,6 +184,16 @@ async function main(): Promise<void> {
     }
   }
 
+  // Ids name files: a repeat would silently overwrite a case, so keep the first and skip the rest.
+  const seen = new Set<string>();
+  for (const c of [...cases]) {
+    if (!seen.has(c.id)) {
+      seen.add(c.id);
+      continue;
+    }
+    cases.splice(cases.indexOf(c), 1);
+    skips.push({ source: c.source, reason: "duplicate case id (same incident as another case)" });
+  }
   cases.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   skips.sort((a, b) => a.reason.localeCompare(b.reason) || a.source.localeCompare(b.source));
   log("backtest.result", { cases: cases.length, skipped: skips.length });
@@ -243,7 +270,9 @@ async function collectIncidents(
         const buggy = mrs.find((m) => m.number === named[0]);
         const fix = buggy
           ? mrs
-              .filter((m) => m.number !== buggy.number && (m.mergedAt ?? "") > (buggy.mergedAt ?? ""))
+              .filter(
+                (m) => m.number !== buggy.number && (m.mergedAt ?? "") > (buggy.mergedAt ?? ""),
+              )
               .sort((a, b) => (a.mergedAt ?? "").localeCompare(b.mergedAt ?? ""))[0]
           : undefined;
         if (!buggy || !fix) {
@@ -310,9 +339,10 @@ async function toCase(
   }
 
   return buildCase({
-    id: c.incidents[0]
-      ? `${host.idPrefix}-inc-${idNum(c.incidents[0].id)}`
-      : `${host.idPrefix}-${isRevert ? "revert" : "regression"}-${fix.number}`,
+    id:
+      c.incidents[0] && fixesPerIncident.get(c.incidents[0].id) === 1
+        ? `${host.idPrefix}-inc-${idNum(c.incidents[0].id)}`
+        : `${host.idPrefix}-${isRevert ? "revert" : "regression"}-${fix.number}`,
     source: c.incidents[0]?.url ?? fix.url,
     date: (c.incidents[0]?.createdAt ?? fix.mergedAt ?? "").slice(0, 10),
     fixKind: isRevert ? "revert" : "forward_fix",
@@ -418,6 +448,11 @@ async function buildCase(p: {
           ? "fallback"
           : "codeowners";
 
+  const ruleReason = classifyReason({
+    description: fix.description,
+    fromIncident: p.id.startsWith(`${host.idPrefix}-inc-`),
+  });
+  const manual = manualReasons.get(p.id);
   const incidentPrefix = `${host.idPrefix}:${p.config.incident_project}#`;
   const linked = [
     ...p.linked,
@@ -445,6 +480,10 @@ async function buildCase(p: {
     cross_domain: domains.length > 1,
     group_labels: fix.labels.filter((l) => l.startsWith("group::")).sort(),
     linked_documents: [...new Set(linked)],
+    revert_reason: manual
+      ? { class: manual.class, source: "manual", basis: manual.note }
+      : ruleReason,
+    revert_reason_rule: ruleReason.class,
     notes: p.notes,
   };
 }
@@ -480,6 +519,16 @@ function summaryData(cases: BacktestCase[], skips: Skip[], config: Config) {
       if (c.confidence === "high") e.high += 1;
     }
   }
+  const countable = (c: BacktestCase): boolean =>
+    config.countable_reasons.includes(c.revert_reason.class);
+  const perDomainCountable: Record<string, { cases: number; train: number; test: number }> = {};
+  for (const c of cases.filter(countable))
+    for (const d of c.domains.length > 0 ? c.domains : ["(none)"]) {
+      const e = (perDomainCountable[d] ??= { cases: 0, train: 0, test: 0 });
+      e.cases += 1;
+      e[c.split] += 1;
+    }
+  const manual = cases.filter((c) => c.revert_reason.source === "manual");
   const withDomain = cases.filter((c) => c.domains.length > 0);
   const cross = withDomain.filter((c) => c.cross_domain).length;
   const skipReasons: Record<string, number> = {};
@@ -495,6 +544,13 @@ function summaryData(cases: BacktestCase[], skips: Skip[], config: Config) {
     by_split: count(cases.map((c) => c.split)),
     by_confidence: count(cases.map((c) => c.confidence)),
     by_domain_source: count(cases.map((c) => c.domain_source)),
+    by_revert_reason: count(cases.map((c) => c.revert_reason.class)),
+    countable_reasons: config.countable_reasons,
+    countable_cases: count(cases.filter(countable).map((c) => c.split)),
+    revert_reason_rules_vs_manual: {
+      labeled: manual.length,
+      agree: manual.filter((c) => c.revert_reason_rule === c.revert_reason.class).length,
+    },
     cross_domain: {
       cases_with_domain: withDomain.length,
       cross_domain: cross,
@@ -502,6 +558,9 @@ function summaryData(cases: BacktestCase[], skips: Skip[], config: Config) {
     },
     per_domain: Object.fromEntries(
       Object.entries(perDomain).sort((a, b) => b[1].cases - a[1].cases),
+    ),
+    per_domain_countable: Object.fromEntries(
+      Object.entries(perDomainCountable).sort((a, b) => b[1].cases - a[1].cases),
     ),
     skipped: skips.length,
     skip_reasons: skipReasons,
@@ -582,6 +641,19 @@ async function pool<T>(items: T[], size: number, fn: (t: T) => Promise<void>): P
       }
     }),
   );
+}
+
+async function loadManualReasons(): Promise<Map<string, { class: ReasonClass; note: string }>> {
+  const raw = YAML.parse(await readFile(join(ROOT, "backtest/revert-reasons.yaml"), "utf8")) as {
+    labels?: Record<string, { class: string; note?: string }>;
+  };
+  const out = new Map<string, { class: ReasonClass; note: string }>();
+  for (const [id, v] of Object.entries(raw.labels ?? {})) {
+    const cls = REASON_CLASSES.find((c) => c === v.class);
+    if (!cls) throw new Error(`revert-reasons.yaml: unknown class for ${id}`);
+    out.set(id, { class: cls, note: v.note ?? "" });
+  }
+  return out;
 }
 
 await main();

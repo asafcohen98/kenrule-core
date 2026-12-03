@@ -32,4 +32,9 @@ linked_documents:
   - gitlab:gitlab-com/gl-infra/production#20352
   - gitlab:gitlab-org/gitlab!198531
   - gitlab:gitlab-org/gitlab!201502
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Use Lookahead for work item's children field"

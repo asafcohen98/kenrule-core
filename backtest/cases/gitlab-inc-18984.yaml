@@ -56,4 +56,9 @@ linked_documents:
   - gitlab:gitlab-com/gl-infra/production#18984
   - gitlab:gitlab-org/gitlab!174758
   - gitlab:gitlab-org/gitlab!175352
+revert_reason:
+  class: incident
+  source: rule
+  basis: case came from an incident
+revert_reason_rule: incident
 notes: "Reverted: Remove deprecated AuditEventService from RunnerAuditEventService"

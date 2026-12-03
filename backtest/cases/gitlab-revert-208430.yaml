@@ -24,4 +24,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!208205
   - gitlab:gitlab-org/gitlab!208430
   - gitlab:gitlab-com/gl-infra/production#20706
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Add feature flag to disable minimum project checks for traversal ids"

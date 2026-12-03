@@ -29,4 +29,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!194651
   - gitlab:gitlab-org/gitlab!198058
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Set organization ID in session"

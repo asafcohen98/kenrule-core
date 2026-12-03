@@ -23,4 +23,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!228490
   - gitlab:gitlab-org/gitlab!231836
+revert_reason:
+  class: not_a_bug
+  source: rule
+  basis: product decision or cleanup
+revert_reason_rule: not_a_bug
 notes: "Reverted: Update dependency auto-build-image to v4.19.0"

@@ -27,4 +27,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!222413
   - gitlab:gitlab-org/gitlab!224822
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Use created_at_desc as the default sorting option for Group Lists"

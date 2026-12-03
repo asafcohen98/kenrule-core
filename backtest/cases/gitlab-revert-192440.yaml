@@ -22,4 +22,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!192430
   - gitlab:gitlab-org/gitlab!192440
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Revert \"Merge branch 'kassio/graphql-dynamically-list-work-item-types' into 'master'\""

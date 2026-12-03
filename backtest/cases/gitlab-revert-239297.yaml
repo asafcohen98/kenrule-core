@@ -24,4 +24,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!238996
   - gitlab:gitlab-org/gitlab!239297
   - gitlab:gitlab-com/gl-infra/production#22251
+revert_reason:
+  class: incident
+  source: manual
+  basis: production incident
+revert_reason_rule: incident
 notes: "Reverted: Add new policy check for AI Audit Events dashboard"

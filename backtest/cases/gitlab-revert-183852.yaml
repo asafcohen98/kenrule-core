@@ -35,4 +35,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!182582
   - gitlab:gitlab-org/gitlab!183852
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Log job token policies for API endpoints"

@@ -36,4 +36,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!230182
   - gitlab:gitlab-org/gitlab!231253
   - gitlab:gitlab-com/gl-infra/production#21778
+revert_reason:
+  class: user_rule
+  source: manual
+  basis: permission change stopped runners pulling images
+revert_reason_rule: incident
 notes: "Reverted: Replace *_access permissions with direct permission evaluation"

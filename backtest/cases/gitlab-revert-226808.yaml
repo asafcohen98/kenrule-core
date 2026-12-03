@@ -49,4 +49,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!224780
   - gitlab:gitlab-org/gitlab!226808
+revert_reason:
+  class: build_ci
+  source: manual
+  basis: master-broken incident
+revert_reason_rule: build_ci
 notes: "Reverted: Summarize work item actions use Planner agent"

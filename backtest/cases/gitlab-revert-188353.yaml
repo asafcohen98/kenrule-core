@@ -27,4 +27,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!188283
   - gitlab:gitlab-org/gitlab!188353
+revert_reason:
+  class: build_ci
+  source: rule
+  basis: broken master, FOSS, flaky or QA
+revert_reason_rule: build_ci
 notes: "Reverted: Add MR pipelines support to Container Scanning CI template"

@@ -27,4 +27,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!270751
   - gitlab:gitlab-org/gitlab!271310
+revert_reason:
+  class: unstated
+  source: manual
+  basis: no reason
+revert_reason_rule: other
 notes: "Reverted: Enforce per-user rate limit for Git operations across repositories"

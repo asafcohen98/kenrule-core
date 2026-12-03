@@ -99,4 +99,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!204709
   - gitlab:gitlab-org/gitlab!205960
   - gitlab:gitlab-com/gl-infra/production#20592
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Retry job if runner does not acknowledge it in a timely fashion"

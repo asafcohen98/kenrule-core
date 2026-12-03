@@ -34,4 +34,9 @@ linked_documents:
   - gitlab:gitlab-com/gl-infra/production#22909
   - gitlab:gitlab-org/gitlab!254112
   - gitlab:gitlab-org/gitlab!254837
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Add user tier dimension and per-user activity filters to DuoWorkflows"

@@ -28,4 +28,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!261994
   - gitlab:gitlab-org/gitlab!266468
+revert_reason:
+  class: user_rule
+  source: manual
+  basis: AI governance setting gating
+revert_reason_rule: not_a_bug
 notes: "Regression from: Separate AI agent governance from the DAP external agents setting"

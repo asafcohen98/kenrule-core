@@ -31,4 +31,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!200419
   - gitlab:gitlab-org/gitlab!204243
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Defer ProcessCommitWorker by database health indicators"

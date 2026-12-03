@@ -36,4 +36,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!251455
   - gitlab:gitlab-org/gitlab!273516
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: BE: Set AI planning flag when a work item is created via the MCP create_work_item tool"

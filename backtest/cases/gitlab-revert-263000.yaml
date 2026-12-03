@@ -32,4 +32,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!262185
   - gitlab:gitlab-org/gitlab!263000
+revert_reason:
+  class: not_a_bug
+  source: manual
+  basis: dependent MR was reverted
+revert_reason_rule: not_a_bug
 notes: "Reverted: Store Duo Code Review finding classifications on publish"

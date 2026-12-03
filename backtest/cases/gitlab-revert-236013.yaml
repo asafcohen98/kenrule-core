@@ -46,4 +46,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!234518
   - gitlab:gitlab-org/gitlab!236013
   - gitlab:gitlab-com/gl-infra/production#22118
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Per-ref vulnerability statistics: schema + writers"

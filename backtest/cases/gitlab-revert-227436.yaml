@@ -44,4 +44,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!226196
   - gitlab:gitlab-org/gitlab!227436
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Add empty state to direct config settings for admins"

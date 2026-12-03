@@ -25,4 +25,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!182221
   - gitlab:gitlab-org/gitlab!184403
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Regression from: Refactor: Use create service for REST API"

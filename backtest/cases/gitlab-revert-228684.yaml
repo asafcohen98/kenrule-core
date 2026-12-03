@@ -29,4 +29,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!227958
   - gitlab:gitlab-org/gitlab!228684
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Remove unused webUrl in work item list queries"

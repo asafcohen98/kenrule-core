@@ -39,4 +39,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!199897
   - gitlab:gitlab-org/gitlab!201079
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: 'Reverted: Resolve "Work items list [FE] - Add "Email a new issue to this project""'

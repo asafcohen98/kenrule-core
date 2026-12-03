@@ -26,4 +26,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!186808
   - gitlab:gitlab-org/gitlab!221444
+revert_reason:
+  class: not_a_bug
+  source: rule
+  basis: product decision or cleanup
+revert_reason_rule: not_a_bug
 notes: "Reverted: Add logging around Duo Workflow gql channel"

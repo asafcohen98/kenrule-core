@@ -29,4 +29,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!203795
   - gitlab:gitlab-org/gitlab!218308
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Use incremental cache updates in PostReceive"

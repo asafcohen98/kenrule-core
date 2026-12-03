@@ -27,4 +27,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!175000
   - gitlab:gitlab-org/gitlab!178624
+revert_reason:
+  class: performance
+  source: manual
+  basis: MR API degradation
+revert_reason_rule: performance
 notes: "Reverted: Fetch MR squash_option from correct source"

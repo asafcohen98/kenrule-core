@@ -61,4 +61,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!226647
   - gitlab:gitlab-org/gitlab!227039
   - gitlab:gitlab-com/gl-infra/production#21526
+revert_reason:
+  class: incident
+  source: manual
+  basis: production incident
+revert_reason_rule: incident
 notes: "Reverted: Disable unrelated composite identities users in assignees and reviewers dropdowns"

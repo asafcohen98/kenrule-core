@@ -26,4 +26,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!251389
   - gitlab:gitlab-org/gitlab!253931
   - gitlab:gitlab-com/gl-infra/production#22875
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Extract Duo chat history into a routed view component"

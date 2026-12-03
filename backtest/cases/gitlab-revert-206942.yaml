@@ -21,4 +21,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!206659
   - gitlab:gitlab-org/gitlab!206942
+revert_reason:
+  class: build_ci
+  source: rule
+  basis: broken master, FOSS, flaky or QA
+revert_reason_rule: build_ci
 notes: "Reverted: Moved tailwind plugins into devdeps"

@@ -28,4 +28,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!232720
   - gitlab:gitlab-org/gitlab!233248
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: 'Reverted: Replace DuoWorkflowAction with assign-based trigger for "Generate MR with Duo" button'

@@ -25,4 +25,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!211595
   - gitlab:gitlab-org/gitlab!214746
   - gitlab:gitlab-com/gl-infra/production#20916
+revert_reason:
+  class: ui
+  source: rule
+  basis: visual or layout
+revert_reason_rule: ui
 notes: "Reverted: Audit Stream IP restrictions"

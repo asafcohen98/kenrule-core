@@ -31,4 +31,9 @@ linked_documents:
   - gitlab:gitlab-com/gl-infra/production#19090
   - gitlab:gitlab-org/gitlab!175475
   - gitlab:gitlab-org/gitlab!177216
+revert_reason:
+  class: incident
+  source: manual
+  basis: production incident
+revert_reason_rule: incident
 notes: "Reverted: Integrate and use the secret detection service gem for secret detection"

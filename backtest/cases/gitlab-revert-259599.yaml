@@ -25,4 +25,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!258138
   - gitlab:gitlab-org/gitlab!259599
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Backfill policy_violations on sbom_occurrence_refs"

@@ -27,4 +27,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!185620
   - gitlab:gitlab-org/gitlab!185978
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Hide seat assignments for Amazon Q licenses"

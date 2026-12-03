@@ -34,4 +34,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!184333
   - gitlab:gitlab-org/gitlab!184586
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Remove code_creation_slash_commands_claude_3_7 feature flag"

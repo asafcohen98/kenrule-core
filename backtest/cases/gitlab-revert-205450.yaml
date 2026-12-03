@@ -29,4 +29,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!204702
   - gitlab:gitlab-org/gitlab!205450
+revert_reason:
+  class: ui
+  source: manual
+  basis: visual regression
+revert_reason_rule: ui
 notes: "Reverted: Remove unused CSS for code quality reports"

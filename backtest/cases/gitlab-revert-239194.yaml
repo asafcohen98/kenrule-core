@@ -83,4 +83,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!232296
   - gitlab:gitlab-org/gitlab!239194
   - gitlab:gitlab-com/gl-infra/production#22243
+revert_reason:
+  class: incident
+  source: manual
+  basis: production incident
+revert_reason_rule: incident
 notes: "Reverted: Create pipeline creation requests at the start of PostReceive (FF)"

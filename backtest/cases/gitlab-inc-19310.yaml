@@ -26,4 +26,9 @@ linked_documents:
   - gitlab:gitlab-com/gl-infra/production#19310
   - gitlab:gitlab-org/gitlab!178065
   - gitlab:gitlab-org/gitlab!181540
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Update the stable and latest CI templates for Dependency Scanning to use the new DS analyzer instead of Gemnasium"

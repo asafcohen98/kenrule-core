@@ -48,4 +48,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!230811
   - gitlab:gitlab-org/gitlab!234256
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Set plan uid as the source of truth for gitlab subscription"

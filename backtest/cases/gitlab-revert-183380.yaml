@@ -48,4 +48,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!179708
   - gitlab:gitlab-org/gitlab!183380
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Integrate Multi-Threaded DuoChat into the GitLab Monolith"

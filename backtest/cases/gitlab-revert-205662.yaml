@@ -49,4 +49,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!204437
   - gitlab:gitlab-org/gitlab!205662
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: 'Reverted: Resolve "TCP connections from GitLab processes accumulate and do not close after upgrade to 17.11"'

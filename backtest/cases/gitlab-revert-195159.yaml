@@ -41,4 +41,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!188887
   - gitlab:gitlab-org/gitlab!195159
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: 498633 - Extend AddOnAssignedUsersFinder for historical data"

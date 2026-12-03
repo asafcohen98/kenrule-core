@@ -51,4 +51,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!204655
   - gitlab:gitlab-org/gitlab!205758
+revert_reason:
+  class: other
+  source: rule
+  basis: no rule matched
+revert_reason_rule: other
 notes: "Reverted: Integration of old duo-ui based siderail"

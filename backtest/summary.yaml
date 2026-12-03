@@ -3,8 +3,8 @@ window_end: 2026-12-01
 cutoff: 2026-04-01
 cases: 400
 by_origin:
-  inc: 29
-  revert: 362
+  inc: 25
+  revert: 366
   regression: 9
 by_fix_kind:
   revert: 391
@@ -20,6 +20,24 @@ by_domain_source:
   none: 143
   fallback: 116
   codeowners+fallback: 23
+by_revert_reason:
+  incident: 87
+  other: 96
+  build_ci: 31
+  user_rule: 77
+  performance: 5
+  unstated: 79
+  not_a_bug: 17
+  ui: 8
+countable_reasons:
+  - user_rule
+  - incident
+countable_cases:
+  train: 128
+  test: 36
+revert_reason_rules_vs_manual:
+  labeled: 62
+  agree: 50
 cross_domain:
   cases_with_domain: 257
   cross_domain: 38
@@ -163,6 +181,79 @@ per_domain:
     test: 1
     cross: 1
     high: 1
+per_domain_countable:
+  (none):
+    cases: 50
+    train: 41
+    test: 9
+  ai:
+    cases: 32
+    train: 20
+    test: 12
+  verify:
+    cases: 20
+    train: 18
+    test: 2
+  merge-requests:
+    cases: 16
+    train: 11
+    test: 5
+  work-items:
+    cases: 13
+    train: 11
+    test: 2
+  global-search:
+    cases: 10
+    train: 9
+    test: 1
+  authentication:
+    cases: 6
+    train: 6
+    test: 0
+  authorization:
+    cases: 5
+    train: 2
+    test: 3
+  fulfillment:
+    cases: 5
+    train: 4
+    test: 1
+  application-security-testing:
+    cases: 4
+    train: 3
+    test: 1
+  source-code:
+    cases: 4
+    train: 3
+    test: 1
+  threat-insights:
+    cases: 4
+    train: 4
+    test: 0
+  security-insights:
+    cases: 4
+    train: 2
+    test: 2
+  security-policies:
+    cases: 2
+    train: 2
+    test: 0
+  create-ide-remote-development:
+    cases: 1
+    train: 1
+    test: 0
+  workhorse:
+    cases: 1
+    train: 1
+    test: 0
+  geo:
+    cases: 1
+    train: 0
+    test: 1
+  compliance:
+    cases: 1
+    train: 0
+    test: 1
 skipped: 254
 skip_reasons:
   broad change (N files): 1

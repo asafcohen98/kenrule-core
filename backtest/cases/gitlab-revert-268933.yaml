@@ -27,4 +27,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!263296
   - gitlab:gitlab-org/gitlab!268933
+revert_reason:
+  class: unstated
+  source: manual
+  basis: no reason
+revert_reason_rule: unstated
 notes: "Reverted: Add DuoToolCalls aggregation engine for Duo Chat tool calls"

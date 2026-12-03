@@ -43,4 +43,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!227790
   - gitlab:gitlab-org/gitlab!229536
   - gitlab:gitlab-com/gl-infra/production#21666
+revert_reason:
+  class: incident
+  source: manual
+  basis: production incident
+revert_reason_rule: incident
 notes: "Reverted: Add missing belongs_to associations for Merge Requests models"

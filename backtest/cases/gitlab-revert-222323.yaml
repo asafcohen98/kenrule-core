@@ -28,4 +28,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!218278
   - gitlab:gitlab-org/gitlab!222323
+revert_reason:
+  class: unstated
+  source: rule
+  basis: no reason beyond a link or reference
+revert_reason_rule: unstated
 notes: "Reverted: Add backward compatibility for Conan v1 with revision '0'"

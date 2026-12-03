@@ -11,3 +11,6 @@ incident_labels:         # each is ANDed with "incident"
   - RootCause::Software-Change
   - RootCause::Feature-Flag
 max_production_files: 40 # larger changes are skipped as not targeted
+countable_reasons:       # revert reasons that count as a broken business rule (docs/revert-reasons.md)
+  - user_rule
+  - incident

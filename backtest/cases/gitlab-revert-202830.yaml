@@ -32,4 +32,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!201716
   - gitlab:gitlab-org/gitlab!202830
+revert_reason:
+  class: user_rule
+  source: manual
+  basis: deletion rule change caused a bug (resources accumulating)
+revert_reason_rule: user_rule
 notes: "Reverted: Prevent :remove_{group,project} when ancestor is scheduled for deletion"

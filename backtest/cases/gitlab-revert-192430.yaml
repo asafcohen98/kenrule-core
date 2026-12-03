@@ -47,4 +47,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!185081
   - gitlab:gitlab-org/gitlab!192430
   - gitlab:gitlab-com/gl-infra/production#19879
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: [GraphQL] Only return available WorkItems::Type for the given namespace"

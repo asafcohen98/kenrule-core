@@ -25,4 +25,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!218243
   - gitlab:gitlab-org/gitlab!222383
+revert_reason:
+  class: user_rule
+  source: rule
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Ensure that self-hosted model is only returned if user can access DAP self-hosted models"

@@ -37,4 +37,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!248573
   - gitlab:gitlab-org/gitlab!249898
+revert_reason:
+  class: not_a_bug
+  source: rule
+  basis: product decision or cleanup
+revert_reason_rule: not_a_bug
 notes: "Reverted: Determine the GLQL namespace from the page context"

@@ -24,4 +24,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!224574
   - gitlab:gitlab-org/gitlab!228513
+revert_reason:
+  class: not_a_bug
+  source: manual
+  basis: temporary logging removed
+revert_reason_rule: not_a_bug
 notes: "Reverted: Measure detailed MR status service duration"

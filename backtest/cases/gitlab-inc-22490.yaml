@@ -27,4 +27,9 @@ linked_documents:
   - gitlab:gitlab-com/gl-infra/production#22490
   - gitlab:gitlab-org/gitlab!244226
   - gitlab:gitlab-org/gitlab!244720
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Confirm metadata is available before fetching labels for work items"

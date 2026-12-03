@@ -23,4 +23,9 @@ group_labels: []
 linked_documents:
   - gitlab:gitlab-org/gitlab!238715
   - gitlab:gitlab-org/gitlab!239041
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Migrate duo-cli installation in CI workloads from npm to binary"

@@ -55,4 +55,9 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!190852
   - gitlab:gitlab-org/gitlab!196867
   - gitlab:gitlab-com/gl-infra/production#20126
+revert_reason:
+  class: incident
+  source: rule
+  basis: links a production incident
+revert_reason_rule: incident
 notes: "Reverted: Add not null constraint on integrations table"

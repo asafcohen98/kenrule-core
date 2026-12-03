@@ -23,4 +23,9 @@ group_labels:
 linked_documents:
   - gitlab:gitlab-org/gitlab!209815
   - gitlab:gitlab-org/gitlab!210742
+revert_reason:
+  class: user_rule
+  source: manual
+  basis: approve quick action posted many comments
+revert_reason_rule: user_rule
 notes: "Reverted: Submit review with approve quick action"
