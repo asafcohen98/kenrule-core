@@ -11,7 +11,7 @@ const RULES: ReadonlyArray<readonly [RevertReason["class"], string, RegExp]> = [
   [
     "performance",
     "performance, locking or memory",
-    /deadlock|\blocks?\b|memory leak|\bslow|performance|n\+1|over-fetching|\bscan\b|timeout|circuit breaker/i,
+    /deadlock|\block(?:s|ing)?\b|\bmemory\b|\bslow|performance|n\+1|over-fetching|\bscan\b|timeout|circuit breaker/i,
   ],
   [
     "not_a_bug",

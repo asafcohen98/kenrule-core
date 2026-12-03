@@ -7,7 +7,8 @@ import { promisify } from "node:util";
 
 const run = promisify(execFile);
 const SHA_RE = /^[0-9a-f]{7,40}$/;
-const REPO_RE = /^[\w.-]+\/[\w.-]+$/;
+// owner/name, where neither part is only dots ("..", ".").
+const REPO_RE = /^(?!\.+\/)[\w.-]+\/(?!\.+$)[\w.-]+$/;
 
 export interface GitCommit {
   sha: string;
@@ -67,16 +68,19 @@ export class LocalGitRepo {
       `--format=%H${sep}%P${sep}%cI${sep}%s${sep}%b${rec}`,
       "origin/HEAD",
     ]);
-    return out
-      .split(rec)
-      .map((r) => r.replace(/^\n/, ""))
-      .filter((r) => r.trim() !== "")
-      .map((r) => {
-        const [sha = "", parents = "", date = "", subject = "", body = ""] = r.split(sep);
-        return { sha, parent: parents.split(" ")[0] || null, date, subject, body: body.trim() };
-      })
-      .filter((c) => SHA_RE.test(c.sha))
-      .reverse();
+    return (
+      out
+        .split(rec)
+        .map((r) => r.replace(/^\n/, ""))
+        .filter((r) => r.trim() !== "")
+        .map((r) => {
+          const [sha = "", parents = "", date = "", subject = "", body = ""] = r.split(sep);
+          return { sha, parent: parents.split(" ")[0] || null, date, subject, body: body.trim() };
+        })
+        // git's --until is inclusive; the window is [start, end).
+        .filter((c) => SHA_RE.test(c.sha) && Date.parse(c.date) < end.getTime())
+        .reverse()
+    );
   }
 
   async changedFiles(sha: string): Promise<string[]> {
