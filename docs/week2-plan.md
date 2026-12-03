@@ -39,12 +39,29 @@ Scope: `merge-requests`, with neighbors `source-code` and `authorization` (`back
 | After step 5 is built | Run the mining command (below). Claude can't, because the key is yours  | ~1 min to start, about 30 min to run |
 | After mining          | Review the candidates in the UI                                         | ~1–2 h for 60–100 candidates         |
 
-Mining command (final form comes with step 5):
+## Runbook: when you're at a computer
+
+Everything below needs your machine (Docker, the 1Password key, a browser). Status as of 2026-12-03: linker, registry, review UI and the 3-case probe are built and pushed; the 50 link labels are proposed.
 
 ```bash
-docker compose -f deploy/docker-compose.yml --profile dev up -d presidio-analyzer   # dev profile publishes it on 127.0.0.1 only
-op run --env-file=.env.example -- pnpm mine --domain merge-requests
+pnpm install && pnpm build
+
+# 1. Presidio, on loopback only (the gateway fails closed without it)
+docker run -d --name presidio -p 127.0.0.1:5002:3000 mcr.microsoft.com/presidio-analyzer:latest
+
+# 2. The 3-case probe (cases 195998, 215092, 208492; about $1). --dry-run first costs nothing.
+pnpm probe --dry-run
+op run --env-file=.env.example -- env PRESIDIO_URL=http://127.0.0.1:5002 pnpm probe
+#    → probe/report.md and probe/candidates.yaml
+
+# 3. Put the candidates in the registry, then review them and the 50 link labels
+pnpm import-candidates probe/candidates.yaml
+pnpm review --reviewer <your-id>      # open http://127.0.0.1:4317/
 ```
+
+The review page has two tabs: **Candidates** (approve, edit and approve, or reject with a reason from `docs/approval-criteria.md`) and **Link labels** (confirm or flip each proposed label). Decisions go to `registry/` and `packages/linker/test/fixtures/labeled-links.json`; commit them when done.
+
+The full mining run (all 43 train cases, with and without linked text) comes after the probe shows the candidates are worth approving.
 
 **Cost estimate:** 43 cases × 2 runs (with and without text) × about 30k input and 8k output tokens (thinking included) on `claude-opus-5-5` at $4 / $20 per million tokens comes to roughly **$25–35**, plus a small dedupe pass. The run prints the real token counts from the audit log. `--limit 3` gives a first run that costs under $3.
 

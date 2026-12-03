@@ -12,7 +12,10 @@
     "test:scripts": "vitest run --config scripts/vitest.config.ts",
     "lint": "pnpm -r lint",
     "typecheck": "pnpm -r typecheck",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "review": "node packages/ui/dist/main.js",
+    "import-candidates": "node scripts/registry/import-candidates.ts",
+    "probe": "node scripts/probe/mine-probe.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

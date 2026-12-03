@@ -57,9 +57,24 @@ importers:
         specifier: workspace:*
         version: link:../shared
 
+  packages/registry:
+    dependencies:
+      '@kenrule/shared':
+        specifier: workspace:*
+        version: link:../shared
+
   packages/router: {}
 
   packages/shared: {}
+
+  packages/ui:
+    dependencies:
+      '@kenrule/registry':
+        specifier: workspace:*
+        version: link:../registry
+      '@kenrule/shared':
+        specifier: workspace:*
+        version: link:../shared
 
 packages:
 

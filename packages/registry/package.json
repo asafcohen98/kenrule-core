@@ -1,0 +1,23 @@
+{
+  "name": "@kenrule/registry",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Invariant registry. POC: JSON files under registry/ (ADR 0005); every write audit-logged",
+  "exports": {
+    ".": {
+      "kenrule-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint --no-error-on-unmatched-pattern src test",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@kenrule/shared": "workspace:*"
+  }
+}
