@@ -15,7 +15,9 @@
     "format": "prettier --write .",
     "review": "node packages/ui/dist/main.js",
     "import-candidates": "node scripts/registry/import-candidates.ts",
-    "probe": "node scripts/probe/mine-probe.ts"
+    "probe": "node scripts/probe/mine-probe.ts",
+    "mine": "node scripts/mining/mine-domain.ts",
+    "week2-report": "node scripts/report/week2-report.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

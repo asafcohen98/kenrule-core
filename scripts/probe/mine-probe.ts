@@ -11,63 +11,31 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import YAML from "yaml";
 import { createGatewayFromEnv } from "../../packages/gateway/dist/index.js";
-import { GitLabClient, projectPath, stderrLogger } from "../../packages/harvester/dist/index.js";
+import { stderrLogger } from "../../packages/harvester/dist/index.js";
 import {
   MINE_PROMPT_VERSION,
   mineCase,
   type MineResult,
   type MineSource,
 } from "../../packages/miner/dist/index.js";
-import { cachingFetch } from "../backtest/cache-fetch.ts";
+import { publicClient, sourcesFor, type MiningCase as Case } from "../mining/sources.ts";
 
 const ROOT = resolve(fileURLToPath(import.meta.url), "../../..");
 // Train cases where the revert reason shows a user-facing rule broke (docs/revert-reasons.md).
 const DEFAULT_CASES = ["gitlab-revert-195998", "gitlab-revert-215092", "gitlab-revert-208492"];
-const MAX_DIFF_FILES = 60;
 
 interface Config {
   repo: string;
   domain: string;
   cutoff: string;
 }
-interface Case {
-  id: string;
-  date: string;
-  split: string;
-  fix_kind: string;
-  buggy_mr: string;
-  fix_mr: string;
-  linked_documents: string[];
-  notes: string;
-}
-interface Mr {
-  iid: number;
-  title: string;
-  description: string | null;
-}
-interface Diff {
-  old_path: string;
-  new_path: string;
-  diff?: string;
-}
-interface Issue {
-  title: string;
-  description: string | null;
-  confidential?: boolean;
-}
-
 const args = process.argv.slice(2);
 const DRY_RUN = args.includes("--dry-run");
 const caseArg = args[args.indexOf("--cases") + 1];
 const CASES =
   args.includes("--cases") && caseArg ? caseArg.split(",").map((s) => s.trim()) : DEFAULT_CASES;
 const log = stderrLogger;
-// Explicitly no token: the probe reads public data only, whatever the environment holds.
-const client = new GitLabClient({
-  token: undefined,
-  fetch: cachingFetch(join(ROOT, ".backtest-cache/http")),
-  logger: log,
-});
+const client = publicClient(ROOT);
 
 async function main(): Promise<void> {
   const config = YAML.parse(await readFile(join(ROOT, "backtest/config.yaml"), "utf8")) as Config;
@@ -81,7 +49,7 @@ async function main(): Promise<void> {
     ) as Case;
     if (c.split !== "train" || c.date >= config.cutoff)
       throw new Error(`${id} is not a train case`);
-    const sources = await sourcesFor(c, config.repo);
+    const sources = await sourcesFor(client, c, config.repo);
     log("probe.sources", {
       case: c.id,
       sources: sources.length,
@@ -111,85 +79,6 @@ async function main(): Promise<void> {
     results.push({ c, sources, result });
   }
   await writeOutputs(results);
-}
-
-async function sourcesFor(c: Case, repo: string): Promise<MineSource[]> {
-  const api = projectPath(repo);
-  const buggyIid = mrIid(c.buggy_mr, repo);
-  const fixIid = mrIid(c.fix_mr, repo);
-  const out: MineSource[] = [];
-  const buggy = await client.get<Mr>(`${api}/merge_requests/${String(buggyIid)}`);
-  const fix = await client.get<Mr>(`${api}/merge_requests/${String(fixIid)}`);
-  out.push({
-    id: "diff:buggy",
-    kind: "diff",
-    label: "diff of the change that broke it",
-    text: await mrDiff(api, buggyIid),
-  });
-  // A revert's diff is the buggy diff inverted; only forward fixes add new information.
-  if (c.fix_kind !== "revert") {
-    out.push({
-      id: "diff:fix",
-      kind: "diff",
-      label: "diff of the fix",
-      text: await mrDiff(api, fixIid),
-    });
-  }
-  out.push(mrDoc(repo, buggy, "description of the change that broke it"));
-  out.push(
-    mrDoc(
-      repo,
-      fix,
-      c.fix_kind === "revert" ? "description of the revert" : "description of the fix",
-    ),
-  );
-  for (const docId of c.linked_documents) {
-    const m = /^gitlab:([\w.-]+(?:\/[\w.-]+)+)#(\d+)$/.exec(docId);
-    if (!m?.[1] || !m[2]) continue;
-    const issue = await client.tryGet<Issue>(`${projectPath(m[1])}/issues/${m[2]}`);
-    if (!issue || issue.confidential === true) continue; // public only
-    out.push({
-      id: docId,
-      kind: "document",
-      label: m[1] === repo ? "issue" : "incident or issue",
-      text: `${issue.title}\n\n${issue.description ?? ""}`,
-    });
-  }
-  return out;
-}
-
-function mrDoc(repo: string, mr: Mr, label: string): MineSource {
-  return {
-    id: `gitlab:${repo}!${String(mr.iid)}`,
-    kind: "document",
-    label,
-    text: `${mr.title}\n\n${mr.description ?? ""}`,
-  };
-}
-
-async function mrDiff(api: string, iid: number): Promise<string> {
-  const parts: string[] = [];
-  let page: number | undefined = 1;
-  let files = 0;
-  while (page && files < MAX_DIFF_FILES) {
-    const res: { items: Diff[]; nextPage?: number } = await client.getPage<Diff>(
-      `${api}/merge_requests/${String(iid)}/diffs`,
-      { per_page: 100, page },
-    );
-    for (const d of res.items) {
-      if (files++ >= MAX_DIFF_FILES) break;
-      parts.push(`--- a/${d.old_path}\n+++ b/${d.new_path}\n${d.diff ?? ""}`);
-    }
-    page = res.nextPage;
-  }
-  return parts.join("\n");
-}
-
-function mrIid(url: string, repo: string): number {
-  const prefix = `https://gitlab.com/${repo}/-/merge_requests/`;
-  const n = Number(url.startsWith(prefix) ? url.slice(prefix.length) : NaN);
-  if (!Number.isInteger(n) || n <= 0) throw new Error("Unexpected MR URL in case file");
-  return n;
 }
 
 async function writeOutputs(

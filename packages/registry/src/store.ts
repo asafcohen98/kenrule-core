@@ -255,7 +255,10 @@ export class FileRegistry {
 }
 
 function checkActor(actor: string): void {
-  if (!ACTOR_RE.test(actor)) throw new RegistryError("reviewer or actor id is missing or invalid");
+  // typeof first: RegExp.test(undefined) tests the string "undefined", which would match.
+  const a: unknown = actor;
+  if (typeof a !== "string" || !ACTOR_RE.test(a))
+    throw new RegistryError("reviewer or actor id is missing or invalid");
 }
 
 function isNotFound(e: unknown): boolean {
@@ -323,6 +326,8 @@ function cleanContext(c: CandidateContext): CandidateContext {
         throw new RegistryError("bad link");
       if (typeof conf !== "number" || !(conf >= 0 && conf <= 1))
         throw new RegistryError("bad link");
+      // Contract: semantic links are never 1.
+      if (method === "semantic" && conf >= 1) throw new RegistryError("bad link");
       return {
         documentId: text(l.documentId, 300, "link document"),
         target: {

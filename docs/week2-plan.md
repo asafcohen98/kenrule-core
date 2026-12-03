@@ -61,7 +61,17 @@ pnpm review --reviewer <your-id>      # open the URL it prints (it carries a one
 
 The review page has two tabs: **Candidates** (approve, edit and approve, or reject with a reason from `docs/approval-criteria.md`) and **Link labels** (confirm or flip each proposed label). Decisions go to `registry/` and `packages/linker/test/fixtures/labeled-links.json`; commit them when done.
 
-The full mining run (all 43 train cases, with and without linked text) comes after the probe shows the candidates are worth approving.
+When the probe's candidates look worth approving, the full run mines the 13 countable train cases twice, with and without linked text (about $5; `--all-train` takes all 43 train cases, `--limit 3` a small first run):
+
+```bash
+pnpm mine --dry-run                   # sizes and cost estimate, no model call
+op run --env-file=.env.example -- env PRESIDIO_URL=http://127.0.0.1:5002 pnpm mine
+pnpm import-candidates mining/<run>/candidates.yaml
+pnpm review --reviewer <your-id>
+pnpm week2-report --arms mining/<run>/arms.json      # → reports/week2.md
+```
+
+The two arms' candidates are mixed in the review with opaque ids, so you judge them blind; `arms.json` says which is which and only the report reads it.
 
 **Cost estimate:** 43 cases × 2 runs (with and without text) × about 30k input and 8k output tokens (thinking included) on `claude-opus-5-5` at $4 / $20 per million tokens comes to roughly **$25–35**, plus a small dedupe pass. The run prints the real token counts from the audit log. `--limit 3` gives a first run that costs under $3.
 
