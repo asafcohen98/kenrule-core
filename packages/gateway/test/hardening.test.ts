@@ -234,9 +234,7 @@ describe("boundary id selection is capped", () => {
     expect(n).toBeLessThanOrEqual(8);
   });
 
-  // KNOWN BUG (src/gateway.ts:86): delimitUntrusted is called outside any try, so the
-  // caller gets a raw Error and no audit entry is written. Flip to it() once fixed.
-  it.fails("the gateway fails closed, audits and throws a GatewayError when no boundary can be chosen", async () => {
+  it("the gateway fails closed, audits and throws a GatewayError when no boundary can be chosen", async () => {
     const provider = recordingProvider();
     const audit = memoryAudit();
     const gateway = createGateway({
@@ -253,6 +251,10 @@ describe("boundary id selection is capped", () => {
       );
     expect(provider.calls).toHaveLength(0);
     expect(err).toBeInstanceOf(GatewayError);
+    expect((err as GatewayError).code).toBe("redaction_failed");
     expect(audit.entries).toHaveLength(1);
+    expect(audit.entries[0]?.outcome).toBe("redaction_failed");
+    // The audit entry never carries the input text.
+    expect(JSON.stringify(audit.entries)).not.toContain("every id collides here");
   });
 });

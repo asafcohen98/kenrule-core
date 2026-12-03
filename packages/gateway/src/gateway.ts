@@ -83,7 +83,14 @@ export function createGateway(deps: GatewayDeps): ModelGateway {
         throw new GatewayError("redaction_failed", callId);
       }
 
-      const block = delimitUntrusted(redacted, deps.newBoundaryId);
+      let block;
+      try {
+        block = delimitUntrusted(redacted, deps.newBoundaryId);
+      } catch (err) {
+        // No boundary id absent from the text could be chosen; fail closed like redaction.
+        await audit("redaction_failed", { errorType: errorType(err) });
+        throw new GatewayError("redaction_failed", callId);
+      }
       let result;
       try {
         result = await deps.provider.complete({
