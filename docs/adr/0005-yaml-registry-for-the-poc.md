@@ -17,3 +17,7 @@ Weeks 2 to 4 need a registry that a human can read in a diff and that tests can 
 - The registry package reads and writes through one module, so it can swap to Postgres without callers changing.
 - No contract change. When Postgres lands, a migration imports the YAML files and the audit log.
 - Customer deployments never use the YAML store.
+
+## Addendum (2026-12-03)
+
+The files are pretty-printed JSON, which is valid YAML, so the registry package needs no YAML dependency. The owner chose to keep JSON for the POC. Switching to YAML syntax later changes only `packages/registry/src/store.ts`.
