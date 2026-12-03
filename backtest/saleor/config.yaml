@@ -1,0 +1,18 @@
+# Backtest on Saleor (public, github.com/saleor/saleor): forward fixes that ship with a test.
+# The buggy state is the fix's parent commit. See docs/saleor-check.md.
+code_host: github
+repo: saleor/saleor
+window_start: 2024-12-01
+window_end: 2026-12-01
+cutoff: 2026-04-01
+# Saleor's CODEOWNERS names one team for everything, so domains come from the app folder:
+# saleor/<app>/... and saleor/graphql/<app>/... (the first match wins).
+domain_by_app:
+  checkout-pricing: [checkout, discount, giftcard, payment, tax]
+  orders: [order, warehouse, shipping, invoice]
+  accounts: [account, auth, permission, app]
+  catalogue: [product, attribute, page, menu, channel, csv, thumbnail, translations, seo]
+  webhooks: [webhook, plugins]
+domain: checkout-pricing
+neighbors: [orders]
+countable_reasons: [user_rule]
