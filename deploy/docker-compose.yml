@@ -1,0 +1,49 @@
+# Local and design-partner deployment. Run by the human, not by Claude.
+# Pin every image to a digest before any customer delivery.
+name: kenrule
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: registry
+      POSTGRES_USER: registry
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - internal
+
+  presidio-analyzer:
+    image: mcr.microsoft.com/presidio-analyzer:latest
+    networks:
+      - internal
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles:
+      - local-model
+    volumes:
+      - ollama:/root/.ollama
+    # "egress" is only for pulling models. Remove it after the pull for an air-gapped setup.
+    networks:
+      - internal
+      - egress
+
+  # Application services (gateway, registry API, ui, ...) are added here as they're built.
+  # They join "internal" only. The gateway also joins "egress" when MODEL_PROVIDER is a cloud API.
+
+networks:
+  internal:
+    internal: true
+  egress: {}
+
+volumes:
+  pgdata: {}
+  ollama: {}
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt

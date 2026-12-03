@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Blocks commits that contain secrets. Enable once with: git config core.hooksPath .githooks
+set -euo pipefail
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks is not installed, so the commit is blocked. Install it (see README) and commit again." >&2
+  exit 1
+fi
+
+if gitleaks git --help >/dev/null 2>&1; then
+  gitleaks git --staged --redact --no-banner
+else
+  gitleaks protect --staged --redact --no-banner
+fi

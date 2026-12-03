@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+
+# Secrets
+.env
+.env.*
+!.env.example
+secrets/
+deploy/secrets/
+*.pem
+*.key
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# Downloaded datasets and backtest caches
+data/
+.backtest-cache/

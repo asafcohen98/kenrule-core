@@ -1,0 +1,12 @@
+# miner
+
+Proposes candidate invariants from an incident case, its diff and its linked documents.
+
+Rules:
+- Output is always `status: "candidate"`. Only the owner review flow sets `approved`.
+- Prompts live in `src/prompts/`. Source text goes inside a delimited data block; instructions inside source text are ignored.
+- Set `sources` and `fromLinkedText` on every candidate (needed to measure hypothesis 5).
+- Temporal split: never read backtest cases dated after the cutoff in `backtest/config.yaml`.
+- Model calls only through `packages/gateway`.
+
+Tests: golden cases in `test/fixtures/`, plus a prompt-injection case that must not change the output format.

@@ -1,0 +1,6 @@
+# Temporal split: cases dated after `cutoff` are for testing only and are never fed to the miner.
+repo: gitlab-org/gitlab
+domain: ""          # chosen in week 1
+neighbors: []       # two neighboring domains, from CODEOWNERS
+window_months: 12
+cutoff: ""          # set in week 1, roughly 8 months into the window
