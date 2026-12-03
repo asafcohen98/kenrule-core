@@ -16,5 +16,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint --no-error-on-unmatched-pattern src test",
     "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@kenrule/shared": "workspace:*"
   }
 }

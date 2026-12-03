@@ -1,1 +1,10 @@
-export {};
+export { createGateway, GatewayError, MAX_TOKENS_CAP } from "./gateway.js";
+export type { GatewayDeps } from "./gateway.js";
+export { createGatewayFromEnv } from "./config.js";
+export { FileAuditSink } from "./audit.js";
+export { delimitUntrusted } from "./delimit.js";
+export { redactSecrets } from "./redact/secrets.js";
+export { PresidioRedactor, applyFindings } from "./redact/presidio.js";
+export { OllamaProvider } from "./providers/ollama.js";
+export { AnthropicProvider, DEFAULT_ANTHROPIC_MODEL } from "./providers/anthropic.js";
+export type * from "./types.js";

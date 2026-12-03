@@ -12,3 +12,5 @@ Rules:
 - Fail closed: if redaction fails, don't call the model.
 
 Changes here → `security-reviewer` before finishing.
+
+Status (week 1): `ollama` provider over HTTP; `anthropic` provider is a placeholder until the SDK dependency is approved. Tests inject fake providers, PII redactors and fetch; nothing calls a model.

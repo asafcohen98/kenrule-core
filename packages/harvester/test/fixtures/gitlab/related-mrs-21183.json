@@ -1,0 +1,13 @@
+[
+  {
+    "iid": 221668,
+    "project_id": 278964,
+    "title": "Revert \"Merge branch 'fc-use-work-items-config-for-issue-view' into 'master'\"",
+    "web_url": "https://gitlab.com/gitlab-org/gitlab/-/merge_requests/221668",
+    "references": {
+      "short": "!221668",
+      "relative": "gitlab-org/gitlab!221668",
+      "full": "gitlab-org/gitlab!221668"
+    }
+  }
+]

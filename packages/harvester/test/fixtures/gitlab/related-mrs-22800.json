@@ -1,0 +1,13 @@
+[
+  {
+    "iid": 252115,
+    "project_id": 278964,
+    "title": "Fix the missing type field on the new agentPlan query",
+    "web_url": "https://gitlab.com/gitlab-org/gitlab/-/merge_requests/252115",
+    "references": {
+      "short": "!252115",
+      "relative": "gitlab-org/gitlab!252115",
+      "full": "gitlab-org/gitlab!252115"
+    }
+  }
+]

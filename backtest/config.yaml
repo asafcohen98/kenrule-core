@@ -1,6 +1,12 @@
 # Temporal split: cases dated after `cutoff` are for testing only and are never fed to the miner.
 repo: gitlab-org/gitlab
-domain: ""          # chosen in week 1
+domain: ""          # chosen in week 1, from backtest/summary.md
 neighbors: []       # two neighboring domains, from CODEOWNERS
 window_months: 12
-cutoff: ""          # set in week 1, roughly 8 months into the window
+window_end: 2026-12-01   # exclusive; window is [window_end - window_months, window_end)
+cutoff: 2026-08-01       # ~8 months into the window
+incident_project: gitlab-com/gl-infra/production
+incident_labels:         # each is ANDed with "incident"
+  - RootCause::Software-Change
+  - RootCause::Feature-Flag
+max_production_files: 40 # larger changes are skipped as not targeted

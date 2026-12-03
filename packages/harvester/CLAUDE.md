@@ -12,3 +12,5 @@ Rules:
 
 Tests: recorded public fixtures under `test/fixtures/<source>/`, no live network calls.
 New source → `/add-connector`. Changes here → `security-reviewer` before finishing.
+
+GitLab (`src/gitlab/`): `GitLabClient` (GET only, gitlab.com only, backoff) and `GitLabIncidentConnector`. Unauthenticated, gitlab.com serves issue descriptions and `related_merge_requests`, but not comments (notes API returns 401); comments are added only when `GITLAB_TOKEN` (read_api) is set.
