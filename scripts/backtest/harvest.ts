@@ -1,4 +1,4 @@
-// Harvests 12 months of incidents, reverts and regression fixes from public GitLab data
+// Harvests `window_months` (backtest/config.yaml) of incidents, reverts and regression fixes from public GitLab data
 // and writes one backtest case per event to backtest/cases/<id>.yaml.
 //
 //   pnpm build && node scripts/backtest/harvest.ts [--limit N] [--dry-run]
