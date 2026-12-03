@@ -1,6 +1,7 @@
 // GitHub adapter for the backtest harvest, backed by a local clone of a public repository (no API
 // calls, so no token). Squash merges put the PR number at the end of the subject: "Fix x (#123)".
-// What needs the API (PR descriptions, labels, issue text) is empty here, and says so.
+// A change's description is its squash commit body, not the PR description. What needs the API
+// (PR descriptions, labels, issue text) is empty here, and says so.
 import type { ChangeRequest, CodeHost } from "../code-host.ts";
 import type { GitCommit, LocalGitRepo } from "./local-git.ts";
 

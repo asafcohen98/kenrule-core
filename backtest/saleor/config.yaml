@@ -6,7 +6,8 @@ window_start: 2024-12-01
 window_end: 2026-12-01
 cutoff: 2026-04-01
 # Saleor's CODEOWNERS names one team for everything, so domains come from the app folder:
-# saleor/<app>/... and saleor/graphql/<app>/... (the first match wins).
+# saleor/<app>/... and saleor/graphql/<app>/... of the production files (tests and other files
+# don't count). The first match wins.
 domain_by_app:
   checkout-pricing: [checkout, discount, giftcard, payment, tax]
   orders: [order, warehouse, shipping, invoice]
