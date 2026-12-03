@@ -1,5 +1,14 @@
 import { randomBytes } from "node:crypto";
-import { appendFile, mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
+import {
+  appendFile,
+  link,
+  mkdir,
+  readdir,
+  readFile,
+  rename,
+  unlink,
+  writeFile,
+} from "node:fs/promises";
 import { join } from "node:path";
 import type { CheckKind, Invariant, Link } from "@kenrule/shared";
 
@@ -32,6 +41,8 @@ export interface ReviewRecord {
   decision: "approve" | "reject";
   reason: string | null;
   edited: boolean;
+  /** The miner's wording, kept when the owner edited it, so the change can be reconstructed. */
+  originalStatement?: string;
   seconds: number;
 }
 
@@ -56,6 +67,8 @@ const MAX_REASON = 1_000;
 export class FileRegistry {
   readonly #dir: string;
   readonly #now: () => Date;
+  /** Writes run one at a time, so a check and the write it guards can't interleave. */
+  #queue: Promise<unknown> = Promise.resolve();
 
   constructor(opts: { dir: string; now?: () => Date }) {
     this.#dir = opts.dir;
@@ -72,15 +85,22 @@ export class FileRegistry {
     }
     const out: Invariant[] = [];
     for (const f of files.sort()) {
-      if (!f.endsWith(".yaml")) continue;
-      const inv = await this.get(f.slice(0, -".yaml".length));
-      if (inv) out.push(inv);
+      const id = f.endsWith(".yaml") ? f.slice(0, -".yaml".length) : "";
+      if (!ID_RE.test(id)) continue; // stray or hand-made files are not invariants
+      try {
+        const inv = await this.get(id);
+        if (inv) out.push(inv);
+      } catch (e) {
+        if (!(e instanceof RegistryError)) throw e;
+      }
     }
     return out;
   }
 
   async get(id: string): Promise<Invariant | null> {
-    return this.#read<Invariant>(this.#path("invariants", id));
+    const inv = await this.#read<Invariant>(this.#path("invariants", id));
+    if (inv && inv.id !== id) throw new RegistryError(`file ${id} holds another id`);
+    return inv;
   }
 
   async context(id: string): Promise<CandidateContext | null> {
@@ -88,20 +108,24 @@ export class FileRegistry {
   }
 
   /** Adds a new candidate. Never overwrites: an id that exists is refused. */
-  async addCandidate(inv: Invariant, context: CandidateContext, actor: string): Promise<void> {
-    checkActor(actor);
-    if (inv.status !== "candidate" || inv.approvedBy !== undefined || inv.approvedAt !== undefined)
-      throw new RegistryError("only candidates can be added; approval happens in review");
-    if (typeof inv.statement !== "string" || inv.statement.length > MAX_STATEMENT)
-      throw new RegistryError("statement missing or too long");
-    if (await this.get(inv.id)) throw new RegistryError(`invariant ${inv.id} already exists`);
-    await this.#write(this.#path("context", inv.id), context);
-    await this.#write(this.#path("invariants", inv.id), inv);
-    await this.#audit(actor, "add_candidate", inv.id);
+  addCandidate(inv: Invariant, context: CandidateContext, actor: string): Promise<void> {
+    return this.#serial(async () => {
+      checkActor(actor);
+      const clean = cleanCandidate(inv);
+      const ctx = cleanContext(context);
+      if (await this.get(clean.id)) throw new RegistryError(`invariant ${clean.id} already exists`);
+      await this.#audit(actor, "add_candidate", clean.id);
+      await this.#write(this.#path("context", clean.id), ctx);
+      await this.#create(this.#path("invariants", clean.id), clean);
+    });
   }
 
   /** The owner review: candidate → approved or rejected, with the reviewer and time. */
-  async review(input: ReviewInput): Promise<Invariant> {
+  review(input: ReviewInput): Promise<Invariant> {
+    return this.#serial(() => this.#review(input));
+  }
+
+  async #review(input: ReviewInput): Promise<Invariant> {
     checkActor(input.reviewer);
     const inv = await this.get(input.id);
     if (!inv) throw new RegistryError(`no invariant ${input.id}`);
@@ -134,7 +158,6 @@ export class FileRegistry {
             approvedAt: at,
           }
         : { ...inv, status: "rejected" };
-    await this.#write(this.#path("invariants", inv.id), next);
     const record: ReviewRecord = {
       at,
       id: inv.id,
@@ -142,10 +165,13 @@ export class FileRegistry {
       decision: input.decision,
       reason: reason === "" ? null : reason,
       edited,
+      ...(edited ? { originalStatement: inv.statement } : {}),
       seconds: Math.round(seconds),
     };
-    await this.#append("reviews.jsonl", record);
+    // Records first: a status never changes without a record of who changed it.
     await this.#audit(input.reviewer, input.decision === "approve" ? "approve" : "reject", inv.id);
+    await this.#append("reviews.jsonl", record);
+    await this.#write(this.#path("invariants", inv.id), next);
     return next;
   }
 
@@ -161,6 +187,12 @@ export class FileRegistry {
       .split("\n")
       .filter((l) => l.trim() !== "")
       .map((l) => JSON.parse(l) as ReviewRecord);
+  }
+
+  #serial<T>(fn: () => Promise<T>): Promise<T> {
+    const run = this.#queue.then(fn, fn);
+    this.#queue = run.catch(() => undefined);
+    return run;
   }
 
   /** Audit entry for writes made outside this class's own methods (e.g. link labels). */
@@ -191,6 +223,22 @@ export class FileRegistry {
     await rename(tmp, path);
   }
 
+  /** Creates a file that must not exist yet: link() fails if it does, unlike rename(). */
+  async #create(path: string, value: unknown): Promise<void> {
+    await mkdir(join(path, ".."), { recursive: true });
+    const tmp = `${path}.${randomBytes(6).toString("hex")}.tmp`;
+    await writeFile(tmp, `${JSON.stringify(value, null, 2)}\n`, { flag: "wx" });
+    try {
+      await link(tmp, path);
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code === "EEXIST")
+        throw new RegistryError("invariant already exists");
+      throw e;
+    } finally {
+      await unlink(tmp);
+    }
+  }
+
   async #append(file: string, value: unknown): Promise<void> {
     await mkdir(this.#dir, { recursive: true });
     await appendFile(join(this.#dir, file), `${JSON.stringify(value)}\n`);
@@ -212,4 +260,79 @@ function checkActor(actor: string): void {
 
 function isNotFound(e: unknown): boolean {
   return e instanceof Error && (e as NodeJS.ErrnoException).code === "ENOENT";
+}
+
+const CHECK_KINDS = new Set(["unit", "property", "integration", "static_rule"]);
+const LINK_METHODS = new Set(["explicit_ref", "time_window", "text_anchor", "semantic"]);
+
+function text(v: unknown, max: number, what: string): string {
+  if (typeof v !== "string" || v.length > max)
+    throw new RegistryError(`${what} missing or too long`);
+  return v;
+}
+
+function strings(v: unknown, what: string): string[] {
+  if (!Array.isArray(v) || v.length > 200) throw new RegistryError(`${what} must be a list`);
+  return v.map((x) => text(x, 500, what));
+}
+
+/** Only the contract's fields, checked; a candidate can't carry approval fields. */
+function cleanCandidate(inv: Invariant): Invariant {
+  const status: unknown = inv.status;
+  if (status !== "candidate" || "approvedBy" in inv || "approvedAt" in inv)
+    throw new RegistryError("only candidates can be added; approval happens in review");
+  const id = text(inv.id, 160, "id");
+  if (!ID_RE.test(id)) throw new RegistryError("invalid invariant id");
+  const scope: unknown = inv.scope;
+  if (typeof scope !== "object" || scope === null) throw new RegistryError("scope missing");
+  const fromLinkedText: unknown = inv.fromLinkedText;
+  if (typeof fromLinkedText !== "boolean") throw new RegistryError("fromLinkedText missing");
+  return {
+    id,
+    domain: text(inv.domain, 100, "domain"),
+    owner: text(inv.owner, 100, "owner"),
+    statement: text(inv.statement, MAX_STATEMENT, "statement"),
+    scope: { paths: strings((scope as { paths?: unknown }).paths, "scope.paths") },
+    sources: strings(inv.sources, "sources"),
+    fromLinkedText,
+    status: "candidate",
+    createdAt: text(inv.createdAt, 40, "createdAt"),
+  };
+}
+
+function cleanContext(c: CandidateContext): CandidateContext {
+  const evidence: unknown = c.evidence;
+  const links: unknown = c.links;
+  if (!Array.isArray(evidence) || evidence.length > 50)
+    throw new RegistryError("evidence must be a list");
+  if (!Array.isArray(links) || links.length > 500) throw new RegistryError("links must be a list");
+  const checkKind: unknown = c.checkKind;
+  if (typeof checkKind !== "string" || !CHECK_KINDS.has(checkKind))
+    throw new RegistryError("unknown check kind");
+  return {
+    evidence: evidence.map((e: { source?: unknown; quote?: unknown }) => ({
+      source: text(e.source, 300, "evidence source"),
+      quote: text(e.quote, 5_000, "evidence quote"),
+    })),
+    rationale: text(c.rationale, 5_000, "rationale"),
+    checkKind: checkKind as CandidateContext["checkKind"],
+    links: links.map((l: Link) => {
+      const method: unknown = l.method;
+      const conf: unknown = l.confidence;
+      if (typeof method !== "string" || !LINK_METHODS.has(method))
+        throw new RegistryError("bad link");
+      if (typeof conf !== "number" || !(conf >= 0 && conf <= 1))
+        throw new RegistryError("bad link");
+      return {
+        documentId: text(l.documentId, 300, "link document"),
+        target: {
+          repo: text(l.target.repo, 300, "link repo"),
+          path: text(l.target.path, 500, "link path"),
+        },
+        method: method as Link["method"],
+        confidence: conf,
+        evidence: text(l.evidence, 300, "link evidence"),
+      };
+    }),
+  };
 }

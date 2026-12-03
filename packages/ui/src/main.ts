@@ -34,4 +34,4 @@ const s = await startReviewServer({
   reviewer,
   port: Number(values.port),
 });
-process.stdout.write(`Review page: ${s.url}/  (Ctrl-C to stop)\n`);
+process.stdout.write(`Review page (this URL is the key; don't share it): ${s.url}/?t=${s.token}\n`);

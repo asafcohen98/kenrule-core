@@ -16,7 +16,11 @@ export interface ReviewServerOptions {
 export interface ReviewServer {
   server: Server;
   url: string;
-  /** Per-run token every API call must send. It is in the page; other sites can't read it. */
+  /**
+   * Per-run secret. The page is served only at `${url}/?t=<token>` (printed at start, like
+   * Jupyter), and every API call must send it, so neither another site nor another local
+   * process that only knows the port can act as the reviewer.
+   */
   token: string;
   close(): Promise<void>;
 }
@@ -35,9 +39,14 @@ export async function startReviewServer(opts: ReviewServerOptions): Promise<Revi
   const token = randomBytes(24).toString("hex");
   let origin = "";
   const allowedHosts = new Set<string>();
+  const allowedOrigins = new Set<string>();
 
   const server = createServer((req, res) => {
     handle(req, res).catch((e: unknown) => {
+      if (!(e instanceof RegistryError))
+        process.stderr.write(
+          `review server error: ${e instanceof Error ? e.name : "unknown"} ${(e as NodeJS.ErrnoException).code ?? ""}\n`,
+        );
       send(res, e instanceof RegistryError ? 400 : 500, {
         error: e instanceof RegistryError ? e.message : "internal error",
       });
@@ -46,11 +55,13 @@ export async function startReviewServer(opts: ReviewServerOptions): Promise<Revi
 
   async function handle(req: IncomingMessage, res: ServerResponse): Promise<true> {
     if (!allowedHosts.has(req.headers.host ?? "")) return send(res, 421, { error: "bad host" });
-    if (req.headers.origin !== undefined && req.headers.origin !== origin)
+    if (req.headers.origin !== undefined && !allowedOrigins.has(req.headers.origin))
       return send(res, 403, { error: "bad origin" });
     const url = new URL(req.url ?? "/", origin);
 
     if (req.method === "GET" && url.pathname === "/") {
+      if (!tokenOk(url.searchParams.get("t") ?? undefined, token))
+        return send(res, 403, { error: "open the URL printed when the server started" });
       const nonce = randomBytes(16).toString("base64");
       res.writeHead(200, {
         ...securityHeaders(),
@@ -107,6 +118,7 @@ export async function startReviewServer(opts: ReviewServerOptions): Promise<Revi
   origin = `http://${HOST}:${String(addr.port)}`;
   allowedHosts.add(`${HOST}:${String(addr.port)}`);
   allowedHosts.add(`localhost:${String(addr.port)}`);
+  for (const h of allowedHosts) allowedOrigins.add(`http://${h}`);
   return {
     server,
     url: origin,
@@ -121,7 +133,7 @@ export async function startReviewServer(opts: ReviewServerOptions): Promise<Revi
   };
 }
 
-function tokenOk(got: string | string[] | undefined, want: string): boolean {
+function tokenOk(got: string | string[] | null | undefined, want: string): boolean {
   if (typeof got !== "string") return false;
   const a = Buffer.from(got);
   const b = Buffer.from(want);

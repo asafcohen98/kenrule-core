@@ -15,6 +15,8 @@ export interface LinkLabel {
 export class LinkLabelFile {
   readonly #path: string;
   readonly #registry: FileRegistry;
+  /** Read-change-write runs one at a time, so no confirmation is lost. */
+  #queue: Promise<unknown> = Promise.resolve();
 
   constructor(opts: { path: string; registry: FileRegistry }) {
     this.#path = opts.path;
@@ -27,10 +29,18 @@ export class LinkLabelFile {
     return data as LinkLabel[];
   }
 
-  async confirm(index: number, label: "correct" | "wrong", reviewer: string): Promise<LinkLabel> {
+  confirm(index: number, label: "correct" | "wrong", reviewer: string): Promise<LinkLabel> {
+    const run = this.#queue.then(
+      () => this.#confirm(index, label, reviewer),
+      () => this.#confirm(index, label, reviewer),
+    );
+    this.#queue = run.catch(() => undefined);
+    return run;
+  }
+
+  async #confirm(index: number, label: "correct" | "wrong", reviewer: string): Promise<LinkLabel> {
     const l: string = label; // from the browser: check at runtime
-    if (l !== "correct" && l !== "wrong")
-      throw new RegistryError("label must be correct or wrong");
+    if (l !== "correct" && l !== "wrong") throw new RegistryError("label must be correct or wrong");
     const all = await this.list();
     const entry = Number.isInteger(index) ? all[index] : undefined;
     if (!entry) throw new RegistryError("no such link");

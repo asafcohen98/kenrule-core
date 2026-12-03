@@ -63,6 +63,15 @@ export function reviewPage(p: {
 "use strict";
 const BOOT = ${boot};
 const main = document.getElementById("main");
+// Drop the secret from the address bar; the page keeps it in memory.
+history.replaceState(null, "", "/");
+
+/** Runs fn with the card's buttons disabled, so a double click sends one request. */
+async function busy(card, fn) {
+  const buttons = card.querySelectorAll("button");
+  buttons.forEach((b) => { b.disabled = true; });
+  try { await fn(); } finally { buttons.forEach((b) => { b.disabled = false; }); }
+}
 
 function el(tag, props, ...kids) {
   const e = document.createElement(tag);
@@ -156,7 +165,9 @@ function candidateCard(c) {
       if (!reason.value) { msg.textContent = "Pick a reject reason first."; return; }
       body.reason = reason.value + (note.value.trim() ? ": " + note.value.trim() : "");
     }
-    try { await api("/api/review", body); await showCandidates(); } catch (e) { showError(msg, e); }
+    await busy(card, async () => {
+      try { await api("/api/review", body); await showCandidates(); } catch (e) { showError(msg, e); }
+    });
   };
   card.append(el("div", { class: "row" },
     el("button", { type: "button", text: "Approve", onclick: () => decide("approve") }),
@@ -178,7 +189,9 @@ async function showLinks() {
     const card = el("div", { class: "card" });
     const msg = el("span", { class: "muted" });
     const set = async (label) => {
-      try { await api("/api/links/confirm", { index: i, label }); await showLinks(); } catch (e) { showError(msg, e); }
+      await busy(card, async () => {
+        try { await api("/api/links/confirm", { index: i, label }); await showLinks(); } catch (e) { showError(msg, e); }
+      });
     };
     card.append(
       el("div", { class: "row" }, el("strong", { text: "#" + i }), el("span", { text: l.link.method + " · " + l.link.confidence }),

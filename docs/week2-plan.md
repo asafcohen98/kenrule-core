@@ -56,7 +56,7 @@ op run --env-file=.env.example -- env PRESIDIO_URL=http://127.0.0.1:5002 pnpm pr
 
 # 3. Put the candidates in the registry, then review them and the 50 link labels
 pnpm import-candidates probe/candidates.yaml
-pnpm review --reviewer <your-id>      # open http://127.0.0.1:4317/
+pnpm review --reviewer <your-id>      # open the URL it prints (it carries a one-time key)
 ```
 
 The review page has two tabs: **Candidates** (approve, edit and approve, or reject with a reason from `docs/approval-criteria.md`) and **Link labels** (confirm or flip each proposed label). Decisions go to `registry/` and `packages/linker/test/fixtures/labeled-links.json`; commit them when done.
