@@ -28,8 +28,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!205580
   - gitlab:gitlab-org/gitlab!208425
 revert_reason:
-  class: other
+  class: user_rule
   source: rule
-  basis: no rule matched
-revert_reason_rule: other
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Parallelize 09_issues seeder"

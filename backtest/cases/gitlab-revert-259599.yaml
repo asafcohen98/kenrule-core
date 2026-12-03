@@ -26,8 +26,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!258138
   - gitlab:gitlab-org/gitlab!259599
 revert_reason:
-  class: other
+  class: build_ci
   source: rule
-  basis: no rule matched
-revert_reason_rule: other
+  basis: broken master, FOSS, flaky or QA
+revert_reason_rule: build_ci
 notes: "Reverted: Backfill policy_violations on sbom_occurrence_refs"

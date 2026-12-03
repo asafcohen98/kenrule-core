@@ -23,8 +23,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!238998
   - gitlab:gitlab-org/gitlab!250758
 revert_reason:
-  class: other
+  class: user_rule
   source: rule
-  basis: no rule matched
-revert_reason_rule: other
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Use VERSION for OpenAPI 3.0 specification"

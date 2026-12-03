@@ -37,8 +37,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!233606
   - gitlab:gitlab-org/gitlab!235251
 revert_reason:
-  class: incident
+  class: build_ci
   source: rule
-  basis: links a production incident
-revert_reason_rule: incident
+  basis: broken master, FOSS, flaky or QA
+revert_reason_rule: build_ci
 notes: "Reverted: Add member_role_id to protected branch access level tables"

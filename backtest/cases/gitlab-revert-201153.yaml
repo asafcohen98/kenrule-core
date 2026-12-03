@@ -42,8 +42,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!200159
   - gitlab:gitlab-org/gitlab!201153
 revert_reason:
-  class: other
+  class: user_rule
   source: rule
-  basis: no rule matched
-revert_reason_rule: other
+  basis: describes broken behavior
+revert_reason_rule: user_rule
 notes: "Reverted: Add the ability to resolve wiki comments (2/2)"

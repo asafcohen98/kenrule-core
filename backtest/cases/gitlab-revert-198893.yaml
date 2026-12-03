@@ -22,8 +22,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!198110
   - gitlab:gitlab-org/gitlab!198893
 revert_reason:
-  class: other
+  class: not_a_bug
   source: rule
-  basis: no rule matched
-revert_reason_rule: other
+  basis: product decision or cleanup
+revert_reason_rule: not_a_bug
 notes: "Reverted: Rescue timeouts from the assigned open merge requests count query"

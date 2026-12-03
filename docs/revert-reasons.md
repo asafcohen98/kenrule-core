@@ -55,7 +55,7 @@ The trio is now:
 | not_a_bug             | 6      | 4     |
 | unstated or other     | 11     | 7     |
 
-**Countable cases in the trio: 13 to learn from and 5 in the exam.** The rules now agree with the manual labels on only 39 of 63 cases, because they can't see incident issues and so call every incident `incident`. The harvest now reads the incident issue itself (`classifyIncident` in `scripts/backtest/reasons.ts`), which brings the rules back to 50 of 63 (79%) agreement. Across all of GitLab, 40 cases stay `incident` because their issue isn't public or doesn't say what broke.
+**Countable cases in the trio: 13 to learn from and 5 in the exam.** The rules now agree with the manual labels on only 39 of 63 cases, because they can't see incident issues and so call every incident `incident`. The harvest now reads the incident issue itself (`classifyIncident` in `scripts/backtest/reasons.ts`), which brings the rules back to 51 of 63 (81%) agreement (after the rule fixes from the scripts tests). Across all of GitLab, 40 cases stay `incident` because their issue isn't public or doesn't say what broke.
 
 ## Now in every case
 

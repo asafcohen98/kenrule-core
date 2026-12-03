@@ -41,7 +41,7 @@ const RULES: ReadonlyArray<readonly [ReasonClass, string, RegExp]> = [
   [
     "build_ci",
     "broken master, FOSS, flaky or QA",
-    /broken[ -]?master|master[ -]broken|\bfoss\b|flak(?:y|iness)|failing (?:specs?|tests?|jobs?)|(?:spec|test|pipeline|job) failures?|\bqa\b|gstg|smoke test|unblock (?:security\/)?master/i,
+    /broken[ -]?master|master[ -]broken|\bfoss\b|flak(?:y|iness)|failing (?:specs?|tests?|jobs?)|(?:spec|test|pipeline|job) failures?|\bqa\b|gstg|smoke test|unblock (?:security\/)?master|migrations? fail|failed to apply|deploy(?:ment)? pipeline/i,
   ],
   ["incident", "links a production incident", /gl-infra\/production|\bincident\b|outage/i],
   [
@@ -62,12 +62,12 @@ const RULES: ReadonlyArray<readonly [ReasonClass, string, RegExp]> = [
   [
     "not_a_bug",
     "product decision or cleanup",
-    /no longer need|holistic|product team|opted to|backport|depends on was reverted|it depends on|address a bug .* before|as an experiment/i,
+    /no longer need|holistic|product team|opted to|backport|depends on was reverted|it depends on|address a bug .* before|as an experiment|product decided|keep the previous behaviou?r|dependent revert|being reverted/i,
   ],
   [
     "user_rule",
     "describes broken behavior",
-    /\bbug\b|errors?\b|regression|breaking change|security|permission|customers?|unable to|not able to|cannot|can't|\bbroke|wrong|incorrect|large number of/i,
+    /\bbug\b|errors?\b|regression|breaking change|security|permission|customers?|unable to|not able to|cannot|can't|\bbroke\b|(?<!nothing )\b(?:is|was|were|are) broken\b|incompatible|\bbreaks\b|\bfail(?:s|ed|ing)?\b|\breturns? (?:an? )?[45]\d\d\b|wrong|incorrect|large number of/i,
   ],
 ];
 
@@ -114,7 +114,7 @@ export function classifyReason(p: {
 export function classifyIncident(title: string, description: string): RevertReason {
   const text = `${title}\n${description.replace(/<!--[\s\S]*?-->/g, "")}`;
   if (
-    /\b(?:users?|customers?)\b[^.\n]{0,80}\b(?:could not|cannot|can't|unable|not able|errors?|fail(?:ed|ing|s)?|rejected)\b|rejected with|\b500 errors?\b|internal server error|\berrors? when\b/i.test(
+    /\b(?:users?|customers?)\b[^.\n]{0,80}\b(?:could not|cannot|can't|unable|not able|errors?|fail(?:ed|ing|s)?|rejected|don't see|do not see|doesn't show|not show(?:ing|n)?)\b|until (?:they |the page )?(?:reload|refresh)|rejected with|\b500 errors?\b|internal server error|\berrors? when\b/i.test(
       text,
     )
   )

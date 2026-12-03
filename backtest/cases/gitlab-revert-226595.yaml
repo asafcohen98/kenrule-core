@@ -75,5 +75,5 @@ revert_reason:
   class: not_a_bug
   source: manual
   basis: feature scope change
-revert_reason_rule: other
+revert_reason_rule: not_a_bug
 notes: "Reverted: Revert SPP feature card note about public projects"
