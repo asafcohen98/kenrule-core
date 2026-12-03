@@ -25,8 +25,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!177883
   - gitlab:gitlab-org/gitlab!180090
 revert_reason:
-  class: incident
-  source: rule
-  basis: links a production incident
+  class: build_ci
+  source: manual
+  basis: "incident 19229: smoke tests failing on staging canary"
 revert_reason_rule: incident
 notes: "Reverted: AI-Resolution on MR widget: Improve scroll UX"

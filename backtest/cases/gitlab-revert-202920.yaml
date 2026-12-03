@@ -27,8 +27,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!202920
   - gitlab:gitlab-com/gl-infra/production#20434
 revert_reason:
-  class: incident
+  class: user_rule
   source: manual
-  basis: production incident
+  basis: "incident 20434: pushes of file renames failed with 500s"
 revert_reason_rule: incident
 notes: "Reverted: Remove FF secret_detection_transition_to_raw_info_gitaly_endpoint"

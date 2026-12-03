@@ -38,8 +38,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!218787
   - gitlab:gitlab-com/gl-infra/production#21088
 revert_reason:
-  class: incident
+  class: user_rule
   source: manual
-  basis: production incident
+  basis: "incident 21088: reviewer dropdown returned too few users"
 revert_reason_rule: incident
 notes: "Reverted: Hide composite identity service accounts without associated triggers from MR reviewers dropdown"

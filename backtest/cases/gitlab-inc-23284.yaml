@@ -57,8 +57,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!263075
   - gitlab:gitlab-org/gitlab!263382
 revert_reason:
-  class: incident
+  class: build_ci
   source: manual
-  basis: came from a production incident; the revert gives no reason
+  basis: "incident 23284: database migration failed on production canary"
 revert_reason_rule: incident
 notes: "Reverted: Reinstate Duo code review findings"

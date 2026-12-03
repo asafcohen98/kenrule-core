@@ -29,8 +29,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!197878
   - gitlab:gitlab-org/gitlab!200456
 revert_reason:
-  class: incident
+  class: unstated
   source: manual
-  basis: caused regressions (internal link only)
+  basis: reason only in an internal Slack link
 revert_reason_rule: user_rule
 notes: "Reverted: Auto-collapse fully resolved MR discussion threads"

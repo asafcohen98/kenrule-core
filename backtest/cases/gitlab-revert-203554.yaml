@@ -38,8 +38,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!203554
   - gitlab:gitlab-com/gl-infra/production#20468
 revert_reason:
-  class: incident
+  class: build_ci
   source: manual
-  basis: production incident
+  basis: "incident 20468: migrations failed on production canary"
 revert_reason_rule: incident
 notes: "Reverted: Add MergeRequests::MergeData and create table"

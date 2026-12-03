@@ -44,8 +44,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!229536
   - gitlab:gitlab-com/gl-infra/production#21666
 revert_reason:
-  class: incident
+  class: user_rule
   source: manual
-  basis: production incident
+  basis: "incident 21666: MR comments not shown until page refresh"
 revert_reason_rule: incident
 notes: "Reverted: Add missing belongs_to associations for Merge Requests models"

@@ -44,8 +44,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!229536
   - gitlab:gitlab-org/gitlab!229650
 revert_reason:
-  class: incident
+  class: unstated
   source: manual
-  basis: incident channel (internal link only)
+  basis: reason only in an internal incident channel
 revert_reason_rule: incident
 notes: "Reverted: Revert \"Merge branch 'tim.mccarthy/add-missing-associations-merge-requests' into 'master'\""

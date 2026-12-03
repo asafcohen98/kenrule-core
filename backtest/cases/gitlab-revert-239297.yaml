@@ -27,6 +27,6 @@ linked_documents:
 revert_reason:
   class: incident
   source: manual
-  basis: production incident
+  basis: incident 22251 is not public; nature unknown
 revert_reason_rule: incident
 notes: "Reverted: Add new policy check for AI Audit Events dashboard"

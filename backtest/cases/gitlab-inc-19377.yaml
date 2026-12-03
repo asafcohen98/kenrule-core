@@ -49,8 +49,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!178865
   - gitlab:gitlab-org/gitlab!182861
 revert_reason:
-  class: incident
+  class: user_rule
   source: manual
-  basis: production incident
+  basis: "incident 19377: manual jobs errored when triggered"
 revert_reason_rule: incident
 notes: "Reverted: Extend job archival mechanism to the whole pipeline"

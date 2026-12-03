@@ -84,8 +84,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!239194
   - gitlab:gitlab-com/gl-infra/production#22243
 revert_reason:
-  class: incident
+  class: build_ci
   source: manual
-  basis: production incident
+  basis: "incident 22243: QA smoke jobs failing on canary"
 revert_reason_rule: incident
 notes: "Reverted: Create pipeline creation requests at the start of PostReceive (FF)"

@@ -32,8 +32,8 @@ linked_documents:
   - gitlab:gitlab-org/gitlab!175475
   - gitlab:gitlab-org/gitlab!177216
 revert_reason:
-  class: incident
+  class: user_rule
   source: manual
-  basis: production incident
+  basis: "incident 19090: pushes with special characters rejected with a 500"
 revert_reason_rule: incident
 notes: "Reverted: Integrate and use the secret detection service gem for secret detection"
