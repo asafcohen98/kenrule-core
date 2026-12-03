@@ -1,4 +1,4 @@
-// Harvests `window_months` (backtest/config.yaml) of incidents, reverts and regression fixes from public GitLab data
+// Harvests `window_months` (backtest/config.yaml) of incidents, reverts and regression fixes from a code host's public data (adapter per host in hosts/)
 // and writes one backtest case per event to backtest/cases/<id>.yaml.
 //
 //   pnpm build && node scripts/backtest/harvest.ts [--limit N] [--dry-run]
@@ -13,16 +13,13 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import YAML from "yaml";
 import {
-  extractRefs,
   GitLabClient,
   GitLabIncidentConnector,
-  projectPath,
   stderrLogger,
-  type GitLabCommit,
-  type GitLabDiff,
-  type GitLabMergeRequest,
 } from "../../packages/harvester/dist/index.js";
 import { parseCodeowners, type Codeowners } from "../../packages/router/dist/index.js";
+import type { ChangeRequest, CodeHost } from "./code-host.ts";
+import { GitLabCodeHost } from "./hosts/gitlab.ts";
 import { cachingFetch } from "./cache-fetch.ts";
 import {
   classifyFile,
@@ -33,10 +30,8 @@ import {
 } from "./domains.ts";
 
 const ROOT = resolve(fileURLToPath(import.meta.url), "../../..");
-const REPO = "gitlab-org/gitlab";
-const REPO_API = projectPath(REPO);
-
 interface Config {
+  code_host: string;
   repo: string;
   window_months: number;
   window_end: string;
@@ -50,7 +45,7 @@ type FixKind = "revert" | "forward_fix";
 
 interface Candidate {
   origin: "revert" | "regression" | "incident";
-  fixMr: GitLabMergeRequest;
+  fixMr: ChangeRequest;
   /** Incident document ids that point at this event. */
   incidents: Array<{ id: string; url: string; createdAt: string }>;
 }
@@ -89,16 +84,28 @@ const log = stderrLogger;
 // Authenticated runs can see non-public data: they use a separate cache so a later
 // unauthenticated run never serves those responses, and non-public documents are skipped.
 const AUTHENTICATED = Boolean(process.env["GITLAB_TOKEN"]);
-const client = new GitLabClient({
+const gitlabClient = new GitLabClient({
   fetch: cachingFetch(join(ROOT, AUTHENTICATED ? ".backtest-cache/http-auth" : ".backtest-cache/http")),
   logger: log,
 });
+let host: CodeHost;
+
+function makeHost(config: Config): CodeHost {
+  switch (config.code_host) {
+    case "gitlab":
+      return new GitLabCodeHost({ repo: config.repo, client: gitlabClient });
+    default:
+      throw new Error(`Unknown code_host "${config.code_host}" (expected gitlab)`);
+  }
+}
 
 async function main(): Promise<void> {
   const config = YAML.parse(await readFile(join(ROOT, "backtest/config.yaml"), "utf8")) as Config;
   const domainMap = YAML.parse(
     await readFile(join(ROOT, "backtest/domain-map.yaml"), "utf8"),
   ) as DomainMap;
+  host = makeHost(config);
+  if (!/^[a-z]+$/.test(host.idPrefix)) throw new Error("Code host idPrefix must be lowercase letters");
   const end = new Date(`${config.window_end}T00:00:00Z`);
   const start = new Date(end);
   start.setUTCMonth(start.getUTCMonth() - config.window_months);
@@ -113,18 +120,18 @@ async function main(): Promise<void> {
   const candidates = new Map<number, Candidate>(); // keyed by fix MR iid
 
   // 1. Revert MRs merged in the window.
-  for (const mr of await listMergedMrs(start, end, { search: "Revert", in: "title" })) {
+  for (const mr of await host.listMergedChanges(start, end, { titleContains: "Revert" })) {
     if (/^revert\b/i.test(mr.title.trim()))
       addCandidate(candidates, { origin: "revert", fixMr: mr, incidents: [] });
   }
   // 2. MRs labeled as regression fixes.
-  for (const mr of await listMergedMrs(start, end, { labels: "regression" })) {
-    if (!candidates.has(mr.iid))
+  for (const mr of await host.listMergedChanges(start, end, { label: "regression" })) {
+    if (!candidates.has(mr.number))
       addCandidate(candidates, { origin: "regression", fixMr: mr, incidents: [] });
   }
   log("backtest.candidates", { reverts_and_regressions: candidates.size });
 
-  // 3. Incidents caused by a software change or a feature flag, linked to gitlab-org/gitlab MRs.
+  // 3. Incidents caused by a software change or a feature flag, linked to changes in the repo.
   const incidentFixes = await collectIncidents(config, start, end, candidates, skips);
   log("backtest.candidates", {
     total: candidates.size,
@@ -142,7 +149,7 @@ async function main(): Promise<void> {
       else cases.push(r);
     } catch (err) {
       skips.push({
-        source: c.fixMr.web_url,
+        source: c.fixMr.url,
         reason: `error: ${err instanceof Error ? err.name : "unknown"}`,
       });
     }
@@ -174,56 +181,15 @@ async function main(): Promise<void> {
 // Candidate collection
 
 function addCandidate(map: Map<number, Candidate>, c: Candidate): void {
-  const existing = map.get(c.fixMr.iid);
+  const existing = map.get(c.fixMr.number);
   if (existing) existing.incidents.push(...c.incidents);
-  else map.set(c.fixMr.iid, c);
-}
-
-async function listMergedMrs(
-  start: Date,
-  end: Date,
-  extra: Record<string, string>,
-): Promise<GitLabMergeRequest[]> {
-  // Created up to a month before the window can still merge inside it.
-  const createdAfter = new Date(start);
-  createdAfter.setUTCMonth(createdAfter.getUTCMonth() - 1);
-  const out: GitLabMergeRequest[] = [];
-  let page: number | undefined = 1;
-  while (page) {
-    const res: { items: GitLabMergeRequest[]; nextPage?: number } =
-      await client.getPage<GitLabMergeRequest>(`${REPO_API}/merge_requests`, {
-        state: "merged",
-        created_after: createdAfter.toISOString(),
-        created_before: end.toISOString(),
-        order_by: "created_at",
-        sort: "asc",
-        per_page: 100,
-        page,
-        ...extra,
-      });
-    out.push(...res.items.filter((m) => isWellFormedMr(m) && m.merged_at && inWindow(m.merged_at, start, end)));
-    page = res.nextPage;
-  }
-  return out;
+  else map.set(c.fixMr.number, c);
 }
 
 interface IncidentForwardFix {
   incident: { id: string; url: string; createdAt: string; title: string };
   buggyIid: number;
-  fixMr: GitLabMergeRequest;
-}
-
-const CAUSE_RE =
-  /(?:introduced|caused|regress(?:ed|ion)|broke|broken|root cause)[^.\n]{0,120}?(?:https:\/\/gitlab\.com\/gitlab-org\/gitlab\/-\/merge_requests\/(\d+)|gitlab-org\/gitlab!(\d+)|(?<![\w/])!(\d+))/gi;
-
-/** MR iids named as the cause in untrusted text, in order of appearance. */
-function causeMrIids(text: string): number[] {
-  const out: number[] = [];
-  for (const m of text.matchAll(CAUSE_RE)) {
-    const n = Number(m[1] ?? m[2] ?? m[3]);
-    if (Number.isInteger(n) && !out.includes(n)) out.push(n);
-  }
-  return out;
+  fixMr: ChangeRequest;
 }
 
 async function collectIncidents(
@@ -238,7 +204,7 @@ async function collectIncidents(
     const connector = new GitLabIncidentConnector({
       project: config.incident_project,
       labels: `incident,${label}`,
-      client,
+      client: gitlabClient,
       logger: log,
     });
     let cursor: string | undefined;
@@ -255,15 +221,15 @@ async function collectIncidents(
           continue;
         }
         const repoMrs = doc.refs.prs
-          .filter((r) => r.startsWith(`${REPO}!`))
-          .map((r) => Number(r.slice(REPO.length + 1)));
+          .map((r) => host.changeNumberFromRef(r))
+          .filter((n): n is number => n !== null);
         if (repoMrs.length === 0) {
-          skips.push({ source: doc.url, reason: "incident: no linked gitlab-org/gitlab MR" });
+          skips.push({ source: doc.url, reason: `incident: no linked ${host.repo} MR` });
           continue;
         }
         const ref = { id: doc.id, url: doc.url, createdAt: doc.createdAt, title: doc.title ?? "" };
-        const mrs = (await Promise.all(repoMrs.map((iid) => getMr(iid)))).filter(
-          (m): m is GitLabMergeRequest => m !== null && m.merged_at !== null,
+        const mrs = (await Promise.all(repoMrs.map((n) => host.getChange(n)))).filter(
+          (m): m is ChangeRequest => m !== null && m.mergedAt !== null,
         );
         const reverts = mrs.filter((m) => /^revert\b/i.test(m.title.trim()));
         if (reverts.length > 0) {
@@ -273,12 +239,12 @@ async function collectIncidents(
         }
         // No revert: look for "introduced by !N" in the incident text, then the first
         // other linked MR merged after it is the forward fix.
-        const named = causeMrIids(doc.text).filter((n) => repoMrs.includes(n));
-        const buggy = mrs.find((m) => m.iid === named[0]);
+        const named = host.causeChangeNumbers(doc.text).filter((n) => repoMrs.includes(n));
+        const buggy = mrs.find((m) => m.number === named[0]);
         const fix = buggy
           ? mrs
-              .filter((m) => m.iid !== buggy.iid && (m.merged_at ?? "") > (buggy.merged_at ?? ""))
-              .sort((a, b) => (a.merged_at ?? "").localeCompare(b.merged_at ?? ""))[0]
+              .filter((m) => m.number !== buggy.number && (m.mergedAt ?? "") > (buggy.mergedAt ?? ""))
+              .sort((a, b) => (a.mergedAt ?? "").localeCompare(b.mergedAt ?? ""))[0]
           : undefined;
         if (!buggy || !fix) {
           skips.push({
@@ -289,7 +255,7 @@ async function collectIncidents(
           });
           continue;
         }
-        fixes.push({ incident: ref, buggyIid: buggy.iid, fixMr: fix });
+        fixes.push({ incident: ref, buggyIid: buggy.number, fixMr: fix });
       }
       cursor = page.nextCursor;
     } while (cursor);
@@ -312,51 +278,48 @@ async function toCase(
   const fix = c.fixMr;
   const isRevert = /^revert\b/i.test(fix.title.trim());
   if (isRevert && /^revert\s+["“']?revert\b/i.test(fix.title.trim())) {
-    return { source: fix.web_url, reason: "revert of a revert (re-landing a change)" };
+    return { source: fix.url, reason: "revert of a revert (re-landing a change)" };
   }
-  if (c.origin !== "incident" && (!fix.merged_at || !inWindow(fix.merged_at, start, end))) {
-    return { source: fix.web_url, reason: "fix merged outside the window" };
+  if (c.origin !== "incident" && (!fix.mergedAt || !inWindow(fix.mergedAt, start, end))) {
+    return { source: fix.url, reason: "fix merged outside the window" };
   }
 
-  let buggy: GitLabMergeRequest | null;
+  let buggy: ChangeRequest | null;
   let confidence: "high" | "medium" = "high";
   let closesIssues: number[] = [];
   if (isRevert) {
-    buggy = await revertedMr(fix);
-    if (!buggy)
-      return { source: fix.web_url, reason: "revert: could not identify the reverted MR" };
+    buggy = await host.revertedChange(fix);
+    if (!buggy) return { source: fix.url, reason: "revert: could not identify the reverted MR" };
   } else {
-    closesIssues = await closedIssues(fix.iid);
-    const texts = [fix.description ?? ""];
-    for (const iid of closesIssues) {
-      const issue = await client.tryGet<{ description: string | null }>(
-        `${REPO_API}/issues/${iid}`,
-      );
-      if (issue?.description) texts.push(issue.description);
+    closesIssues = await host.closedIssues(fix.number);
+    const texts = [fix.description];
+    for (const n of closesIssues) {
+      const description = await host.issueDescription(n);
+      if (description) texts.push(description);
     }
-    const named = causeMrIids(texts.join("\n")).filter((n) => n !== fix.iid);
+    const named = host.causeChangeNumbers(texts.join("\n")).filter((n) => n !== fix.number);
     if (named.length === 0)
-      return { source: fix.web_url, reason: "regression: no MR named as the cause" };
+      return { source: fix.url, reason: "regression: no MR named as the cause" };
     if (named.length > 1) confidence = "medium";
-    buggy = await getMr(named[0] ?? 0);
-    if (!buggy) return { source: fix.web_url, reason: "regression: cause MR not found" };
+    buggy = await host.getChange(named[0] ?? 0);
+    if (!buggy) return { source: fix.url, reason: "regression: cause MR not found" };
   }
-  if (!buggy.merged_at) return { source: fix.web_url, reason: "buggy MR was never merged" };
-  if (fix.merged_at && buggy.merged_at >= fix.merged_at) {
-    return { source: fix.web_url, reason: "buggy MR merged after the fix" };
+  if (!buggy.mergedAt) return { source: fix.url, reason: "buggy MR was never merged" };
+  if (fix.mergedAt && buggy.mergedAt >= fix.mergedAt) {
+    return { source: fix.url, reason: "buggy MR merged after the fix" };
   }
 
   return buildCase({
     id: c.incidents[0]
-      ? `gitlab-inc-${idNum(c.incidents[0].id)}`
-      : `gitlab-${isRevert ? "revert" : "regression"}-${fix.iid}`,
-    source: c.incidents[0]?.url ?? fix.web_url,
-    date: (c.incidents[0]?.createdAt ?? fix.merged_at ?? "").slice(0, 10),
+      ? `${host.idPrefix}-inc-${idNum(c.incidents[0].id)}`
+      : `${host.idPrefix}-${isRevert ? "revert" : "regression"}-${fix.number}`,
+    source: c.incidents[0]?.url ?? fix.url,
+    date: (c.incidents[0]?.createdAt ?? fix.mergedAt ?? "").slice(0, 10),
     fixKind: isRevert ? "revert" : "forward_fix",
     confidence,
     buggy,
     fix,
-    linked: [...c.incidents.map((i) => i.id), ...closesIssues.map((n) => `gitlab:${REPO}#${n}`)],
+    linked: [...c.incidents.map((i) => i.id), ...closesIssues.map((n) => host.issueId(n))],
     notes: `${isRevert ? "Reverted" : "Regression from"}: ${oneLine(buggy.title)}`,
     config,
     map,
@@ -372,10 +335,10 @@ async function incidentForwardFixCase(
   cutoff: Date,
   coCache: Map<string, Codeowners | null>,
 ): Promise<BacktestCase | Skip> {
-  const buggy = await getMr(f.buggyIid);
-  if (!buggy?.merged_at) return { source: f.incident.url, reason: "incident: cause MR not merged" };
+  const buggy = await host.getChange(f.buggyIid);
+  if (!buggy?.mergedAt) return { source: f.incident.url, reason: "incident: cause MR not merged" };
   return buildCase({
-    id: `gitlab-inc-${idNum(f.incident.id)}`,
+    id: `${host.idPrefix}-inc-${idNum(f.incident.id)}`,
     source: f.incident.url,
     date: f.incident.createdAt.slice(0, 10),
     fixKind: "forward_fix",
@@ -398,8 +361,8 @@ async function buildCase(p: {
   date: string;
   fixKind: FixKind;
   confidence: "high" | "medium";
-  buggy: GitLabMergeRequest;
-  fix: GitLabMergeRequest;
+  buggy: ChangeRequest;
+  fix: ChangeRequest;
   linked: string[];
   notes: string;
   config: Config;
@@ -408,16 +371,19 @@ async function buildCase(p: {
   coCache: Map<string, Codeowners | null>;
 }): Promise<BacktestCase | Skip> {
   const { buggy, fix } = p;
-  const buggyCommit = buggy.merge_commit_sha ?? buggy.squash_commit_sha;
-  const fixCommit = fix.merge_commit_sha ?? fix.squash_commit_sha;
+  const buggyCommit = buggy.landedCommit;
+  const fixCommit = fix.landedCommit;
   if (!buggyCommit || !fixCommit)
     return { source: p.source, reason: "missing merge commit for buggy or fix MR" };
 
-  const [buggyOk, fixOk] = await Promise.all([commitExists(buggyCommit), commitExists(fixCommit)]);
+  const [buggyOk, fixOk] = await Promise.all([
+    host.commitExists(buggyCommit),
+    host.commitExists(fixCommit),
+  ]);
   if (!buggyOk || !fixOk)
-    return { source: p.source, reason: "buggy or fix commit not found in gitlab-org/gitlab" };
+    return { source: p.source, reason: `buggy or fix commit not found in ${host.repo}` };
 
-  const files = await mrFiles(fix.iid);
+  const files = await host.changedFiles(fix.number);
   if (files.length === 0) return { source: p.source, reason: "fix MR has no file changes" };
   const prod = files.filter((f) => isProductionFile(f) && !isDependencyFile(f));
   if (prod.length === 0) {
@@ -434,7 +400,7 @@ async function buildCase(p: {
   // for forward fixes we also require overlap with the buggy MR, or record lower confidence.
   let confidence = p.confidence;
   if (p.fixKind === "forward_fix") {
-    const buggyFiles = new Set(await mrFiles(buggy.iid));
+    const buggyFiles = new Set(await host.changedFiles(buggy.number));
     if (!files.some((f) => buggyFiles.has(f))) confidence = "medium";
   }
 
@@ -452,15 +418,13 @@ async function buildCase(p: {
           ? "fallback"
           : "codeowners";
 
-  const refs = extractRefs(fix.description ?? "", REPO);
+  const incidentPrefix = `${host.idPrefix}:${p.config.incident_project}#`;
   const linked = [
     ...p.linked,
-    `gitlab:${REPO}!${buggy.iid}`,
-    `gitlab:${REPO}!${fix.iid}`,
+    host.changeId(buggy.number),
+    host.changeId(fix.number),
     // Incidents referenced by the fix MR (e.g. "Reverts !N for incident <url>").
-    ...refs.tickets
-      .filter((t) => t.startsWith(`${p.config.incident_project}#`))
-      .map((t) => `gitlab:${t}`),
+    ...host.ticketIds(fix.description).filter((t) => t.startsWith(incidentPrefix)),
   ];
 
   return {
@@ -472,8 +436,8 @@ async function buildCase(p: {
     confidence,
     buggy_commit: buggyCommit,
     fix_commit: fixCommit,
-    buggy_mr: buggy.web_url,
-    fix_mr: fix.web_url,
+    buggy_mr: buggy.url,
+    fix_mr: fix.url,
     files,
     production_files: prod,
     domains,
@@ -486,141 +450,14 @@ async function buildCase(p: {
 }
 
 // ---------------------------------------------------------------------------------------------
-// GitLab lookups (all GET, cached)
-
-const mrCache = new Map<number, Promise<GitLabMergeRequest | null>>();
-function getMr(iid: number): Promise<GitLabMergeRequest | null> {
-  // Results are checked by isWellFormedMr before use.
-  if (!Number.isInteger(iid) || iid <= 0) return Promise.resolve(null);
-  let p = mrCache.get(iid);
-  if (!p) {
-    p = client
-      .tryGet<GitLabMergeRequest>(`${REPO_API}/merge_requests/${iid}`)
-      .then((mr) => (mr && isWellFormedMr(mr) ? mr : null));
-    mrCache.set(iid, p);
-  }
-  return p;
-}
-
-const REVERT_REF_RE =
-  /revert(?:s|ing|ed)?\b[^\n]{0,80}?(?:https:\/\/gitlab\.com\/gitlab-org\/gitlab\/-\/merge_requests\/(\d+)|gitlab-org\/gitlab!(\d+)|(?<![\w/])!(\d+))/i;
-const REVERT_COMMIT_RE = /this reverts commit ([0-9a-f]{40})/i;
-
-async function revertedMr(revert: GitLabMergeRequest): Promise<GitLabMergeRequest | null> {
-  const desc = revert.description ?? "";
-  const m = REVERT_REF_RE.exec(desc);
-  const iid = m ? Number(m[1] ?? m[2] ?? m[3]) : NaN;
-  if (Number.isInteger(iid) && iid !== revert.iid) {
-    const mr = await getMr(iid);
-    if (mr) return mr;
-  }
-  // "This reverts commit <sha>" in the description or in the revert MR's commit messages.
-  const commits =
-    (await client.tryGet<GitLabCommit[]>(`${REPO_API}/merge_requests/${revert.iid}/commits`, {
-      per_page: 100,
-    })) ?? [];
-  for (const text of [desc, ...commits.map((c) => c.message)]) {
-    const commit = REVERT_COMMIT_RE.exec(text)?.[1];
-    if (!commit) continue;
-    const mrs = await client.tryGet<GitLabMergeRequest[]>(
-      `${REPO_API}/repository/commits/${commit}/merge_requests`,
-    );
-    const merged = mrs?.find((x) => x.state === "merged" && x.iid !== revert.iid);
-    if (merged) return merged;
-  }
-  // Revert "Merge branch 'X' into 'master'": the merged MR whose source branch is X.
-  const branch = /^revert\s+["“]merge branch '([^']+)' into '(?:master|main)'["”]/i.exec(
-    revert.title.trim(),
-  )?.[1];
-  if (branch) {
-    const byBranch = await client.get<GitLabMergeRequest[]>(`${REPO_API}/merge_requests`, {
-      state: "merged",
-      source_branch: branch,
-      per_page: 20,
-    });
-    const hit = byBranch
-      .filter((x) => x.iid !== revert.iid && (x.merged_at ?? "") < (revert.merged_at ?? ""))
-      .sort((a, b) => (b.merged_at ?? "").localeCompare(a.merged_at ?? ""))[0];
-    if (hit) return hit;
-  }
-  // Exactly one other gitlab-org/gitlab MR linked in the description ("Original MR: <url>").
-  const linked = extractRefs(desc, REPO)
-    .prs.filter((r) => r.startsWith(`${REPO}!`))
-    .map((r) => Number(r.slice(REPO.length + 1)))
-    .filter((n) => n !== revert.iid);
-  if (linked.length === 1) {
-    const mr = await getMr(linked[0] ?? 0);
-    if (mr?.merged_at && mr.merged_at < (revert.merged_at ?? "")) return mr;
-  }
-  // Fall back to an exact title match: Revert "Original title".
-  const title = /^revert\s+["“](.+)["”]\s*$/i.exec(revert.title.trim())?.[1];
-  if (!title) return null;
-  const found = await client.get<GitLabMergeRequest[]>(`${REPO_API}/merge_requests`, {
-    state: "merged",
-    search: title,
-    in: "title",
-    per_page: 20,
-  });
-  return (
-    found
-      .filter(
-        (x) =>
-          x.title.trim() === title &&
-          x.iid !== revert.iid &&
-          (x.merged_at ?? "") < (revert.merged_at ?? ""),
-      )
-      .sort((a, b) => (b.merged_at ?? "").localeCompare(a.merged_at ?? ""))[0] ?? null
-  );
-}
-
-async function closedIssues(iid: number): Promise<number[]> {
-  const issues = await client.tryGet<Array<{ iid: number; project_id: number }>>(
-    `${REPO_API}/merge_requests/${iid}/closes_issues`,
-  );
-  return (issues ?? []).map((i) => i.iid);
-}
-
-const filesCache = new Map<number, Promise<string[]>>();
-function mrFiles(iid: number): Promise<string[]> {
-  let p = filesCache.get(iid);
-  if (!p) {
-    p = (async () => {
-      const out = new Set<string>();
-      let page: number | undefined = 1;
-      while (page) {
-        const res: { items: GitLabDiff[]; nextPage?: number } = await client.getPage<GitLabDiff>(
-          `${REPO_API}/merge_requests/${iid}/diffs`,
-          { per_page: 100, page },
-        );
-        for (const d of res.items) {
-          out.add(d.new_path);
-          if (d.old_path !== d.new_path) out.add(d.old_path);
-        }
-        page = res.nextPage;
-      }
-      return [...out].sort();
-    })();
-    filesCache.set(iid, p);
-  }
-  return p;
-}
-
-async function commitExists(sha: string): Promise<boolean> {
-  if (!/^[0-9a-f]{40}$/.test(sha)) return false;
-  return (await client.tryGet<GitLabCommit>(`${REPO_API}/repository/commits/${sha}`)) !== null;
-}
+// CODEOWNERS (parsed once per buggy commit)
 
 async function codeownersAt(
   sha: string,
   cache: Map<string, Codeowners | null>,
 ): Promise<Codeowners | null> {
   if (!cache.has(sha)) {
-    const text = await client.tryGetText(
-      `${REPO_API}/repository/files/${encodeURIComponent(".gitlab/CODEOWNERS")}/raw`,
-      {
-        ref: sha,
-      },
-    );
+    const text = await host.codeownersAt(sha);
     cache.set(sha, text === null ? null : parseCodeowners(text));
   }
   return cache.get(sha) ?? null;
@@ -675,13 +512,14 @@ async function writeOutputs(cases: BacktestCase[], skips: Skip[], config: Config
   const dir = join(ROOT, "backtest/cases");
   await mkdir(dir, { recursive: true });
   // Generated files only: remove previous generated cases so the set matches this run.
+  const idRe = new RegExp(`^${host.idPrefix}-(revert|regression|inc)-\\d+$`);
   for (const f of await readdir(dir))
-    if (/^gitlab-(revert|regression|inc)-\d+\.yaml$/.test(f)) await rm(join(dir, f));
+    if (f.endsWith(".yaml") && idRe.test(f.slice(0, -5))) await rm(join(dir, f));
   for (const c of cases) {
-    if (!/^gitlab-(revert|regression|inc)-\d+$/.test(c.id)) throw new Error("Refusing to write a case with an unexpected id");
+    if (!idRe.test(c.id)) throw new Error("Refusing to write a case with an unexpected id");
     await writeFile(
       join(dir, `${c.id}.yaml`),
-      `# Generated by scripts/backtest/harvest.ts from public GitLab data.\n${YAML.stringify(c, { lineWidth: 0 })}`,
+      `# Generated by scripts/backtest/harvest.ts from public ${host.displayName} data.\n${YAML.stringify(c, { lineWidth: 0 })}`,
     );
   }
   await writeFile(
@@ -705,19 +543,6 @@ async function writeOutputs(cases: BacktestCase[], skips: Skip[], config: Config
 
 // ---------------------------------------------------------------------------------------------
 // Helpers
-
-/** API values go into request paths and file names: check their shape first. */
-function isWellFormedMr(m: GitLabMergeRequest): boolean {
-  const sha = (x: string | null): boolean => x === null || /^[0-9a-f]{40}$/.test(x);
-  return (
-    Number.isInteger(m.iid) &&
-    m.iid > 0 &&
-    sha(m.merge_commit_sha) &&
-    sha(m.squash_commit_sha) &&
-    typeof m.web_url === "string" &&
-    m.web_url.startsWith(`https://gitlab.com/${REPO}/-/merge_requests/`)
-  );
-}
 
 function inWindow(iso: string, start: Date, end: Date): boolean {
   const t = new Date(iso).getTime();

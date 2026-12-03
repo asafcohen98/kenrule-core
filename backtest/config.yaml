@@ -1,4 +1,5 @@
 # Temporal split: cases dated after `cutoff` are for testing only and are never fed to the miner.
+code_host: gitlab      # adapter in scripts/backtest/hosts/; add one per host (e.g. github)
 repo: gitlab-org/gitlab
 domain: merge-requests # chosen in week 1; see docs/week1-report.md
 neighbors: [source-code, authorization] # from CODEOWNERS; see docs/week1-report.md
