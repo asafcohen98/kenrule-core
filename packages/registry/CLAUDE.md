@@ -1,6 +1,6 @@
 # registry
 
-Stores invariants, checks, owners, scopes and links. Postgres with pgvector.
+Stores invariants, checks, owners, scopes and links. Postgres with pgvector; during the POC, YAML files under `registry/` (ADR 0005).
 
 Rules:
 - `candidate` → `approved` or `rejected` only through the owner review API, with the approver's id and time.
